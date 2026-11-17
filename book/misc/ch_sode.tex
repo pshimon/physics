@@ -1,0 +1,609 @@
+% =====================================================================
+%  CHAPTER: Second-order vector fields on manifolds and Newtonian mechanics
+%
+%  Required in the preamble of the book (skip what you already have):
+%     \usepackage{amsmath,amssymb,amsthm,bm,tikz-cd}
+%     \newtheorem{definition}{Definition}[chapter]
+%     \newtheorem{proposition}[definition]{Proposition}
+%     \newtheorem{theorem}[definition]{Theorem}
+%     \newtheorem{lemma}[definition]{Lemma}
+%     \theoremstyle{remark}
+%     \newtheorem{remark}[definition]{Remark}
+%     \newtheorem{example}[definition]{Example}
+%     \newtheorem{exercise}{Exercise}[chapter]
+%  The macros below use \providecommand, so they will not overwrite
+%  macros that your book already defines.
+% =====================================================================
+
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\dd}{\mathrm{d}}
+\providecommand{\pq}[1]{\partial_{q^{#1}}}   % \partial/\partial q^i
+\providecommand{\pv}[1]{\partial_{v^{#1}}}   % \partial/\partial v^i
+\providecommand{\vlift}{^{\mathsf V}}        % vertical lift
+\providecommand{\ins}{\iota}                 % interior product
+\providecommand{\Lie}{\mathcal{L}}           % Lie derivative
+\providecommand{\sharpg}{g^{\sharp}}         % index raising with the kinetic metric
+
+\chapter[Second-Order Fields and Newtonian Mechanics]{Second-Order Vector Fields on Manifolds and Newtonian Mechanics}
+\label{ch:sode}
+
+\section[Introduction: what is hidden in Newton's second law]{Introduction: what is hidden in $m\ddot{\mathbf x}=\mathbf F$}
+\label{sec:sode-intro}
+
+Newton's second law is usually written as
+\begin{equation}
+  m\,\ddot{\mathbf x}=\mathbf F(\mathbf x,\dot{\mathbf x},t).
+  \label{eq:newton-cartesian}
+\end{equation}
+Three features of this innocent-looking equation are easily overlooked.
+
+\begin{enumerate}
+  \item \emph{It is second order.} The unknown is a curve, and the equation fixes its acceleration. Consequently, the data needed to single out a motion are a position \emph{and a velocity}.
+  \item \emph{The right-hand side depends only on position, velocity and time.} It does not depend on the acceleration (otherwise~\eqref{eq:newton-cartesian} could not be solved for $\ddot{\mathbf x}$) nor on higher derivatives, and not on the past or future of the motion. This is what makes classical mechanics deterministic in the sense of Newton and Laplace.
+  \item \emph{It is written in Cartesian coordinates of a Euclidean space.} Real mechanical systems live in \emph{configuration spaces} that are generally not Euclidean: a pendulum lives on a circle, a spherical pendulum on a sphere, a rigid body on the rotation group $SO(3)$, a bead on a wire on a curve. The curvilinear coordinates that one is then forced to use change the \emph{form} of the equation.
+\end{enumerate}
+
+The notion of a \emph{second-order vector field} (also called a \emph{second-order differential equation field}, or SODE field) on the tangent bundle of a manifold captures the first two features exactly and in a coordinate-free way, and the manifold takes care of the third. The aim of this chapter is to explain this notion in detail and to show how the familiar pieces of Newtonian mechanics---inertia, force, kinetic energy, constraints, Lagrange's equations---fit into it.
+
+The chapter is organized as follows. In Sections~\ref{sec:sode-state-space}--\ref{sec:sode-def} we build the geometric stage and define second-order vector fields. Section~\ref{sec:sode-local} gives the local form, determinism and flows; Section~\ref{sec:sode-transf} studies how such a field transforms under changes of coordinates, which is the origin of inertial (``fictitious'') forces. Section~\ref{sec:sode-newton} introduces Newtonian systems as ``spray plus force''. Sections~\ref{sec:sode-examples}--\ref{sec:sode-constraints} contain examples, energy balance and constraints, and Section~\ref{sec:sode-lagrange} relates SODE fields to Lagrangian mechanics. Section~\ref{sec:sode-limits} discusses what the geometry does \emph{not} say, and Section~\ref{sec:sode-summary} collects the results in a dictionary.
+
+\section[The state space of Newtonian mechanics is the tangent bundle]{The state space of Newtonian mechanics is $TQ$}
+\label{sec:sode-state-space}
+
+\subsection{From a second-order equation to a first-order system}
+
+Any second-order ordinary differential equation $\ddot q=F(q,\dot q)$ can be converted into a first-order system by introducing the velocity as an independent variable,
+\begin{equation}
+  \dot q = v,\qquad \dot v = F(q,v).
+  \label{eq:first-order-system}
+\end{equation}
+This is an old trick, and by itself it is purely algebraic. Its geometric meaning is more interesting. The first equation in~\eqref{eq:first-order-system} is \emph{not dynamics}: it merely says that $v$ \emph{is} the velocity of the curve. All the physics (the force law) is in the second equation. A vector field on the space of pairs $(q,v)$ that arises in this way has therefore a very special form, and this form survives arbitrary changes of coordinates on the configuration space---whereas a generic first-order system on a $2n$-dimensional space does not have it. Singling out this class of vector fields is the purpose of the definition in Section~\ref{sec:sode-def}.
+
+\subsection{Why one needs a manifold}
+
+Consider a simple pendulum. Its configuration is the angle $\theta$, but $\theta$ and $\theta+2\pi$ describe the same configuration, so the configuration space is the circle $S^1$, not the line $\R$. The state of the pendulum is a pair $(\theta,\omega)$ consisting of a point of $S^1$ and a velocity at that point; the space of such pairs is the cylinder $S^1\times\R$. It is not diffeomorphic to the plane $\R^2$, and the difference is physical: on the cylinder there are \emph{non-contractible} closed phase curves that wind around it (the pendulum goes over the top again and again), whereas every closed curve in the plane is contractible. For a spherical pendulum no pair of angles covers the whole configuration space $S^2$, and for a rigid body it is even less natural to use global coordinates. The general framework is therefore:
+
+\begin{itemize}
+  \item $Q$ is a smooth $n$-dimensional manifold, the \emph{configuration space};
+  \item the state of the system is a pair (point $q\in Q$, tangent vector $v\in T_qQ$), i.e.\ a point of the \emph{tangent bundle} $TQ$, which has dimension $2n$;
+  \item the law of motion is a vector field on $TQ$.
+\end{itemize}
+
+\begin{remark}[Aristotle versus Newton]
+\label{rem:aristotle}
+A first-order law $\dot q = X(q)$, with $X$ a vector field on $Q$, says that the \emph{velocity} is determined by the position. This is the structure of ``Aristotelian'' dynamics: motion ceases when the cause ceases, and the state is a point of $Q$. In Newtonian dynamics it is the \emph{acceleration} that is determined by the state, and the state is a point of $TQ$. The geometry of second-order fields is the precise form of this difference.
+\end{remark}
+
+\section{Geometric preliminaries on the tangent bundle}
+\label{sec:sode-prelim}
+
+Let $(q^1,\dots,q^n)$ be local coordinates on $Q$. Every tangent vector at a point of the chart domain can be written $v=v^i\,\partial_{q^i}$, and $(q^i,v^i)$ are the \emph{natural coordinates} on $TQ$. (We use the summation convention.) If $q'^a=\varphi^a(q)$ is a change of coordinates on $Q$, then the natural coordinates change according to
+\begin{equation}
+  q'^a=\varphi^a(q),\qquad v'^a=\frac{\partial\varphi^a}{\partial q^i}\,v^i\equiv \varphi^a_{,i}\,v^i .
+  \label{eq:natural-coordinates}
+\end{equation}
+We write $\varphi^a_{,i}=\partial\varphi^a/\partial q^i$ and $\varphi^a_{,ij}=\partial^2\varphi^a/\partial q^i\partial q^j$.
+
+We need four ingredients.
+
+\paragraph{Projection and its tangent map.}
+The projection $\tau:TQ\to Q$ is $\tau(q,v)=q$. Its tangent map $T\tau:T(TQ)\to TQ$ sends a vector $\xi=\xi^i\,\pq{i}+\eta^i\,\pv{i}$ at the point $(q,v)$ to the tangent vector $\xi^i\partial_{q^i}\in T_qQ$, regarded as a point of $TQ$. In words: $T\tau$ forgets the ``velocity of the velocity'' $\eta$ and keeps the ``velocity of the position'' $\xi$.
+
+\paragraph{Vertical vectors and vertical lift.}
+The vectors tangent to the fibre $T_qQ$ at $v$ are called \emph{vertical}; they form the kernel of $T\tau$ and are spanned by $\partial_{v^i}$. Since each fibre is a vector space, every $u\in T_qQ$ determines a vertical vector at every $v\in T_qQ$,
+\begin{equation}
+  u\vlift_v=\frac{\dd}{\dd s}\Big|_{s=0}(v+s\,u),\qquad (u^i\partial_{q^i})\vlift=u^i\,\partial_{v^i}.
+\end{equation}
+This is the \emph{vertical lift}. It is an isomorphism between $T_qQ$ and the vertical subspace at any $v\in T_qQ$. More generally, if $X(q,v)\in T_qQ$ depends on $v$ as well, $X\vlift$ is the vertical vector field $X^i(q,v)\partial_{v^i}$.
+
+\paragraph{The Liouville (dilation) field.}
+The vector field
+\begin{equation}
+  \Delta(v)=v\vlift_v=v^i\,\partial_{v^i}
+\end{equation}
+generates the dilations $v\mapsto e^{s}v$ of the fibres.
+
+\paragraph{The vertical endomorphism.}
+The $(1,1)$ tensor field $J$ on $TQ$ defined by
+\begin{equation}
+  J(\xi)_v=\bigl(T\tau\,\xi\bigr)\vlift_v,\qquad
+  J=\partial_{v^i}\otimes \dd q^i,\quad
+  J\bigl(\xi^i\pq{i}+\eta^i\pv{i}\bigr)=\xi^i\,\pv{i},
+\end{equation}
+is called the \emph{vertical endomorphism} (or tangent structure) of $TQ$. It satisfies $J^2=0$ and $\ker J=\operatorname{im}J=$ vertical vectors.
+
+\paragraph{Tangent lift of a curve.}
+If $\gamma:I\to Q$ is a curve, its \emph{tangent lift} $\dot\gamma:I\to TQ$ is $t\mapsto\gamma'(t)\in T_{\gamma(t)}Q$; in coordinates $\dot\gamma(t)=(\gamma^i(t),\dot\gamma^i(t))$. Obviously $\tau\circ\dot\gamma=\gamma$.
+
+\section{Second-order vector fields}
+\label{sec:sode-def}
+
+\begin{definition}[Second-order vector field]
+\label{def:sode}
+A vector field $\Gamma$ on $TQ$ is called \emph{second-order} if
+\begin{equation}
+  T\tau\bigl(\Gamma(v)\bigr)=v\qquad\text{for all }v\in TQ.
+  \label{eq:sode-def}
+\end{equation}
+\end{definition}
+
+Diagrammatically, $\Gamma$ is a section of the bundle $T(TQ)\to TQ$ that is also a right inverse of $T\tau$:
+\begin{equation*}
+\begin{tikzcd}[column sep=large]
+TQ \arrow[r,"\Gamma"] \arrow[dr,"\mathrm{id}_{TQ}"'] & T(TQ) \arrow[d,"T\tau"]\\
+& TQ
+\end{tikzcd}
+\end{equation*}
+
+\begin{proposition}[Equivalent characterizations]
+\label{prop:sode-equivalent}
+For a vector field $\Gamma$ on $TQ$ the following are equivalent:
+\begin{enumerate}
+  \item[(a)] $\Gamma$ is second-order, $T\tau\circ\Gamma=\mathrm{id}_{TQ}$;
+  \item[(b)] $J\Gamma=\Delta$;
+  \item[(c)] in every natural chart
+  \begin{equation}
+    \Gamma=v^i\,\partial_{q^i}+F^i(q,v)\,\partial_{v^i}
+    \label{eq:sode-local}
+  \end{equation}
+  for some functions $F^i$;
+  \item[(d)] every integral curve $c$ of $\Gamma$ is the tangent lift of its own projection: $c=\dot\gamma$ with $\gamma=\tau\circ c$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a)$\Leftrightarrow$(b): by the definitions of $J$ and $\Delta$, $(J\Gamma)(v)=(T\tau\,\Gamma(v))\vlift_v$ and $\Delta(v)=v\vlift_v$, and the vertical lift is injective.
+
+(a)$\Leftrightarrow$(c): write $\Gamma=A^i\partial_{q^i}+B^i\partial_{v^i}$. Then $T\tau\,\Gamma(q,v)=A^i\partial_{q^i}$, which equals $v=v^i\partial_{q^i}$ if and only if $A^i=v^i$.
+
+(a)$\Rightarrow$(d): let $c$ be an integral curve and $\gamma=\tau\circ c$. Then $\dot\gamma(t)=T\tau\,\dot c(t)=T\tau\,\Gamma(c(t))=c(t)$.
+
+(d)$\Rightarrow$(a): given $v\in TQ$, take the integral curve with $c(0)=v$. Then $v=c(0)=\dot\gamma(0)=T\tau\,\dot c(0)=T\tau\,\Gamma(v)$.
+\end{proof}
+
+The characterization (d) is the one that matters for physics: \emph{a second-order vector field is a vector field on $TQ$ whose integral curves are of the form (position, velocity of that position)}. In this sense the kinematic relation ``velocity is the rate of change of position'' is built into the \emph{definition} of the field, and only the ``acceleration part'' $F^i$ is left to the dynamics.
+
+\begin{remark}
+A generic vector field $A^i\partial_{q^i}+B^i\partial_{v^i}$ on $TQ$ has integral curves $(q(t),v(t))$ for which $\dot q^i=A^i(q,v)\neq v^i$; the second component then has no relation to the velocity of the first, and the field has no mechanical meaning. Condition~\eqref{eq:sode-def} is a \emph{geometric} condition, i.e.\ it does not refer to any chart, and this is what makes the definition useful on a manifold.
+\end{remark}
+
+\section{Local form, determinism and flows}
+\label{sec:sode-local}
+
+In natural coordinates the integral curves $c(t)=(q^i(t),v^i(t))$ of~\eqref{eq:sode-local} are the solutions of
+\begin{equation}
+  \dot q^i=v^i,\quad \dot v^i=F^i(q,v)
+  \quad\Longleftrightarrow\quad
+  \ddot q^i=F^i(q,\dot q),
+  \label{eq:sode-ode}
+\end{equation}
+so the projection $\gamma=\tau\circ c$ of an integral curve is a solution of a second-order ordinary differential equation, and conversely every solution of such an equation lifts to an integral curve of $\Gamma$ (Proposition~\ref{prop:sode-equivalent}(d)). The functions $F^i$ are the \emph{accelerations} prescribed by the law of motion at the state $(q,v)$. Thus:
+
+\begin{center}
+\emph{A second-order vector field on $TQ$ is the same thing as a (chart-independent) ``second-order ordinary differential equation on $Q$''.}
+\end{center}
+
+\begin{theorem}[Newtonian determinism]
+\label{thm:determinism}
+Let $\Gamma$ be a second-order vector field of class $C^1$ (locally Lipschitz suffices). Through every $v_0\in TQ$ passes a unique maximal integral curve $c_{v_0}$. A curve $\gamma$ in $Q$ with $\gamma(0)=\tau(v_0)$ and $\dot\gamma(0)=v_0$ satisfies~\eqref{eq:sode-ode} if and only if $\dot\gamma=c_{v_0}$. The maximal flow $\phi_t:TQ\to TQ$ is smooth (as smooth as $\Gamma$) and satisfies $\phi_{t+s}=\phi_t\circ\phi_s$ wherever defined.
+\end{theorem}
+
+\begin{proof}
+This is the Picard--Lindel\"of theorem applied to the vector field $\Gamma$ on the manifold $TQ$, combined with Proposition~\ref{prop:sode-equivalent}.
+\end{proof}
+
+Several remarks are in order.
+
+\begin{remark}[Why the state space is $TQ$ and not $Q$]
+\label{rem:cross}
+Trajectories in $Q$ can cross and even retrace themselves: two particles launched from the same point with different velocities have different trajectories that intersect at the launch point, and a one-dimensional oscillator moves back and forth over the same segment. In $TQ$, by uniqueness, two distinct integral curves never meet. In this sense $TQ$ is the smallest space on which Newtonian motion is ``a flow'', i.e.\ a faithful description of determinism. Uniqueness in $TQ$ is the geometric version of the statement ``the initial position and the initial velocity determine the motion''.
+\end{remark}
+
+\begin{remark}[Completeness]
+Existence for all times is not guaranteed even for smooth $\Gamma$. For $\ddot x=x^2$ the solution $x(t)=6/(t_0-t)^2$ blows up at $t=t_0$. In the Newtonian $N$-body problem, collisions and, for $N\ge5$, even non-collision singularities (Xia) show that the maximal flow need not be complete. Completeness is an extra assumption, not a theorem of Newtonian mechanics.
+\end{remark}
+
+\begin{remark}[Time dependence]
+\label{rem:time}
+For $F^i=F^i(t,q,v)$ one works on the extended space $\R\times TQ$ with the field $\Gamma=\partial_t+v^i\partial_{q^i}+F^i\partial_{v^i}$, which projects to $\partial_t$ and again has tangent-lift integral curves. All statements below carry over with obvious changes.
+\end{remark}
+
+\begin{remark}[Reversibility]
+\label{rem:reversibility}
+Let $R(q,v)=(q,-v)$ be the velocity reversal. A direct computation gives $R_*\Gamma=-\Gamma$ if and only if $F^i(q,-v)=F^i(q,v)$. So the dynamics is time-reversible exactly when the acceleration is even in the velocity. Friction forces and magnetic forces are odd in $v$ and break this symmetry (the latter can be restored by simultaneously flipping the magnetic field).
+\end{remark}
+
+\section{Transformation law, inertial terms and the affine structure}
+\label{sec:sode-transf}
+
+\subsection{The functions $F^i$ are not the components of a tensor}
+
+Let $q'^a=\varphi^a(q)$ be a coordinate change on $Q$ and $(q'^a,v'^a)$ the corresponding natural coordinates~\eqref{eq:natural-coordinates}. The components of a vector field in a chart are obtained by letting it act on the coordinate functions, so
+\begin{equation}
+  \Gamma=\Gamma(q'^a)\,\partial_{q'^a}+\Gamma(v'^a)\,\partial_{v'^a}.
+\end{equation}
+Using $\Gamma(q^i)=v^i$ and $\Gamma(v^i)=F^i$ we get
+$\Gamma(q'^a)=\varphi^a_{,i}v^i=v'^a$ (so the new form is again of the type~\eqref{eq:sode-local}, as it must), and
+\begin{equation}
+  \Gamma(v'^a)=\Gamma\bigl(\varphi^a_{,i}v^i\bigr)=\varphi^a_{,ij}\,v^iv^j+\varphi^a_{,i}\,F^i .
+\end{equation}
+
+\begin{proposition}[Transformation law of the acceleration functions]
+\label{prop:transf}
+Under a change of coordinates $q'^a=\varphi^a(q)$ the functions $F^i$ of a second-order vector field transform as
+\begin{equation}
+  F'^a=\varphi^a_{,i}\,F^i+\varphi^a_{,ij}\,v^iv^j .
+  \label{eq:F-transf}
+\end{equation}
+\end{proposition}
+
+The first term is the transformation law of a vector; the second, quadratic in the velocity, spoils the tensorial character and vanishes for all $v$ if and only if $\varphi$ is affine. Three consequences are physically important.
+
+\begin{enumerate}
+  \item The statement ``the acceleration is zero'' is not coordinate independent. A curve with $F'^a=0$ in one chart may have $F^i\ne0$ in another. Only in a restricted class of charts (affine ones, ``inertial'' charts) does zero acceleration mean uniform straight motion.
+  \item The ``inertial forces'' (centrifugal, Coriolis, \dots) are the second term in~\eqref{eq:F-transf}: they are properties of the coordinates, not of the interaction (see Sections~\ref{sec:sode-newton} and~\ref{sec:sode-examples}).
+  \item The \emph{difference} of two second-order fields \emph{is} a tensorial object, as the next proposition shows.
+\end{enumerate}
+
+\subsection{Second-order fields form an affine space}
+
+\begin{proposition}
+\label{prop:affine}
+If $\Gamma_1,\Gamma_2$ are second-order fields on $TQ$, then $X=\Gamma_1-\Gamma_2$ is a vertical vector field, $X=X^i(q,v)\,\partial_{v^i}$, whose components transform as those of a vector, $X'^a=\varphi^a_{,i}X^i$. Conversely, $\Gamma+X$ is second-order for any second-order $\Gamma$ and any vertical $X$. Hence the second-order fields form an affine space modelled on the vertical vector fields (equivalently, on the maps $v\mapsto X(v)\in T_{\tau(v)}Q$).
+\end{proposition}
+
+\begin{proof}
+$T\tau(\Gamma_1-\Gamma_2)(v)=v-v=0$, so $X$ is vertical. By~\eqref{eq:F-transf} the inhomogeneous term is the same for $\Gamma_1$ and $\Gamma_2$ and drops out of the difference, which gives the stated transformation law. The converse is clear.
+\end{proof}
+
+This is the mathematical core of the Newtonian concept of force:
+\begin{quote}
+\emph{a force is a vertical vector field, i.e.\ the difference between the actual law of motion and a reference law of motion (``inertia'').}
+\end{quote}
+Note that the splitting ``inertia $+$ force'' requires a choice of the reference field $\Gamma_0$: the affine space has no origin. In Newtonian mechanics this origin is supplied by the structure of space (the Euclidean metric, or the Galilean flat connection), as we discuss next.
+
+\subsection{Sprays and nonlinear connections}
+
+A second-order field $\Gamma$ is called a \emph{spray} if the $F^i$ are positively homogeneous of degree $2$ in $v$, $F^i(q,\lambda v)=\lambda^2F^i(q,v)$.
+
+\begin{proposition}
+\label{prop:spray}
+A second-order field satisfies $[\Delta,\Gamma]=\Gamma$ if and only if it is a spray.
+\end{proposition}
+
+\begin{proof}
+$[\Delta,v^i\partial_{q^i}]=v^i\partial_{q^i}$ and $[\Delta,F^i\partial_{v^i}]=(\Delta F^i-F^i)\,\partial_{v^i}$. Hence $[\Delta,\Gamma]=\Gamma$ iff $\Delta F^i=2F^i$, which is Euler's relation for homogeneity of degree $2$.
+\end{proof}
+
+If, in addition, $F^i=-\Gamma^i{}_{jk}(q)\,v^jv^k$ is a quadratic form in $v$, then~\eqref{eq:F-transf} is precisely the transformation law of the Christoffel symbols of a symmetric linear connection, and the integral curves of $\Gamma$ project to its geodesics. (To avoid confusion: the symbol $\Gamma$ without indices denotes the vector field on $TQ$; $\Gamma^i{}_{jk}$ denotes Christoffel symbols.) A general second-order field defines also the \emph{nonlinear connection} with coefficients $\Gamma^i{}_j=-\tfrac12\,\partial F^i/\partial v^j$, which reduces to $\Gamma^i{}_{jk}v^k$ in the affine case. This leads to a rich geometry of sprays and second-order fields (horizontal and vertical splittings, curvature and the Jacobi endomorphism governing the stability of neighbouring trajectories), which we shall not need; see the notes at the end of the chapter.
+
+\section{Newtonian systems: spray plus force}
+\label{sec:sode-newton}
+
+\subsection{A single particle in Euclidean space}
+
+For one particle of mass $m$ in $\R^3$ with Cartesian coordinates $x^a$, equation~\eqref{eq:newton-cartesian} reads
+\begin{equation}
+  \Gamma_{\mathrm N}=v^a\,\partial_{x^a}+\frac{f^a(x,v,t)}{m}\,\partial_{v^a}.
+  \label{eq:sode-cartesian}
+\end{equation}
+For $f=0$ this is the field $\Gamma_0=v^a\partial_{x^a}$ whose integral curves are straight lines traversed with constant velocity: \emph{Newton's first law}. The general case is $\Gamma_0$ plus the vertical field $(f^a/m)\partial_{v^a}=\bigl(f/m\bigr)\vlift$: \emph{Newton's second law}. In the language of Proposition~\ref{prop:affine}, inertia is the reference field and force is the vertical difference.
+
+\subsection{Curvilinear coordinates}
+
+Let $y^i=y^i(x)$ be curvilinear coordinates on the Euclidean space. By~\eqref{eq:F-transf} the acceleration functions in the new coordinates are
+\begin{equation}
+  F^i=\frac{\partial y^i}{\partial x^a}\frac{f^a}{m}+\frac{\partial^2y^i}{\partial x^a\partial x^b}\,v^av^b .
+\end{equation}
+Differentiating the identity $\frac{\partial y^i}{\partial x^a}\frac{\partial x^a}{\partial y^k}=\delta^i_k$ with respect to $y^j$ gives
+\begin{equation}
+  \frac{\partial^2y^i}{\partial x^a\partial x^b}\frac{\partial x^a}{\partial y^j}\frac{\partial x^b}{\partial y^k}=-\frac{\partial y^i}{\partial x^c}\frac{\partial^2x^c}{\partial y^j\partial y^k}.
+\end{equation}
+With $v^a=\frac{\partial x^a}{\partial y^j}\dot y^j$ and the definition
+\begin{equation}
+  \Gamma^i{}_{jk}:=\frac{\partial y^i}{\partial x^c}\frac{\partial^2x^c}{\partial y^j\partial y^k}
+  \label{eq:christoffel-flat}
+\end{equation}
+(the Christoffel symbols of the Euclidean metric in the coordinates $y$) we obtain Newton's equation in curvilinear coordinates:
+\begin{equation}
+  \ddot y^i+\Gamma^i{}_{jk}\,\dot y^j\dot y^k=\frac{1}{m}\,\frac{\partial y^i}{\partial x^a}\,f^a .
+  \label{eq:newton-curvilinear}
+\end{equation}
+The kinetic energy is $T=\tfrac12 g_{ij}\dot y^i\dot y^j$ with $g_{ij}=m\,\delta_{ab}\frac{\partial x^a}{\partial y^i}\frac{\partial x^b}{\partial y^j}$, and lowering the index in~\eqref{eq:newton-curvilinear} with $g_{ij}$ gives the familiar form
+\begin{equation}
+  g_{li}\bigl(\ddot y^i+\Gamma^i{}_{jk}\dot y^j\dot y^k\bigr)=Q_l,\qquad Q_l=f_a\frac{\partial x^a}{\partial y^l},
+  \label{eq:newton-generalized}
+\end{equation}
+where $Q_l$ are the \emph{generalized forces}. The terms $-\Gamma^i{}_{jk}\dot y^j\dot y^k$ on the right of $\ddot y^i=\dots$ are the inertial (centrifugal, Coriolis-like) terms of the description in the chosen coordinates.
+
+\subsection{Newtonian systems on a Riemannian configuration space}
+
+For a system of $N$ particles with masses $m_\alpha$, the Euclidean space of the particle positions is $\R^{3N}$ with the \emph{kinetic metric} $\langle \xi,\eta\rangle=\sum_\alpha m_\alpha\,\xi_\alpha\cdot\eta_\alpha$. If holonomic constraints restrict the motion to a submanifold $Q\subset\R^{3N}$, the induced metric $g$ on $Q$ is the kinetic metric of the constrained system, and the kinetic energy is $T(v)=\tfrac12g(v,v)$. This motivates the following definition.
+
+\begin{definition}[Newtonian system]
+\label{def:newtonian-system}
+A \emph{Newtonian system} $(Q,g,f)$ consists of a configuration manifold $Q$, a Riemannian metric $g$ on $Q$ (``mass'', the kinetic metric) and a force field $f=f_i(q,v,t)\,\dd q^i$ (a covector depending on the state). The \emph{law of motion} is
+\begin{equation}
+  \nabla_{\dot\gamma}\dot\gamma=\sharpg f,\qquad\text{i.e.}\qquad
+  \ddot q^i+\Gamma^i{}_{jk}\,\dot q^j\dot q^k=g^{ij}f_j ,
+  \label{eq:newton-covariant}
+\end{equation}
+where $\nabla$ is the Levi-Civita connection of $g$ and $(\sharpg f)^i=g^{ij}f_j$.
+\end{definition}
+
+\begin{theorem}[Newtonian vector field]
+\label{thm:newtonian}
+The law of motion~\eqref{eq:newton-covariant} is the second-order vector field
+\begin{equation}
+  \Gamma_{(g,f)}=S_g+(\sharpg f)\vlift,
+  \qquad
+  S_g=v^i\partial_{q^i}-\Gamma^i{}_{jk}(q)\,v^jv^k\,\partial_{v^i},
+  \label{eq:spray-plus-force}
+\end{equation}
+where $S_g$ is the \emph{geodesic spray} of the metric $g$ and $(\sharpg f)\vlift=g^{ij}f_j\,\partial_{v^i}$ is the vertical lift of the force.
+\end{theorem}
+
+\begin{proof}
+Read off $F^i=-\Gamma^i{}_{jk}v^jv^k+g^{ij}f_j$ from~\eqref{eq:newton-covariant}.
+\end{proof}
+
+This is the precise form of Newton's laws on a manifold:
+\begin{itemize}
+  \item \emph{First law:} in the absence of forces the motion is a geodesic of the kinetic metric, $\Gamma=S_g$, a spray. On $\R^n$ with the Euclidean metric these are the straight lines.
+  \item \emph{Second law:} the force enters as the vertical field $(\sharpg f)\vlift$. The metric $g$ (mass) is what turns the force covector into an acceleration vector.
+  \item \emph{Determinism:} Theorem~\ref{thm:determinism} applied to $\Gamma_{(g,f)}$.
+\end{itemize}
+
+\begin{remark}[Time-dependent coordinate changes: inertial forces in rotating frames]
+Transformations to a frame rotating with angular velocity $\boldsymbol\Omega(t)$, $\mathbf x=\mathsf R(t)\mathbf y$, depend on time and are not of the form $q'=\varphi(q)$; they act on the extended space of Remark~\ref{rem:time}. The structure survives: the transformed field is again second-order and contains the well-known extra terms,
+\begin{equation}
+  m\ddot{\mathbf y}=\mathbf f'-2m\,\boldsymbol\Omega\times\dot{\mathbf y}-m\,\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf y)-m\,\dot{\boldsymbol\Omega}\times\mathbf y .
+\end{equation}
+Again these terms depend on the choice of the frame and not on the physical interaction. They are velocity dependent (Coriolis) or position dependent (centrifugal, Euler), and the Coriolis term does no work.
+\end{remark}
+
+\begin{remark}[Which forces are allowed?]
+Definition~\ref{def:newtonian-system} allows $f$ to depend on position, velocity and time. Examples: potential forces $f=-\dd V$; magnetic (gyroscopic) forces linear in $v$; friction forces opposing the velocity; driving forces depending on $t$. What the geometry \emph{cannot} accommodate is a dependence on the acceleration or on the history of the motion (Section~\ref{sec:sode-limits}).
+\end{remark}
+
+\section{Worked examples}
+\label{sec:sode-examples}
+
+\begin{example}[Harmonic oscillator on a line]
+For $Q=\R$, $g=m\,\dd q^2$, $f=-m\omega^2q\,\dd q$, the Newtonian field on $TQ=\R^2$ is
+\begin{equation}
+  \Gamma=v\,\partial_q-\omega^2q\,\partial_v .
+\end{equation}
+Its integral curves are $q=A\cos(\omega t+\delta)$, $v=-A\omega\sin(\omega t+\delta)$: in the $(q,v/\omega)$-plane the flow is a uniform rotation. The projections of the integral curves to $Q=\R$ are oscillations that pass through each point twice; in $TQ$ the curves are disjoint ellipses (Remark~\ref{rem:cross}).
+\end{example}
+
+\begin{example}[Pendulum: the circle as configuration space]
+For a plane pendulum of length $\ell$ in a gravitational field $g_0$ we have $Q=S^1$ with coordinate $\theta$ (defined modulo $2\pi$), $g=m\ell^2\,\dd\theta^2$ and potential $V=-m g_0\ell\cos\theta$. Then
+\begin{equation}
+  \Gamma=\omega\,\partial_\theta-\frac{g_0}{\ell}\sin\theta\,\partial_\omega
+  \quad\text{on}\quad TS^1=S^1\times\R .
+\end{equation}
+The energy $E=\tfrac12m\ell^2\omega^2-mg_0\ell\cos\theta$ is conserved (Section~\ref{sec:sode-energy}). For $E<mg_0\ell$ the integral curves are closed curves around $(\theta,\omega)=(0,0)$ (libration); for $E=mg_0\ell$ they form the separatrix through the unstable point $(\pi,0)$; for $E>mg_0\ell$ they are closed curves that wind once around the cylinder (rotation), which is a purely topological phenomenon invisible in any single chart of $\R^2$.
+\end{example}
+
+\begin{example}[Free particle in polar coordinates]
+\label{ex:polar}
+For a free particle in the plane, $\Gamma=v^x\partial_x+v^y\partial_y$ in Cartesian coordinates, so $F^x=F^y=0$. In polar coordinates $(r,\theta)$ the non-zero Christoffel symbols of the Euclidean metric $\dd r^2+r^2\dd\theta^2$ are $\Gamma^r{}_{\theta\theta}=-r$ and $\Gamma^\theta{}_{r\theta}=\Gamma^\theta{}_{\theta r}=1/r$, so
+\begin{equation}
+  \Gamma=\dot r\,\partial_r+\dot\theta\,\partial_\theta+r\dot\theta^2\,\partial_{\dot r}-\frac{2\dot r\dot\theta}{r}\,\partial_{\dot\theta},
+  \qquad
+  \ddot r=r\dot\theta^2,\quad \ddot\theta=-\frac{2\dot r\dot\theta}{r}.
+\end{equation}
+There is no force here: the ``centrifugal'' term $r\dot\theta^2$ and the ``Coriolis-like'' term $-2\dot r\dot\theta/r$ are the second term of~\eqref{eq:F-transf}. The second equation says $\frac{\dd}{\dd t}(r^2\dot\theta)=0$ (conservation of angular momentum, here trivially of the straight-line motion), and eliminating $\theta$ one recovers the straight line.
+\end{example}
+
+\begin{example}[Spherical pendulum]
+\label{ex:spherical}
+The configuration space is the sphere $S^2$ of radius $\ell$ with the kinetic metric $g=m\ell^2(\dd\theta^2+\sin^2\theta\,\dd\phi^2)$ ($\theta$ measured from the downward vertical). The non-zero Christoffel symbols are $\Gamma^\theta{}_{\phi\phi}=-\sin\theta\cos\theta$ and $\Gamma^\phi{}_{\theta\phi}=\cot\theta$; the force from $V=-mg_0\ell\cos\theta$ has $f_\theta=-mg_0\ell\sin\theta$, $f_\phi=0$. By Theorem~\ref{thm:newtonian},
+\begin{equation}
+  \ddot\theta=\sin\theta\cos\theta\,\dot\phi^2-\frac{g_0}{\ell}\sin\theta,\qquad
+  \ddot\phi=-2\cot\theta\,\dot\theta\dot\phi .
+\end{equation}
+The coordinates $(\theta,\phi)$ are singular at the poles, and the vector field in these coordinates is singular there (although the field on $TS^2$ is smooth). This is a reminder that the geometric field is the primary object and its coordinate expressions are secondary.
+\end{example}
+
+\begin{example}[Charged particle in a magnetic field]
+\label{ex:magnetic}
+In Gaussian units a particle of charge $e$ in a static magnetic field $\mathbf B(\mathbf x)$ obeys $m\ddot{\mathbf x}=\frac{e}{c}\,\dot{\mathbf x}\times\mathbf B$, so
+\begin{equation}
+  \Gamma=v^a\,\partial_{x^a}+\frac{e}{mc}\,\varepsilon_{abc}v^bB^c\,\partial_{v^a}.
+\end{equation}
+The force depends on the velocity (linearly), so the second-order field is not of the type ``spray $+$ position-dependent force''; it is ``spray $+$ vertical field linear in $v$''. This is the prototype of a \emph{gyroscopic} force: it does no work, $\Gamma(\tfrac12 m|v|^2)=\frac{e}{c}\,\mathbf v\cdot(\mathbf v\times\mathbf B)=0$, and it is odd in the velocity (Remark~\ref{rem:reversibility}).
+\end{example}
+
+\begin{example}[Linear friction]
+\label{ex:friction}
+For $f=-m\gamma\,v$ in $\R^n$ ($\gamma>0$) one has $\Gamma=v^a\partial_{x^a}-\gamma v^a\partial_{v^a}=v^a\partial_{x^a}-\gamma\Delta$. The kinetic energy decreases, $\Gamma(T)=-2\gamma T$, and the divergence of $\Gamma$ in Cartesian coordinates is $-n\gamma$: volumes in $TQ$ contract at a constant rate, in contrast with conservative systems (Liouville's theorem).
+\end{example}
+
+\section{Energy balance, first integrals and Killing symmetries}
+\label{sec:sode-energy}
+
+A function $\varphi$ on $TQ$ is a \emph{first integral} if $\Gamma(\varphi)=0$, i.e.\ if it is constant along integral curves. For a Newtonian system we can compute the derivative of the kinetic energy $T(v)=\tfrac12g(v,v)$ and of the momentum along a Killing field directly.
+
+\begin{proposition}[Balance laws]
+\label{prop:balance}
+Let $\Gamma=S_g+(\sharpg f)\vlift$ be a Newtonian field. Then
+\begin{enumerate}
+  \item[(a)] $\Gamma(T)=f_i\,v^i$ (power equals force times velocity);
+  \item[(b)] if $f=-\dd V$ with $V$ a function on $Q$, then $E=T+V$ is a first integral;
+  \item[(c)] if $X$ is a Killing vector field of $g$ and $p_X(v)=g(X,v)$, then $\Gamma(p_X)=f(X)$; in particular $p_X$ is a first integral when $f(X)=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The geodesic spray preserves $T$, because $S_g(T)=\tfrac12\partial_kg_{ij}v^kv^iv^j-\Gamma_{i,jk}v^iv^jv^k=0$ with $\Gamma_{i,jk}v^iv^jv^k=\tfrac12\partial_kg_{ij}v^kv^iv^j$ (Christoffel's formula). The force part gives $(\sharpg f)\vlift(T)=g_{ij}v^ig^{jk}f_k=f_iv^i$.
+
+(b) $\Gamma(V)=v^i\partial_iV=-f_iv^i$ cancels (a).
+
+(c) $S_g(g(X,v))=g(\nabla_vX,v)+g(X,\nabla_vv)=0$: the first term vanishes by the Killing equation and the second along a geodesic. The force part gives $g(X,\sharpg f)=f(X)$.
+\end{proof}
+
+Statement (c) is the Newtonian form of Noether's theorem: for $Q=S^2$ and $X=\partial_\phi$ it gives the conservation of $mr^2\sin^2\theta\,\dot\phi$ in Example~\ref{ex:spherical}; in general $f(X)$ is the torque about the symmetry axis and $\Gamma(p_X)=f(X)$ is the angular-momentum balance.
+
+\section{Constraints}
+\label{sec:sode-constraints}
+
+\subsection{Holonomic ideal constraints}
+
+Let $N\subset Q$ be an embedded submanifold with the induced metric $g_N$, so that $TN\subset TQ$. Suppose the motion is constrained to $N$ by \emph{ideal} constraints: the constraint force $r$ (a covector along $N$) does no virtual work, $r|_{TN}=0$ (d'Alembert's principle). The law of motion in the bigger space is $\nabla^Q_{\dot\gamma}\dot\gamma=\sharpg(f+r)$. The Gauss formula $\nabla^Q_{\dot\gamma}\dot\gamma=\nabla^N_{\dot\gamma}\dot\gamma+\mathrm{II}(\dot\gamma,\dot\gamma)$ splits the acceleration into a tangential part and a normal part with $\mathrm{II}$ the second fundamental form, and the tangential part gives
+\begin{equation}
+  \nabla^N_{\dot\gamma}\dot\gamma=\sharpg_N\bigl(f|_{TN}\bigr).
+\end{equation}
+
+\begin{proposition}
+\label{prop:constraint}
+The motion of a Newtonian system $(Q,g,f)$ under ideal holonomic constraints to $N\subset Q$ is described by the Newtonian system $(N,g_N,f|_{TN})$; that is, by the second-order field
+\[
+  \Gamma_N=S_{g_N}+\bigl(\sharpg_Nf|_{TN}\bigr)\vlift
+\]
+on $TN\subset TQ|_N$. The constraint force is determined by the normal component: $r=g\bigl(\mathrm{II}(v,v)\bigr)-f^{\perp}$.
+\end{proposition}
+
+Thus the class of Newtonian systems is closed under restriction to submanifolds, and the constraint forces are not unknown extra forces to be solved for simultaneously, but are recovered afterwards from the normal part of the equation.
+
+\begin{example}[String tension in the spherical pendulum]
+A particle of mass $m$ on the sphere $|\mathbf x|=\ell\subset\R^3$ under gravity $\mathbf f=-mg_0\hat{\mathbf z}$. The unit outward normal is $\mathbf n=\mathbf x/\ell$ and $\mathrm{II}(\mathbf v,\mathbf v)=-(|\mathbf v|^2/\ell)\,\mathbf n$. The constraint force is
+\begin{equation}
+  \mathbf r=-\frac{m}{\ell}\bigl(|\mathbf v|^2-g_0z\bigr)\,\mathbf n ,
+\end{equation}
+which at the bottom ($z=-\ell$) gives the tension $m|\mathbf v|^2/\ell+mg_0$: the weight plus the centripetal term.
+\end{example}
+
+\subsection{Beyond holonomic constraints}
+
+For linear nonholonomic constraints $D\subset TQ$ (a non-integrable distribution of admissible velocities), the Lagrange--d'Alembert principle again yields a motion described by a vector field on the \emph{submanifold} $D\subset TQ$ satisfying $T\tau\,\Gamma|_D=\mathrm{id}_D$, i.e.\ a second-order vector field \emph{along} $D$. However, it is no longer the restriction of a Newtonian field on $TQ$ to a $TN$, and it need not preserve the volume form in $D$. Examples such as the rolling disc or the knife-edge show how this changes the dynamics.
+
+\begin{remark}[Geometrization of conservative forces]
+\emergencystretch=2em
+At a fixed energy $E>V$ the \emph{unparametrized} trajectories of the Newtonian system $(Q,g,-\dd V)$ are the geodesics of the Jacobi (Maupertuis) metric $(E-V)\,g$. In this way a force problem is converted into a force-free (spray) problem on the same manifold, at the price of a metric that depends on $E$. This is in the spirit of Hertz's forceless mechanics: forces can often be traded for geometry, but the trade is not free.
+\end{remark}
+
+\section{Lagrangian systems and the inverse problem}
+\label{sec:sode-lagrange}
+
+\subsection{Lagrangian second-order field}
+
+Let $L:TQ\to\R$ be a Lagrangian. Define the Poincar\'e--Cartan one-form $\theta_L=J^*(\dd L)=\frac{\partial L}{\partial v^i}\,\dd q^i$, the two-form $\omega_L=-\dd\theta_L$ and the energy $E_L=\Delta(L)-L=v^i\frac{\partial L}{\partial v^i}-L$. In coordinates
+\begin{equation}
+  \omega_L=W_{jk}\,\dd q^j\wedge\dd v^k+\frac{\partial^2L}{\partial v^j\partial q^k}\,\dd q^j\wedge\dd q^k,\qquad
+  W_{jk}=\frac{\partial^2L}{\partial v^j\partial v^k}.
+\end{equation}
+$L$ is called \emph{regular} if the Hessian $W_{jk}$ is non-degenerate; then $\omega_L$ is a symplectic form on $TQ$.
+
+\begin{theorem}[Lagrangian second-order field]
+\label{thm:lagrange-sode}
+If $L$ is regular, there is a unique vector field $\Gamma_L$ on $TQ$ such that
+\begin{equation}
+  \ins_{\Gamma_L}\omega_L=\dd E_L .
+  \label{eq:lagrange-intrinsic}
+\end{equation}
+It is second-order, and its integral curves project to the solutions of the Euler--Lagrange equations $\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^i}=\frac{\partial L}{\partial q^i}$. Explicitly,
+\begin{equation}
+  \Gamma_L=v^i\partial_{q^i}+W^{ij}\Bigl(\frac{\partial L}{\partial q^j}-\frac{\partial^2L}{\partial v^j\partial q^k}\,v^k\Bigr)\partial_{v^i},
+  \label{eq:lagrange-sode}
+\end{equation}
+where $W^{ij}$ is the inverse of $W_{ij}$.
+\end{theorem}
+
+\begin{proof}
+Write $\Gamma=A^j\partial_{q^j}+B^j\partial_{v^j}$. Contracting,
+\[
+  \ins_\Gamma\omega_L=W_{jk}\bigl(A^j\dd v^k-B^k\dd q^j\bigr)+L_{v^jq^k}\bigl(A^j\dd q^k-A^k\dd q^j\bigr),
+\]
+while $\dd E_L=\bigl(L_{v^jq^k}v^j-L_{q^k}\bigr)\dd q^k+W_{jk}v^j\dd v^k$. Comparing the coefficients of $\dd v^k$ gives $W_{jk}A^j=W_{jk}v^j$, i.e.\ $A^j=v^j$, because $W$ is invertible: $\Gamma$ is automatically second-order. The coefficients of $\dd q^m$ then give $W_{mk}B^k=L_{q^m}-L_{v^mq^k}v^k$, which is~\eqref{eq:lagrange-sode} and, written as $W_{mk}\ddot q^k+L_{v^mq^k}\dot q^k=L_{q^m}$, the Euler--Lagrange equations.
+\end{proof}
+
+For the Newtonian Lagrangian $L=\tfrac12g_{ij}(q)v^iv^j-V(q)$ one has $W=g$ and
+\[
+  B^i=g^{im}\bigl(\tfrac12\partial_mg_{jk}-\partial_kg_{mj}\bigr)v^jv^k-g^{im}\partial_mV,
+\]
+which is exactly $-\Gamma^i{}_{jk}v^jv^k+g^{im}f_m$ with $f=-\dd V$:
+\[
+  \Gamma_L=S_g+(\sharpg f)\vlift\qquad(f=-\dd V),
+\]
+in agreement with Theorem~\ref{thm:newtonian}. The magnetic Lagrangian of Example~\ref{ex:magnetic}, $L=\tfrac12m|\mathbf v|^2+\frac ec\,\mathbf A\cdot\mathbf v$, is also regular, $W=m\delta$, and gives $m\ddot{\mathbf x}=\frac ec\,\dot{\mathbf x}\times(\nabla\times\mathbf A)$: a velocity-dependent force may still be Lagrangian.
+
+\subsection{Not every second-order field is Lagrangian}
+
+The map $L\mapsto\Gamma_L$ associates a second-order field with a Lagrangian. The converse, the \emph{inverse problem of the calculus of variations}, asks which second-order fields are of the form $\Gamma_L$. The answer is given by the Helmholtz conditions, which are restrictive: for one degree of freedom a local Lagrangian always exists (a classical result of Darboux), but for $n\ge2$ there are second-order fields with no Lagrangian whatsoever (Douglas solved the case $n=2$ completely). Dissipative systems provide a standard example of the delicacy of the problem: for $\ddot x=-\gamma\dot x$ the time-dependent Caldirola--Kanai Lagrangian $L=\tfrac12m\,e^{\gamma t}\dot x^2$ works, while a ``natural'' time-independent $T-V$ Lagrangian does not exist. For Newtonian mechanics in the sense of this chapter, the \emph{second-order field is therefore the more fundamental object}, and the Lagrangian is additional structure that exists in important cases.
+
+\subsection{Hamiltonian form}
+
+If $L$ is hyperregular, the Legendre map $\mathbb FL:TQ\to T^*Q$, $(q,v)\mapsto(q,\partial L/\partial v)$ is a diffeomorphism, $\omega_L=\mathbb FL^*\omega_{\mathrm{can}}$ with $\omega_{\mathrm{can}}=\dd q^i\wedge\dd p_i$, and $\mathbb FL_*\Gamma_L$ is the Hamiltonian vector field of $H=E_L\circ\mathbb FL^{-1}$. In this way the SODE field is the Newtonian (``velocity'') face of the same dynamics whose Hamiltonian (``momentum'') face lives on $T^*Q$.
+
+\section{What the geometry does and does not say}
+\label{sec:sode-limits}
+
+The geometry of second-order fields is an ideal-world statement about the \emph{form} of a law of motion: the state is $(q,v)$, the law prescribes the acceleration, and the rest is the theory of ordinary differential equations on $TQ$. It says nothing about which functions $F^i$ occur in nature. This is an empirical matter. Two comments illustrate that the form itself can fail.
+
+\begin{itemize}
+  \item \emph{Radiation reaction.} The Abraham--Lorentz--Dirac equation for a radiating charge contains the third derivative of the position, so it is not a second-order field on $TQ$ and needs an enlarged state space $T^{(2)}Q$; its solutions include ``runaway'' motions. Equations with delays or memory kernels leave the finite-dimensional state space altogether.
+  \item \emph{Dry friction.} Coulomb friction is discontinuous in $v$ at $v=0$, so $F^i$ is not Lipschitz there and uniqueness fails; one has to replace the field by a differential inclusion. Here an idealization (a sharp transition between sticking and sliding) conflicts with the hypotheses of Theorem~\ref{thm:determinism}.
+\end{itemize}
+
+A further remark concerns computation. Every numerical solver integrates a second-order field in a fixed chart, and by~\eqref{eq:F-transf} the chart matters: the Euler method applied to Example~\ref{ex:polar} in polar coordinates does not produce straight lines, even though the same method in Cartesian coordinates does. The coordinate-free statement ``$\Gamma=S_g$'' is invariant; its discretizations are not. Geometric integrators try to preserve selected invariant structure ($\omega_L$, first integrals, reversibility) rather than the coordinate expression.
+
+\section{Summary: a dictionary}
+\label{sec:sode-summary}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{5.4cm}p{8.2cm}@{}}
+\hline
+\textbf{Newtonian notion} & \textbf{Geometric object} \\
+\hline
+Configuration space & manifold $Q$ \\
+State (position, velocity) & point of $TQ$ \\
+Kinematic relation $v=\dot q$ & $T\tau\circ\Gamma=\mathrm{id}$, equivalently $J\Gamma=\Delta$ \\
+Law of motion & second-order vector field $\Gamma$ on $TQ$, $\Gamma=v^i\partial_{q^i}+F^i\partial_{v^i}$ \\
+Trajectory & projection $\tau\circ c$ of an integral curve $c$ of $\Gamma$ \\
+Determinism & uniqueness of integral curves through each point of $TQ$ \\
+Mass & kinetic metric $g$ on $Q$ \\
+Inertia (first law) & geodesic spray $S_g$ (reference second-order field) \\
+Force (second law) & vertical vector field $(\sharpg f)\vlift=\Gamma-S_g$ \\
+Inertial ``forces'' & inhomogeneous term $\varphi^a_{,ij}v^iv^j$ in~\eqref{eq:F-transf}, i.e.\ Christoffel symbols \\
+Power / energy balance & $\Gamma(T)=f_iv^i$, $\Gamma(T+V)=0$ \\
+Momentum balance (Noether) & $\Gamma(g(X,v))=f(X)$ for Killing $X$ \\
+Ideal holonomic constraint & restriction to $TN$ with induced metric \\
+Lagrange's equations & $\ins_{\Gamma_L}\omega_L=\dd E_L$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Starting from Cartesian $\Gamma=v^x\partial_x+v^y\partial_y$, apply the transformation law~\eqref{eq:F-transf} to $r=\sqrt{x^2+y^2}$, $\theta=\arctan(y/x)$ and verify the formulas of Example~\ref{ex:polar}.
+\end{exercise}
+
+\begin{exercise}
+Show that the set of second-order fields on $TQ$ is closed under convex combinations $t\Gamma_1+(1-t)\Gamma_2$, but not under addition $\Gamma_1+\Gamma_2$. Explain, using Proposition~\ref{prop:affine}, why the sum of two \emph{forces} is meaningful.
+\end{exercise}
+
+\begin{exercise}
+Show that a spray whose $F^i$ are polynomial in $v$ has the form $F^i=-\Gamma^i{}_{jk}(q)\,v^jv^k$ with $\Gamma^i{}_{jk}=\Gamma^i{}_{kj}$, and that~\eqref{eq:F-transf} then becomes the transformation law of the coefficients of a symmetric linear connection. Compute $-\tfrac12\,\partial F^i/\partial v^j$ and compare with the nonlinear connection mentioned after Proposition~\ref{prop:spray}.
+\end{exercise}
+
+\begin{exercise}
+For the linear friction field of Example~\ref{ex:friction} with $n=2$, compute the divergence of $\Gamma$ with respect to the Cartesian volume $\dd x\,\dd y\,\dd v^x\,\dd v^y$ (it is $-2\gamma$). Show that the divergence with respect to the coordinate volume $\dd r\,\dd\theta\,\dd\dot r\,\dd\dot\theta$ in polar coordinates is $-2\gamma-2\dot r/r$. How is this reconciled with the fact that contraction of volume is a coordinate-independent statement?
+\end{exercise}
+
+\begin{exercise}
+For the spherical pendulum, use Proposition~\ref{prop:balance} to find two first integrals, and reduce the motion to a one-dimensional problem for $\theta$ with an effective potential. Describe the possible range of $\theta$.
+\end{exercise}
+
+\begin{exercise}
+Show that the magnetic field force in Example~\ref{ex:magnetic} does not satisfy $F^a(q,-v)=F^a(q,v)$, but that the reversal $v\mapsto-v$ together with $\mathbf B\mapsto-\mathbf B$ maps $\Gamma_{\mathbf B}$ to $-\Gamma_{-\mathbf B}$.
+\end{exercise}
+
+\section*{Notes and further reading}
+\addcontentsline{toc}{section}{Notes and further reading}
+
+The geometry of the tangent bundle (vertical lift, Liouville field, vertical endomorphism, complete lifts) is developed in K.~Yano and S.~Ishihara, \emph{Tangent and Cotangent Bundles} (Dekker, 1973). The treatment of second-order fields used here, including sprays, the intrinsic Lagrangian equation~\eqref{eq:lagrange-intrinsic} and the nonlinear connection, follows M.~Crampin, ``Tangent bundle geometry for Lagrangian dynamics'', \emph{J.\ Phys.\ A} \textbf{16} (1983) 3755, and M.~de~Le\'on and P.~R.~Rodrigues, \emph{Methods of Differential Geometry in Analytical Mechanics} (North-Holland, 1989). Classical mechanics on manifolds is covered in V.~I.~Arnold, \emph{Mathematical Methods of Classical Mechanics} (Springer), and R.~Abraham and J.~E.~Marsden, \emph{Foundations of Mechanics} (Benjamin/Cummings); the affine-connection formulation of constrained mechanical systems is treated in F.~Bullo and A.~D.~Lewis, \emph{Geometric Control of Mechanical Systems} (Springer, 2005). The inverse problem is discussed in J.~Douglas, ``Solution of the inverse problem of the calculus of variations'', \emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{50} (1941) 71--128.

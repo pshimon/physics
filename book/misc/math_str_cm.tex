@@ -1,0 +1,5757 @@
+\section{The mathematical structure of classical mechanics}
+Classical mechanics is not simply a collection of differential equations
+describing the motion of particles. It is a mathematical framework that
+combines several structures:
+\begin{enumerate}
+ \item Configuration spaces and their geometry.
+\item Tangent and cotangent bundles.
+\item Variational principles and Lagrangian dynamics.
+\item Symplectic geometry and Hamiltonian dynamics.
+\item Groups, symmetries, and conservation laws.
+\item Constraints and reduction.
+\item Differential equations and dynamical systems.
+\item Geometry of phase space and statistical descriptions.
+\end{enumerate}
+These structures are related, but they are not identical, and none should be
+regarded as merely a different notation for the others.
+
+ An important distinction throughout is between the kinematical structure
+ (what  states and motions are possible) and the dynamical structure (what
+ determines  the actual evolution).
+
+\subsection{ Configuration space: the kinematical starting point}
+Consider a mechanical system with \(n\) degrees of freedom.
+Its configuration is specified by generalized coordinates
+\[q=(q^1,\ldots,q^n).\]
+The collection of all possible configurations forms an \(n\)-dimensional
+configuration manifold \(Q\).
+
+The use of a manifold rather than simply \(\mathbb R^n\) is important. For example:
+\begin{itemize}
+   \item A free particle in three-dimensional space has \(Q=\mathbb R^3\).
+   \item A particle constrained to a sphere has \(Q=S^2\).
+   \item A rigid body has configuration space related to \(SO(3)\).
+   \item A double pendulum has configuration space \(S^1\times S^1\).
+\end{itemize}
+The coordinates \(q^i\) are local coordinates on \(Q\). Different coordinate
+systems are related by transition functions:
+\[q'^i=f^i(q^1,\ldots,q^n).\]
+The physical configuration does not depend on the chosen chart.
+
+\paragraph{Tangent bundle}
+A motion is a curve in configuration space:
+\[q(t):I\longrightarrow Q.\]
+At each point, its velocity belongs to the tangent space \(T_qQ\):
+\[\dot q(t)\in T_{q(t)}Q.\]
+The collection of all possible positions and velocities is the tangent bundle
+\[TQ=\bigcup_{q\in Q}T_qQ.\]
+Thus, the instantaneous kinematical state is
+\[(q,\dot q)\in TQ.\]
+This is the natural arena for Lagrangian mechanics.
+Notice that the tangent bundle has dimension \(2n\), twice the dimension of
+configuration space.
+
+\subsection{Lagrangian mechanics: dynamics on the tangent bundle}
+The central object is the Lagrangian
+\[L:TQ\times\mathbb R\longrightarrow\mathbb R,\]
+or locally,
+\[L=L(q,\dot q,t).\]
+For a standard conservative mechanical system,
+\[L(q,\dot q)=T(q,\dot q)-V(q).\]
+The dynamics is determined by Hamilton's principle:
+\[
+\boxed{
+\delta S=0,
+\qquad
+S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,dt.
+}
+\]
+The variations satisfy fixed endpoint conditions,
+\[\delta q(t_1)=\delta q(t_2)=0.\]
+This gives the Euler–Lagrange equations:
+\[
+\boxed{
+\frac{d}{dt}\frac{\partial L}{\partial\dot q^i}
+-
+\frac{\partial L}{\partial q^i}=0.
+}
+\]
+These are generally second-order differential equations.
+
+\paragraph{Geometric interpretation}
+
+The Lagrangian is a scalar function on the tangent bundle, and its derivatives
+determine a dynamical vector field.
+For a regular Lagrangian,
+\[
+\det\left(
+\frac{\partial^2L}
+{\partial\dot q^i\partial\dot q^j}
+\right)\neq0,
+\]
+the Euler–Lagrange equations can be solved for the accelerations:
+\[\ddot q^i=f^i(q,\dot q,t).\]
+
+Consequently, they define a vector field on \(TQ\), possibly with explicit time
+dependence. In other words, Lagrangian mechanics describes a flow in
+position-velocity space.
+
+\paragraph{Example: natural mechanical system}
+
+For a particle moving on a Riemannian configuration manifold,
+\[L(q,\dot q)=\frac12 g_{ij}(q)\dot q^i\dot q^j-V(q).\]
+The equations become
+\[
+\boxed{
+\ddot q^i+
+\Gamma^i_{jk}\dot q^j\dot q^k
+=
+-g^{ij}\partial_jV.
+}
+\]
+Here \(\Gamma^i_{jk}\) are the Christoffel symbols of the metric.
+This equation illustrates an important point: geometry enters mechanics not
+merely through coordinates, but through the kinetic structure of the system.
+
+\subsection{ Legendre transformation: from velocities to momenta} 
+
+Lagrangian mechanics uses positions and velocities. Hamiltonian mechanics uses
+positions and momenta. The transition is made by the Legendre transformation: 
+\[    p_i=\frac{\partial L}{\partial\dot q^i}. \]
+The momenta \(p_i\) are naturally covectors, so the new state space is the 
+cotangent bundle
+\[T^*Q=\bigcup_{q\in Q}T_q^*Q.\]
+A point in this space is
+\[(q,p)=(q^1,\ldots,q^n,p_1,\ldots,p_n).\]
+
+The Legendre transformation is the mapping
+\[\mathbb FL:TQ\longrightarrow T^*Q,\]
+given locally by
+\[(q,\dot q)\mapsto(q,p).\]
+If the Lagrangian is regular, this mapping is locally invertible.
+The Hamiltonian is defined by
+\[\boxed{H(q,p,t)=p_i\dot q^i-L(q,\dot q,t),}\]
+where the velocities are expressed in terms of \(q,p,t\).
+
+For a natural mechanical system,
+\[L=\frac12g_{ij}\dot q^i\dot q^j-V(q),\]
+we obtain
+\[H=\frac12g^{ij}p_ip_j+V(q).\]
+The Hamiltonian is therefore a function on the cotangent bundle:
+\[H:T^*Q\times\mathbb R\longrightarrow\mathbb R.\]
+This is the natural setting for Hamiltonian mechanics.
+
+\subsection{Symplectic geometry: the fundamental structure of Hamiltonian
+mechanics}
+The cotangent bundle possesses a canonical geometrical structure: a symplectic
+form.
+In local coordinates \((q^i,p_i)\), it is
+\[\boxed{\omega=dq^i\wedge dp_i.}\]
+There is a deeper reason for its existence.
+The cotangent bundle possesses a canonical one-form, sometimes called the
+Liouville or tautological one-form:
+\[\theta=p_i\,dq^i.\]
+The symplectic form is obtained from it by differentiation, with the convention
+\[\omega=-d\theta=dq^i\wedge dp_i.\]
+Thus, symplectic geometry is not an additional structure arbitrarily imposed on
+phase space. It arises naturally from the cotangent bundle.
+
+A symplectic form has two defining properties:
+\[d\omega=0,\]
+and
+\[\omega\text{ is nondegenerate}.\]
+The first means that it is closed; the second means that it establishes an
+invertible correspondence between tangent and cotangent vectors.
+
+\paragraph{Hamiltonian vector field}
+Every sufficiently smooth Hamiltonian \(H\) determines a vector field \(X_H\) 
+through
+\[\boxed{\iota_{X_H}\omega=dH.}\]
+Writing
+\[X_H=\dot q^i\frac{\partial}{\partial q^i}+
+\dot p_i\frac{\partial}{\partial p_i},\]
+we obtain Hamilton's equations:
+\[
+\boxed{
+\dot q^i=\frac{\partial H}{\partial p_i},
+\qquad
+\dot p_i=-\frac{\partial H}{\partial q^i}.
+}
+\]
+Thus, the dynamics is a flow on the symplectic manifold \(T^*Q\).
+This gives a particularly elegant interpretation:
+\begin{itemize}
+   \item The Hamiltonian is a scalar function.
+   \item The symplectic form converts its differential into a vector field.
+   \item The vector field generates the time evolution.
+\end{itemize}
+
+\paragraph{Symplectic transformations}
+A transformation
+\[\Phi:T^*Q\longrightarrow T^*Q\]
+is symplectic if
+\[\Phi^*\omega=\omega.\]
+Such transformations preserve the symplectic structure.
+Canonical transformations are precisely the transformations preserving this
+structure (locally, with the usual qualifications concerning time-dependent
+transformations).
+This is why canonical transformations are so important: they change the
+description of the system without changing its underlying Hamiltonian
+geometrical structure.
+
+\paragraph{Liouville's theorem}
+Hamiltonian evolution preserves the symplectic form:
+\[\mathcal L_{X_H}\omega=0.\]
+Consequently, it also preserves the phase-space volume form
+\[\frac{\omega^n}{n!}.\]
+In canonical coordinates,
+\[d\Gamma=dq^1\cdots dq^n dp_1\cdots dp_n.\]
+This is Liouville's theorem.
+It is one of the most important connections between ordinary mechanics and
+statistical mechanics.
+
+\subsection{ Poisson geometry: an alternative formulation}
+The symplectic structure can also be expressed through Poisson brackets.
+For two functions \(F,G\) on phase space,
+\[
+\boxed{
+\{F,G\}
+=
+\frac{\partial F}{\partial q^i}
+\frac{\partial G}{\partial p_i}
+-
+\frac{\partial F}{\partial p_i}
+\frac{\partial G}{\partial q^i}.
+}
+\]
+The evolution of any dynamical quantity \(F(q,p,t)\) is
+\[
+\boxed{
+\frac{dF}{dt}
+=
+\frac{\partial F}{\partial t}
++\{F,H\}.
+}
+\]
+In particular,
+\[
+\frac{dH}{dt}=\frac{\partial H}{\partial t}.
+\]
+Therefore, an autonomous Hamiltonian is conserved.
+
+The Poisson bracket satisfies three important properties:
+\begin{description}
+    \item [Antisymmetry:] \[{F,G}=-{G,F}.\]
+    \item [Jacobi identity:] \[{F,{G,K}}+{G,{K,F}}+{K,{F,G}}=0.\]
+    \item [Leibniz rule:] \[{F,GK}={F,G}K+G{F,K}.\]
+\end{description}
+These properties define a Poisson algebra of observables.
+
+The relationship between symplectic and Poisson geometry deserves emphasis.
+A symplectic manifold has a nondegenerate Poisson structure. However, a Poisson
+manifold need not be symplectic: its Poisson tensor may be degenerate.
+This generalization is important in mechanics with constraints, systems with
+Casimir invariants, rigid-body dynamics and continuum mechanics.
+
+For example, the angular momentum variables of a rigid body satisfy
+\[\{M_i,M_j\}=\epsilon_{ijk}M_k.\]
+This is a Lie–Poisson structure. The corresponding Poisson tensor is
+degenerate, and
+\[C=M_1^2+M_2^2+M_3^2\]
+is a Casimir invariant.
+The motion takes place on the corresponding symplectic leaves, which are
+spheres of constant angular momentum magnitude.
+
+\subsection{ Symmetry and group actions}
+Another fundamental mathematical structure is group theory.
+A symmetry group acts on the configuration space, phase space, or both.
+Let \(G\) be a Lie group acting on \(Q\):
+\[q\longmapsto g\cdot q.\]
+
+For example:
+\begin{itemize}
+   \item Spatial translations: \(G=\mathbb R^3\).
+   \item Spatial rotations: \(G=SO(3)\).
+   \item Galilean transformations: the Galilei group.
+   \item Relativistic transformations: the Poincaré group.
+\end{itemize}
+The action on configuration space induces an action on the tangent and
+cotangent bundles.
+
+For a Hamiltonian system, a particularly important case is a symplectic group
+action:
+\[\Phi_g^*\omega=\omega.\]
+If the Hamiltonian is also invariant,
+\[H\circ\Phi_g=H,\]
+the group action represents a dynamical symmetry.
+
+\paragraph{Momentum map}
+The relation between continuous symmetries and conservation laws is expressed
+geometrically through the momentum map
+\[\boxed{J:T^*Q\longrightarrow\mathfrak g^*,}\]
+where \(\mathfrak g\) is the Lie algebra of \(G\).
+For every element \(\xi\in\mathfrak g\), the corresponding conserved quantity
+is
+\[J_\xi=\langle J,\xi\rangle.\]
+Under the usual assumptions,
+\[\{J_\xi,H\}=0.\]
+This is the geometrical form of Noether's theorem.
+
+One must distinguish the symmetry of the equations from the symmetry of a
+particular solution. A system may possess a large symmetry group even when a
+particular trajectory does not exhibit that symmetry.
+
+\subsection{ Constraints and reduction}
+Not every mechanical system can be described by an unconstrained Hamiltonian on
+the full cotangent bundle.
+Constraints arise for several different physical reasons.
+
+\paragraph{ Holonomic constraints}
+A holonomic constraint has the form
+\[f_a(q,t)=0.\]
+It restricts the allowed configurations to a submanifold
+\[Q_c\subset Q.\]
+For example, a particle constrained to a sphere satisfies
+\[x^2+y^2+z^2=R^2.\]
+The system can often be described using fewer generalized coordinates.
+
+\paragraph{Nonholonomic constraints}
+A nonholonomic constraint may involve velocities:
+\[A^a_i(q,t)\dot q^i+A^a_0(q,t)=0.\]
+Such constraints cannot, in general, be integrated into restrictions on 
+configuration space. The rolling disk is a familiar example.
+The distinction between holonomic and nonholonomic constraints is essential
+because the corresponding variational and dynamical procedures are not
+generally equivalent.
+
+\paragraph{Hamiltonian constraints}
+In Hamiltonian mechanics, constraints are expressed as equations on phase 
+space:
+\[\phi_a(q,p)=0.\]
+Dirac's theory distinguishes first-class and second-class constraints.
+For second-class constraints, one introduces the Dirac bracket:
+\[\{F,G\}_D=\{F,G\}-\{F,\phi_a\}(C^{-1})^{ab}\{\phi_b,G\},\]
+where
+\[C_{ab}=\{\phi_a,\phi_b\}.\]
+For first-class constraints, the constraints generate gauge transformations
+under suitable regularity assumptions.
+
+\paragraph{Symplectic reduction}
+Suppose a Lie group \(G\) acts symplectically on phase space with momentum map
+\(J\). Under suitable regularity and freeness assumptions, the reduced phase 
+space is
+\[\boxed{\mathcal P_{\mathrm{red}}=J^{-1}(\mu)/G_\mu,}\]
+where \(G_\mu\) is the isotropy subgroup of \(\mu\in\mathfrak g^*\).
+This is the Marsden–Weinstein reduction procedure.
+It is important physically because it removes redundant degrees of freedom
+associated with symmetries.
+One should distinguish reduction by symmetry from imposing physical
+constraints: the two procedures can be related, but they are conceptually
+different.
+
+\subsection{Differential geometry of dynamical systems}
+Classical mechanics is also a particular branch of the general theory of
+dynamical systems.
+A dynamical system is specified by a state space \(M\) and a vector field
+\[X:M\longrightarrow TM.\]
+The evolution is determined by
+\[\frac{dz}{dt}=X(z).\]
+For a Hamiltonian system,
+\[M=T^*Q,\qquad X=X_H.\]
+For a regular Lagrangian system, the state space can instead be taken as \(TQ\).
+
+The solutions define a flow
+\[\Phi_t:M\longrightarrow M,\]
+satisfying
+\[\Phi_0=\operatorname{id},\qquad\Phi_{t+s}=\Phi_t\circ\Phi_s.\]
+This is the mathematical expression of deterministic time evolution, provided
+the relevant existence and uniqueness conditions hold.
+
+\paragraph{Autonomous and nonautonomous systems}
+An autonomous system has
+\[\dot z=X(z).\]
+A nonautonomous system has
+\[\dot z=X(z,t).\]
+An explicitly time-dependent Hamiltonian,
+\[H=H(q,p,t),\]
+can be converted into an autonomous Hamiltonian system by extending phase 
+space. Introduce a new canonical pair \((t,p_t)\), and define
+\[\boxed{K(q,p,t,p_t)=H(q,p,t)+p_t.}\]
+The extended Hamilton equations include
+\[\frac{dt}{d\tau}=1,\qquad\frac{dp_t}{d\tau}=-\frac{\partial H}{\partial t}.\]
+Thus, physical time becomes a coordinate in an enlarged phase space.
+This is a useful example of a general principle: a system that does not possess
+a particular structure in its original description may acquire it in an
+appropriately extended space.
+
+\paragraph{Integrability}
+A Hamiltonian system with \(n\) degrees of freedom is Liouville integrable if
+it possesses \(n\) independent conserved quantities
+\[F_1=H,F_2,\ldots,F_n\]
+which are in involution:
+\[\{F_i,F_j\}=0.\]
+Under suitable regularity assumptions, the regular common level sets of these
+integrals are locally foliated by invariant tori.
+The motion can then be described using action-angle variables:
+\[(I_1,\ldots,I_n,\theta_1,\ldots,\theta_n).\]
+The Hamiltonian depends only on the actions:
+\[H=H(I_1,\ldots,I_n),\]
+and the equations become
+\[\dot I_i=0,\qquad\dot\theta_i=\omega_i(I).\]
+This is the geometrical basis of classical integrability.
+Nonintegrable systems, on the other hand, can exhibit chaotic behavior,
+sensitive dependence on initial conditions, and complicated invariant sets.
+This introduces another important distinction: the existence of a well-defined
+deterministic dynamical law does not imply that its solutions can be expressed
+in closed analytical form.
+
+\subsection{Variational geometry and the geometry of paths}
+There is another structure which deserves separate attention: the geometry of
+trajectories themselves.
+The action functional
+\[S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,dt\]
+is a functional on a space of curves.
+The Euler–Lagrange equations identify its stationary curves.
+For a free particle,
+\[L=\frac12m\dot{\mathbf r}^{\,2},\]
+the equations are
+\[\ddot{\mathbf r}=0.\]
+The trajectories are straight lines traversed uniformly.
+For a natural mechanical system,
+\[L=T-V,\]
+the trajectories are influenced by the potential and the kinetic metric.
+There is also a useful connection with geometrical optics and the geometry of 
+geodesics.
+
+For a time-independent conservative system with energy \(E\), the
+Maupertuis–Jacobi principle allows the trajectories at fixed energy to be
+interpreted as geodesics of the Jacobi metric
+\[\boxed{g^{(J)}_{ij}=2(E-V(q))g_{ij}.}\]
+This statement applies in the region where \(E>V(q)\), with suitable 
+qualifications at turning points.
+
+It is worth distinguishing two variational principles:
+\begin{enumerate}
+   \item Hamilton's principle uses fixed initial and final times.
+   \item Maupertuis' principle uses fixed energy and allows the travel 
+       time to vary.
+\end{enumerate}
+They describe the same mechanical trajectories under appropriate conditions,
+but they are not the same variational problem.
+This distinction is particularly important when studying transformations of
+mechanical systems, the Hamilton–Jacobi equation, and the relation between
+dynamics and geometry.
+
+\subsection{Hamilton–Jacobi theory}
+Hamilton–Jacobi theory provides another formulation of classical mechanics.
+The central object is Hamilton's principal function
+\[S(q,t).\]
+It satisfies
+\[\boxed{\frac{\partial S}{\partial t}+
+H\left(q,\frac{\partial S}{\partial q},t\right)=0.
+}\]
+The canonical momenta are given by
+\[p_i=\frac{\partial S}{\partial q^i}.\]
+The Hamilton–Jacobi equation is a first-order nonlinear partial differential 
+equation.
+Its importance is that a sufficiently complete solution can generate a
+canonical transformation to new variables in which the dynamics becomes trivial
+or particularly simple.
+
+For an autonomous Hamiltonian, one often writes
+\[S(q,t)=W(q)-Et,\]
+obtaining the time-independent equation
+\[H\left(q,\frac{\partial W}{\partial q}\right)=E.\]
+
+However, one should not identify Hamilton–Jacobi theory with the general
+solution of every mechanical problem. Caustics, multiple branches of the
+action, and singularities of the projection from Lagrangian submanifolds to
+configuration space can complicate its global interpretation.
+
+\paragraph{Lagrangian submanifolds}
+A particularly illuminating geometrical interpretation is obtained by 
+considering a submanifold
+\[\Lambda\subset T^*Q\]
+of dimension \(n\) on which
+\[\omega|_\Lambda=0.\]
+Such a submanifold is called Lagrangian.
+If locally it is the graph of a differential,
+\[p_i=\frac{\partial S}{\partial q^i},\]
+then it is generated by the function \(S\).
+Hamiltonian evolution transports Lagrangian submanifolds into Lagrangian
+submanifolds.
+This provides the geometrical foundation of Hamilton–Jacobi theory and
+establishes a connection with geometrical optics and semiclassical mechanics.
+
+\subsection{ Classical statistical mechanics: distributions on phase space}
+The preceding discussion describes an individual mechanical system with a 
+definite phase-space point \(z=(q,p)\).
+But one can also describe an ensemble of systems.
+The state is then a probability density \(\rho(q,p,t)\) 
+on phase space, normalized by
+\[\int_{T^*Q}\rho(q,p,t)\,d\Gamma=1.\]
+The evolution of the density is governed by the Liouville equation:
+\[\boxed{\frac{\partial\rho}{\partial t}+\{\rho,H\}=0.}\]
+Equivalently,
+\[
+\frac{\partial\rho}{\partial t}
++
+\frac{\partial\rho}{\partial q^i}
+\frac{\partial H}{\partial p_i}
+-
+\frac{\partial\rho}{\partial p_i}
+\frac{\partial H}{\partial q^i}
+=0.
+\]
+This equation expresses the conservation of probability under Hamiltonian flow.
+
+An ensemble state can be viewed as a probability measure on phase space, rather
+than necessarily a smooth density. In particular, an individual pure mechanical
+state corresponds to a delta measure:
+\[\rho(q,p)=\delta(q-q_0)\delta(p-p_0).\]
+This observation provides a useful conceptual bridge between mechanics and
+statistical mechanics.
+In this sense, individual mechanics can indeed be regarded as a special case of
+statistical mechanics in which the probability distribution is concentrated at
+a single phase-space point.
+
+However, the distinction between individual trajectories and statistical
+ensembles is not the only difference between mechanics and statistical
+mechanics. Thermodynamic limits, coarse-graining, typicality, ergodicity, and
+the emergence of macroscopic behavior introduce additional issues.
+
+\paragraph{Beyond Liouville dynamics}
+The Liouville equation describes reversible Hamiltonian evolution. 
+More general statistical descriptions may involve:
+\begin{itemize}
+   \item Fokker–Planck equations;
+   \item Boltzmann equations;
+   \item master equations;
+   \item kinetic equations;
+   \item equations with dissipation or stochastic forcing.
+\end{itemize}
+These require additional structures beyond ordinary symplectic Hamiltonian
+mechanics.
+
+\subsection{A further structure: contact geometry and dissipative mechanics}
+Symplectic geometry is the natural framework for conservative Hamiltonian
+mechanics, but it is not the only possible geometrical framework for mechanics.
+For dissipative systems, contact geometry provides a useful generalization.
+A contact manifold has odd dimension \(2n+1\) and possesses a one-form \(\eta\) satisfying
+\[\eta\wedge(d\eta)^n\neq0.\]
+A contact Hamiltonian \(H\) generates a vector field that, in canonical contact
+coordinates \((q^i,p_i,s)\), can be written as
+\[\dot q^i=\frac{\partial H}{\partial p_i},\]
+\[\dot p_i=-\frac{\partial H}{\partial q^i}
+-p_i\frac{\partial H}{\partial s},
+\]
+\[\dot s=p_i\frac{\partial H}{\partial p_i}-H.\]
+In particular,
+\[\frac{dH}{dt}=-\frac{\partial H}{\partial s}
+\left(p_i\frac{\partial H}{\partial p_i}\right)
+\]
+for an autonomous contact Hamiltonian.
+The energy need not be conserved.
+This is one geometrical way to incorporate dissipation into a generalized Hamiltonian framework.
+It is not, however, a universal replacement for all dissipative mechanics. For
+example, systems with memory, nonlocal interactions, or arbitrary friction may
+require other formulations, such as Herglotz variational principles or
+extended-system approaches.
+
+\subsection{ What is fundamental and what is secondary?}
+There is an important conceptual question here: which of these structures
+should be regarded as fundamental?
+I would distinguish three levels.
+
+First: kinematics.
+The configuration manifold \(Q\), together with its tangent and cotangent
+bundles, describes what the states of the system are and how they transform
+under changes of coordinates.
+
+Second: dynamics.
+The Lagrangian or Hamiltonian specifies the physical law governing evolution.
+The variational principle and the corresponding differential equations provide
+alternative formulations of that law.
+
+Third: additional geometrical and algebraic structures.
+Symmetries, conservation laws, integrability, constraints, reduction, and
+statistical descriptions provide further ways of understanding, simplifying, or
+generalizing the dynamics.
+
+One qualification is important: this hierarchy is not universal. For example,
+in general relativity the spacetime metric is itself dynamical, and in gauge
+theories constraints and symmetries are central rather than secondary.
+Similarly, nonholonomic mechanics does not always fit neatly into the standard
+symplectic picture.
+
+I would not organize the mathematical foundations of mechanics simply as a
+sequence of Lagrangian mechanics, Hamiltonian mechanics, and then applications.
+A more revealing organization would be:
+\begin{enumerate}
+   \item Configuration and state spaces: manifolds, coordinate charts, tangent
+       and cotangent bundles.
+   \item Variational mechanics: action, Euler–Lagrange equations, boundary
+       conditions, Legendre transformation.
+   \item Hamiltonian mechanics: phase space, symplectic geometry, Poisson
+       brackets.
+   \item Transformations and symmetries: groups, group actions, Noether
+       theorem, momentum maps.
+   \item Constraints and reduction: holonomic and nonholonomic constraints,
+       Dirac theory, symplectic reduction.
+   \item Geometry of dynamics: flows, integrability, stability, Hamilton–Jacobi
+       theory, action-angle variables.
+   \item Generalizations: time-dependent systems, dissipative mechanics,
+       contact geometry, stochastic mechanics.
+   \item Statistical mechanics: probability measures, Liouville equation,
+       ensembles and kinetic descriptions.
+\end{enumerate}
+
+\section{Mathematical foundations of classical mechanics}
+
+1. Configuration space
+The configuration space is a smooth manifold
+\[
+Q,\qquad \dim Q=n.
+\]
+
+Its points represent possible configurations of the mechanical system.
+
+The manifold structure provides:
+- Local coordinate charts and transition functions.
+- Tangent spaces and cotangent spaces.
+- Differentiable curves and mappings.
+- The possibility of introducing additional geometrical structures, such as metrics.
+The configuration space is primarily a kinematical object. It does not by itself specify the dynamics.
+2. Space of states
+There are several possible choices of state space, depending on the formulation of mechanics.
+2.1 Lagrangian state space
+The natural state space is the tangent bundle
+\[
+\boxed{M_L=TQ.}
+\]
+
+A point represents a configuration and its velocity:
+\[
+(q,\dot q).
+\]
+
+Its dimension is \(2n\).
+2.2 Hamiltonian state space
+The natural state space is the cotangent bundle
+\[
+\boxed{M_H=T^*Q.}
+\]
+
+A point represents a configuration and its conjugate momentum:
+\[
+(q,p).
+\]
+
+Again, its dimension is \(2n\).
+
+The cotangent bundle possesses a canonical symplectic structure:
+\[
+\omega=dq^i\wedge dp_i.
+\]
+
+2.3 Generalized Hamiltonian state space
+One can go further and take an arbitrary symplectic manifold
+\[
+\boxed{(M,\omega),\qquad \dim M=2n.}
+\]
+
+This is more general than a cotangent bundle. Not every symplectic manifold is globally equivalent to \(T^*Q\).
+
+The symplectic manifold is then the space of instantaneous pure mechanical states.
+
+This formulation includes Hamiltonian systems whose phase spaces have nontrivial topology.
+
+There is also an even more general possibility: a Poisson manifold \((M,\Pi)\), where the Poisson tensor need not be nondegenerate. This includes many systems with constraints and Lie–Poisson dynamics.
+2.4 Mixed states
+To describe statistical ensembles, we introduce probability measures on the state space \(M\).
+
+For a smooth probability distribution,
+\[
+\rho:M\longrightarrow\mathbb R_{\geq0},
+\]
+
+with
+\[
+\int_M\rho\,d\mu=1.
+\]
+
+Here \(d\mu\) can be the symplectic volume measure when \(M\) is symplectic:
+\[
+d\mu=\frac{\omega^n}{n!}.
+\]
+
+More generally, a mixed state is a probability measure
+\[
+\boxed{\mathsf P\in\mathcal P(M),}
+\]
+
+where \(\mathcal P(M)\) denotes the space of probability measures on \(M\).
+
+A pure state can be represented by a Dirac measure:
+\[
+\mathsf P=\delta_z,\qquad z\in M.
+\]
+
+This gives a unified description of individual mechanical states and statistical ensembles.
+
+Importantly, the probability-measure description does not require the distribution to have a smooth density.
+3. Dynamics
+Once the state space has been specified, dynamics is introduced through a law of evolution.
+
+There are several possibilities.
+3.1 Newtonian dynamics
+For a natural mechanical system, one can specify a second-order differential equation on \(Q\):
+\[
+\boxed{
+\nabla_{\dot q}\dot q
+=
+-\operatorname{grad}V.
+}
+\]
+
+Here \(\nabla\) is a connection, usually the Levi-Civita connection of the kinetic-energy metric.
+
+Equivalently, this defines a second-order vector field on \(TQ\).
+
+In local coordinates,
+\[
+\ddot q^i+\Gamma^i_{jk}\dot q^j\dot q^k
+=-g^{ij}\partial_jV.
+\]
+
+3.2 Lagrangian dynamics
+A Lagrangian is a function
+\[
+L:TQ\times\mathbb R\longrightarrow\mathbb R.
+\]
+
+It defines an action functional
+\[
+S[q]=\int L(q,\dot q,t)\,dt.
+\]
+
+The stationary curves satisfy the Euler–Lagrange equations.
+
+For a regular Lagrangian, these equations determine a vector field on \(TQ\), and hence a flow.
+3.3 Hamiltonian dynamics
+On a symplectic manifold \((M,\omega)\), choose a Hamiltonian
+\[
+H:M\times\mathbb R\longrightarrow\mathbb R.
+\]
+
+It determines a Hamiltonian vector field through
+\[
+\iota_{X_H}\omega=dH.
+\]
+
+The dynamics is
+\[
+\boxed{
+\frac{dz}{dt}=X_H(z,t).
+}
+\]
+
+In canonical coordinates this becomes Hamilton's equations.
+3.4 General dynamical systems
+We need not restrict ourselves to Hamiltonian vector fields.
+
+The most general deterministic dynamics on a smooth state manifold \(M\) is specified by a time-dependent vector field:
+\[
+\boxed{
+\dot z=X_t(z).
+}
+\]
+
+This includes Hamiltonian and non-Hamiltonian dynamics, including many dissipative systems.
+
+The vector field generates a local flow
+\[
+\Phi_{t,t_0}:M\longrightarrow M.
+\]
+
+When the flow is globally defined, it satisfies the composition property
+\[
+\Phi_{t_2,t_0}
+=
+\Phi_{t_2,t_1}\circ\Phi_{t_1,t_0}.
+\]
+
+4. Dynamics of mixed states
+The dynamical law on pure states induces a law on probability measures.
+
+For a deterministic flow,
+\[
+\boxed{
+\mathsf P_t=(\Phi_{t,t_0})_*\mathsf P_{t_0},
+}
+\]
+
+where the star denotes the pushforward of a measure.
+
+For a smooth density, the corresponding equation is
+\[
+\frac{\partial\rho}{\partial t}
++\operatorname{div}_{\mu}(\rho X_t)=0.
+\]
+
+For Hamiltonian dynamics, with symplectic volume,
+\[
+\frac{\partial\rho}{\partial t}
++\{\rho,H\}=0.
+\]
+
+This is the Liouville equation.
+
+Thus, individual mechanics and statistical mechanics can be placed within a common mathematical framework: the former describes evolution on \(M\), while the latter describes evolution on \(\mathcal P(M)\).
+
+5. The unified scheme
+I would summarize the mathematical structure in three levels:
+I. Kinematics
+Configuration space
+\[
+Q\quad\text{smooth manifold}
+\]
+
+Possible configurations and their geometrical structure.
+
+
+II. States
+State space
+\[
+M=TQ,\quad T^*Q,\quad
+\text{or }(M,\omega)
+\]
+
+Pure states: \(z\in M\).
+
+Mixed states: \(\mathsf P\in\mathcal P(M)\).
+
+
+III. Dynamics
+Evolution law
+\[
+\dot z=X_t(z)
+\]
+
+Newtonian, Lagrangian, Hamiltonian or more general dynamics.
+
+Induced evolution of probability measures.
+
+
+6. Additional structures
+The three levels above provide the basic framework. Other mathematical structures can be introduced independently or in combination:
+Structure	Role
+Riemannian geometry	Kinetic energy, distance, inertia
+Symplectic geometry	Conservative Hamiltonian dynamics
+Poisson geometry	Generalized Hamiltonian dynamics
+Contact geometry	Certain dissipative systems
+Lie groups and algebras	Transformations and symmetries
+Constraint manifolds	Restrictions on admissible states
+Fiber bundles	Internal degrees of freedom and gauge structures
+Probability theory	Statistical ensembles
+Variational calculus	Action principles and equations of motion
+
+One subtle point I would preserve in your formulation: the symplectic manifold is a possible state space, not the definition of a state. The state space can be a tangent bundle, a cotangent bundle, or a more general manifold. Symplectic structure is additional geometrical information that permits a particular class of dynamics.
+
+Likewise, the distinction between pure and mixed states belongs to the choice of how the state space is populated: a point versus a probability measure. It is not a distinction between two different kinds of phase-space geometry.
+
+I think this three-level organization—configuration space, state space, dynamics—is an excellent starting point for a general theoretical physics book. It also gives you a framework that can subsequently be generalized to quantum mechanics, field theory, statistical mechanics and relativistic theories without having to reorganize the basic conceptual architecture.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+yes,that's it, add all necessary definitions: manifold,vector field pullback and push-forrward etc
+
+
+
+
+
+
+
+
+
+
+
+
+
+Mathematical framework of classical mechanics
+Configuration spaces, state spaces and dynamics
+The purpose of this chapter is to formulate classical mechanics in a unified mathematical language. Rather than beginning with Newton's equations, the Lagrangian, or the Hamiltonian, we begin with the geometrical objects on which these formulations are built.
+
+The central idea is that a mechanical theory consists of three basic ingredients:
+1. Configuration space: a geometrical space whose points represent possible configurations of a system.
+2. State space: a space whose points represent complete instantaneous states of the system.
+3. Dynamics: a prescription for the evolution of states, usually given by a differential equation or an equivalent flow.
+The distinction between these ingredients is important. The configuration space specifies the kinematics of the system, the state space specifies what information is needed to determine its instantaneous state, and the dynamics specifies how that state evolves.
+
+We shall first introduce the mathematical definitions required for this formulation and then construct the principal formulations of classical mechanics.
+
+1. Basic concepts of differential geometry
+1.1 Sets, mappings and structures
+A set \(M\) is a collection of elements, denoted by \(x\in M\). By itself, a set has no geometrical or analytical structure.
+
+A mapping between two sets,
+\[
+f:M\longrightarrow N,
+\]
+
+assigns to every element \(x\in M\) a unique element \(f(x)\in N\).
+
+The set \(M\) is called the domain, \(N\) the codomain, and
+\[
+f(M)=\{f(x):x\in M\}
+\]
+
+the image of the mapping.
+
+A mapping is:
+- injective if \(f(x_1)=f(x_2)\) implies \(x_1=x_2\);
+- surjective if every element of \(N\) is the image of at least one element of \(M\);
+- bijective if it is both injective and surjective.
+A bijection has an inverse mapping
+\[
+f^{-1}:N\longrightarrow M.
+\]
+
+These elementary notions become important when we introduce coordinate transformations, changes of variables, and transformations of mechanical states.
+1.2 Topological spaces
+A topology on a set \(M\) is a collection \(\mathcal T\) of subsets of \(M\), called open sets, satisfying:
+1. \(\varnothing,M\in\mathcal T\).
+2. The union of any collection of open sets is open.
+3. The intersection of finitely many open sets is open.
+The pair \((M,\mathcal T)\) is called a topological space.
+
+A topology allows us to define continuity, convergence, neighborhoods and connectedness without introducing coordinates or distances.
+
+A mapping \(f:M\to N\) between topological spaces is continuous if the inverse image of every open set in \(N\) is open in \(M\):
+\[
+f^{-1}(U)\in\mathcal T_M
+\qquad
+\text{for every }U\in\mathcal T_N.
+\]
+
+Notice that this definition uses the inverse image of a set, not necessarily an inverse mapping \(f^{-1}:N\to M\). The distinction is important: inverse images exist for every mapping, whereas inverse mappings exist only for bijections.
+1.3 Smooth manifolds
+A smooth manifold is a topological space that locally resembles Euclidean space and whose local coordinate descriptions are smoothly compatible.
+
+More precisely, an \(n\)-dimensional smooth manifold \(M\) is a Hausdorff, second-countable topological space equipped with a smooth atlas.
+
+A coordinate chart is a pair
+\[
+(U,\varphi),
+\]
+
+where \(U\subset M\) is an open subset and
+\[
+\varphi:U\longrightarrow\varphi(U)\subset\mathbb R^n
+\]
+
+is a homeomorphism onto an open subset of \(\mathbb R^n\).
+
+The coordinates of a point \(x\in U\) are
+\[
+(x^1,\ldots,x^n)=\varphi(x).
+\]
+
+An atlas is a collection of charts
+\[
+\mathcal A=\{(U_\alpha,\varphi_\alpha)\}
+\]
+
+whose domains cover \(M\).
+
+Where two charts overlap, their coordinate descriptions are related by transition functions:
+\[
+\varphi_\beta\circ\varphi_\alpha^{-1}.
+\]
+
+The atlas is smooth if these transition functions are infinitely differentiable wherever defined.
+
+
+
+
+
+
+
+
+techxplore.com
+
+
+The manifold itself is independent of the choice of coordinates. Coordinates are only local descriptions of its points.
+
+This is especially important in mechanics: generalized coordinates are not physical objects but local labels for configurations.
+
+Example. The configuration space of a planar pendulum is the circle
+\[
+Q=S^1.
+\]
+
+An angular coordinate \(\theta\) is useful locally, but it cannot provide a single globally regular real-valued coordinate on the circle. Different angular charts are related by smooth transition functions.
+1.4 Smooth mappings and diffeomorphisms
+Let \(M,N\) be smooth manifolds. A mapping
+\[
+f:M\longrightarrow N
+\]
+
+is smooth if its coordinate representations are smooth functions between open subsets of Euclidean spaces.
+
+A diffeomorphism is a bijective smooth mapping whose inverse is also smooth.
+
+Two manifolds related by a diffeomorphism have the same smooth geometrical structure, although they may have different coordinate descriptions.
+
+A diffeomorphism is therefore the appropriate mathematical notion of equivalence when comparing configuration spaces or state spaces.
+1.5 Curves and tangent vectors
+A smooth curve in a manifold \(M\) is a smooth mapping
+\[
+\gamma:I\longrightarrow M,
+\]
+
+where \(I\subset\mathbb R\) is an interval.
+
+The velocity of the curve at \(t_0\) is a tangent vector at the point \(\gamma(t_0)\).
+
+There are several equivalent ways to define tangent vectors. A particularly useful coordinate-independent definition uses derivations.
+
+A tangent vector \(v\in T_xM\) acts on smooth functions \(f\in C^\infty(M)\) by differentiation:
+\[
+v:C^\infty(M)\longrightarrow\mathbb R,
+\]
+
+satisfying linearity and the Leibniz rule,
+\[
+v(fg)=v(f)g(x)+f(x)v(g).
+\]
+
+For a curve \(\gamma(t)\), its tangent vector at \(t_0\) is
+\[
+v(f)=
+\left.\frac{d}{dt}f(\gamma(t))\right|_{t=t_0}.
+\]
+
+The collection of all tangent vectors at \(x\) forms the tangent space \(T_xM\), which is an \(n\)-dimensional vector space.
+
+In local coordinates,
+\[
+v=v^i\frac{\partial}{\partial x^i}\bigg|_x.
+\]
+
+The vectors
+\[
+\frac{\partial}{\partial x^1},\ldots,
+\frac{\partial}{\partial x^n}
+\]
+
+form a basis of the tangent space associated with the chosen chart.
+1.6 Tangent and cotangent bundles
+The tangent bundle is the disjoint union of all tangent spaces:
+\[
+\boxed{
+TM=\bigcup_{x\in M}T_xM.
+}
+\]
+
+It is itself a smooth manifold of dimension \(2n\).
+
+There is a natural projection
+\[
+\pi_M:TM\longrightarrow M,
+\qquad
+(x,v)\longmapsto x.
+\]
+
+This makes \(TM\) a vector bundle over \(M\).
+
+The cotangent space at \(x\) is the dual vector space
+\[
+T_x^*M=(T_xM)^*.
+\]
+
+Its elements are covectors, namely linear mappings
+\[
+\alpha:T_xM\longrightarrow\mathbb R.
+\]
+
+The cotangent bundle is
+\[
+\boxed{
+T^*M=\bigcup_{x\in M}T_x^*M.
+}
+\]
+
+It also has dimension \(2n\) and a natural projection
+\[
+\pi_M^*:T^*M\longrightarrow M.
+\]
+
+In local coordinates, a tangent vector and a cotangent vector are represented by
+\[
+v=v^i\frac{\partial}{\partial x^i},
+\qquad
+\alpha=\alpha_i\,dx^i.
+\]
+
+The pairing between them is
+\[
+\langle\alpha,v\rangle=\alpha_i v^i.
+\]
+
+Under a coordinate transformation \(x'^i=x'^i(x)\),
+\[
+v'^i=\frac{\partial x'^i}{\partial x^j}v^j,
+\]
+
+whereas
+\[
+\alpha'_i=
+\frac{\partial x^j}{\partial x'^i}\alpha_j.
+\]
+
+Thus tangent vectors and covectors transform contragrediently.
+
+This distinction will become fundamental when we distinguish velocities from canonical momenta.
+1.7 Tensor fields and differential forms
+A tensor is a multilinear object constructed from tangent and cotangent spaces.
+
+A tensor of type \((r,s)\) at \(x\) belongs to
+\[
+T_x^{(r,s)}M
+=
+T_xM^{\otimes r}\otimes(T_x^*M)^{\otimes s}.
+\]
+
+A tensor field assigns such a tensor smoothly to every point of \(M\).
+
+Important examples include:
+- Scalar fields: smooth functions \(f:M\to\mathbb R\).
+- Vector fields: smooth sections of \(TM\).
+- Covector fields: smooth sections of \(T^*M\).
+- Riemannian metrics: symmetric positive-definite covariant tensors of rank two.
+A differential \(k\)-form is an antisymmetric covariant tensor field:
+\[
+\alpha\in\Omega^k(M).
+\]
+
+The exterior derivative is an operation
+\[
+d:\Omega^k(M)\longrightarrow\Omega^{k+1}(M)
+\]
+
+satisfying
+\[
+d^2=0,
+\]
+
+and the graded Leibniz rule.
+
+For a scalar function,
+\[
+df=\frac{\partial f}{\partial x^i}dx^i.
+\]
+
+For a one-form,
+\[
+\alpha=\alpha_i dx^i,
+\]
+
+we have
+\[
+d\alpha
+=
+\frac{\partial\alpha_j}{\partial x^i}
+dx^i\wedge dx^j.
+\]
+
+Differential forms will be particularly important in symplectic mechanics, where the symplectic structure is a closed nondegenerate two-form.
+1.8 Push-forward and pullback
+These two operations are among the most important constructions in differential geometry. They describe how geometrical objects are transferred between manifolds by a smooth mapping.
+
+Let
+\[
+f:M\longrightarrow N
+\]
+
+be a smooth mapping.
+Differential and push-forward of tangent vectors
+At every point \(x\in M\), the mapping \(f\) induces a linear mapping between tangent spaces:
+\[
+\boxed{
+df_x:T_xM\longrightarrow T_{f(x)}N.
+}
+\]
+
+It is called the differential of \(f\), or its tangent map.
+
+If \(v\in T_xM\), its image is
+\[
+f_*v=df_x(v).
+\]
+
+This is the push-forward of the tangent vector.
+
+One definition uses curves. If \(v\) is tangent to a curve \(\gamma(t)\) at \(x\), then
+\[
+f_*v
+=
+\left.\frac{d}{dt}f(\gamma(t))\right|_{t=0}.
+\]
+
+In local coordinates \(x^i\) on \(M\) and \(y^a\) on \(N\),
+\[
+y^a=f^a(x),
+\]
+
+the push-forward is
+\[
+\boxed{
+v'^a=
+\frac{\partial f^a}{\partial x^i}v^i.
+}
+\]
+
+Thus, tangent vectors are transported in the direction of the mapping.
+Pullback of covectors
+The dual operation acts on covectors.
+
+For
+\[
+\alpha\in T^*_{f(x)}N,
+\]
+
+the pullback is a covector at \(x\):
+\[
+\boxed{
+f_x^*:T^*_{f(x)}N\longrightarrow T_x^*M.
+}
+\]
+
+It is defined by
+\[
+(f_x^*\alpha)(v)=\alpha(f_*v).
+\]
+
+In other words, the covector is evaluated after the tangent vector has been pushed forward.
+
+In local coordinates,
+\[
+\alpha=\alpha_a\,dy^a,
+\]
+
+and
+\[
+\boxed{
+f^*\alpha
+=
+\alpha_a(f(x))
+\frac{\partial f^a}{\partial x^i}dx^i.
+}
+\]
+
+The pullback reverses the direction of the mapping: although \(f\) maps \(M\) into \(N\), the pulled-back covector lives on \(M\).
+Pullback of functions
+For a smooth function \(g:N\to\mathbb R\),
+\[
+\boxed{
+f^*g=g\circ f.
+}
+\]
+
+Thus, a function on \(N\) becomes a function on \(M\).
+
+Differentiation commutes with pullback:
+\[
+d(f^*g)=f^*(dg).
+\]
+
+This identity is a particularly important compatibility property.
+Pullback of differential forms
+The pullback extends naturally to all differential forms.
+
+If
+\[
+\alpha\in\Omega^k(N),
+\]
+
+then
+\[
+f^*\alpha\in\Omega^k(M).
+\]
+
+For tangent vectors \(v_1,\ldots,v_k\),
+\[
+(f^*\alpha)_x(v_1,\ldots,v_k)
+=
+\alpha_{f(x)}
+(f_*v_1,\ldots,f_*v_k).
+\]
+
+It also satisfies
+\[
+\boxed{
+d(f^*\alpha)=f^*(d\alpha).
+}
+\]
+
+This is essential in the theory of symplectic forms.
+Important distinction
+Push-forward and pullback are not interchangeable.
+Object	Operation	Direction
+Tangent vectors	Push-forward	\(M\to N\)
+Covectors	Pullback	\(N\to M\)
+Differential forms	Pullback	\(N\to M\)
+Scalar functions	Pullback	\(N\to M\)
+
+For diffeomorphisms, one can also transport vector fields and tensor fields in both directions.
+
+For general smooth mappings, however, a vector field on \(M\) does not necessarily define a unique vector field on \(N\).
+
+This distinction will be useful when discussing transformations of mechanical states.
+1.9 Vector fields and their integral curves
+A vector field on \(M\) is a smooth assignment of a tangent vector to every point:
+\[
+\boxed{
+X:x\longmapsto X_x\in T_xM.
+}
+\]
+
+Equivalently, a vector field is a smooth section of the tangent bundle:
+\[
+X:M\longrightarrow TM,
+\qquad
+\pi_M\circ X=\operatorname{id}_M.
+\]
+
+In local coordinates,
+\[
+X=X^i(x)\frac{\partial}{\partial x^i}.
+\]
+
+A vector field acts on smooth functions as a differential operator:
+\[
+X(f)=X^i\frac{\partial f}{\partial x^i}.
+\]
+
+An integral curve of \(X\) is a curve \(\gamma(t)\) satisfying
+\[
+\boxed{
+\dot\gamma(t)=X_{\gamma(t)}.
+}
+\]
+
+In local coordinates,
+\[
+\frac{dx^i}{dt}=X^i(x).
+\]
+
+This is the general geometrical form of an autonomous system of first-order ordinary differential equations.
+
+Under suitable local regularity conditions, there exists a unique integral curve through each initial point.
+1.10 Flows and their properties
+The integral curves of a vector field define a local flow:
+\[
+\Phi_t:M\longrightarrow M.
+\]
+
+It satisfies
+\[
+\Phi_0=\operatorname{id}_M,
+\]
+
+and, wherever both sides are defined,
+\[
+\boxed{
+\Phi_{t+s}=\Phi_t\circ\Phi_s.
+}
+\]
+
+The flow is a one-parameter family of diffeomorphisms between its appropriate domains.
+
+The vector field is recovered by differentiating the flow:
+\[
+X_x=
+\left.
+\frac{d}{dt}\Phi_t(x)
+\right|_{t=0}.
+\]
+
+Conversely, a sufficiently regular complete vector field determines a global one-parameter group of diffeomorphisms.
+
+A vector field is called complete if its integral curves exist for all \(t\in\mathbb R\).
+
+This distinction matters in mechanics. A differential equation may define perfectly good local dynamics without its solutions existing for all time.
+
+For explicitly time-dependent dynamics,
+\[
+\dot z=X_t(z),
+\]
+
+the evolution is described by a two-parameter family
+\[
+\Phi_{t,t_0}:M\longrightarrow M,
+\]
+
+with
+\[
+\Phi_{t_0,t_0}=\operatorname{id},
+\]
+
+and
+\[
+\Phi_{t_2,t_0}
+=
+\Phi_{t_2,t_1}\circ\Phi_{t_1,t_0}.
+\]
+
+This is the appropriate formulation for systems driven by external time-dependent forces.
+1.11 Lie derivative
+The Lie derivative describes the change of a geometrical object along the flow of a vector field.
+
+For a scalar function,
+\[
+\mathcal L_X f=X(f).
+\]
+
+For a vector field \(Y\),
+\[
+\mathcal L_XY=[X,Y],
+\]
+
+where the Lie bracket is defined by
+\[
+[X,Y](f)=X(Y(f))-Y(X(f)).
+\]
+
+For a differential form \(\alpha\), Cartan's formula gives
+\[
+\boxed{
+\mathcal L_X\alpha
+=
+\iota_Xd\alpha+d(\iota_X\alpha).
+}
+\]
+
+Here \(\iota_X\) denotes contraction with the vector field.
+
+The Lie derivative is also related directly to the flow:
+\[
+\mathcal L_X\alpha
+=
+\left.
+\frac{d}{dt}\Phi_t^*\alpha
+\right|_{t=0}.
+\]
+
+A geometrical object is invariant under the flow if
+\[
+\mathcal L_X\alpha=0.
+\]
+
+For example, a vector field \(X\) on a symplectic manifold is Hamiltonian if its flow preserves the symplectic form and, locally, it is generated by a Hamiltonian function.
+1.12 Riemannian geometry
+A Riemannian metric on \(M\) is a smooth assignment of a positive-definite inner product to every tangent space:
+\[
+g_x:T_xM\times T_xM\longrightarrow\mathbb R.
+\]
+
+In local coordinates,
+\[
+g=g_{ij}(x)\,dx^i\otimes dx^j,
+\]
+
+with
+\[
+g_{ij}=g_{ji},
+\qquad
+g_{ij}v^iv^j>0
+\quad (v\neq0).
+\]
+
+The metric defines lengths of tangent vectors:
+\[
+\|v\|^2=g_{ij}v^iv^j,
+\]
+
+and lengths of curves:
+\[
+\ell[\gamma]
+=
+\int
+\sqrt{g_{ij}\dot x^i\dot x^j}\,dt.
+\]
+
+It also induces a mapping between tangent and cotangent spaces:
+\[
+v^\flat=g(v,\cdot),
+\qquad
+\alpha^\sharp=g^{-1}(\alpha,\cdot).
+\]
+
+These are called the flat and sharp musical isomorphisms.
+
+A Riemannian metric also determines a unique torsion-free, metric-compatible connection: the Levi-Civita connection.
+
+Its local coefficients are the Christoffel symbols
+\[
+\Gamma^i_{jk}
+=
+\frac12g^{il}
+\left(
+\partial_jg_{kl}
++\partial_kg_{jl}
+-\partial_lg_{jk}
+\right).
+\]
+
+These structures will enter naturally when the kinetic energy is interpreted geometrically.
+
+2. Configuration space of a mechanical system
+We can now introduce the first basic ingredient of classical mechanics.
+2.1 Definition
+The configuration space of a mechanical system is a smooth manifold
+\[
+\boxed{Q.}
+\]
+
+Its dimension \(n\) is the number of independent configuration coordinates, or degrees of freedom, locally.
+
+A point
+\[
+q\in Q
+\]
+
+represents a complete configuration of the system.
+
+Examples:
+Mechanical system	Configuration space
+Free particle in three dimensions	\(\mathbb R^3\)
+Particle on a sphere	\(S^2\)
+Planar pendulum	\(S^1\)
+Double pendulum	\(S^1\times S^1\)
+Rigid body with fixed point	\(SO(3)\)
+System of \(N\) unconstrained particles	\((\mathbb R^3)^N\)
+
+For constrained systems, the configuration space is often a submanifold of a larger configuration manifold.
+
+For example, the configuration space of a particle constrained to a sphere of radius \(R\) is
+\[
+Q=\left\{
+(x,y,z)\in\mathbb R^3:
+x^2+y^2+z^2=R^2
+\right\}.
+\]
+
+2.2 Motions as curves in configuration space
+A motion is represented by a smooth curve
+\[
+q:I\longrightarrow Q.
+\]
+
+Its velocity is a tangent vector:
+\[
+\dot q(t)\in T_{q(t)}Q.
+\]
+
+Its acceleration requires additional geometrical structure, such as a connection, because tangent vectors at different points belong to different tangent spaces.
+
+If a Riemannian metric and its Levi-Civita connection are available, the acceleration is represented by
+\[
+\nabla_{\dot q}\dot q.
+\]
+
+This is a geometrically meaningful acceleration, independent of the choice of coordinates.
+2.3 Configuration space versus physical space
+It is important not to identify configuration space with ordinary physical space.
+
+For \(N\) particles moving in three-dimensional space, the configuration space is
+\[
+Q=\mathbb R^{3N}.
+\]
+
+A point in this space specifies the positions of all particles simultaneously.
+
+For a rigid body, the configuration space contains information about orientation, and is generally not an ordinary Euclidean space.
+
+This distinction becomes particularly important in systems with constraints, internal degrees of freedom, and fields.
+3. State spaces of classical mechanics
+The configuration space does not generally contain enough information to determine the future evolution of a mechanical system.
+
+For example, knowing the position of a particle does not determine its future motion; its velocity must also be specified.
+
+We therefore introduce a state space.
+3.1 Definition of a state
+An instantaneous state is a specification of the information sufficient, together with the dynamical law, to determine the subsequent evolution of the system.
+
+In ordinary deterministic mechanics, this is usually a point of a smooth manifold \(M\):
+\[
+\boxed{z\in M.}
+\]
+
+The manifold \(M\) is called the state space.
+
+The precise construction of \(M\) depends on the formulation of mechanics.
+
+Three particularly important possibilities are:
+\[
+M=TQ,\qquad M=T^*Q,\qquad M=\text{an arbitrary suitable manifold}.
+\]
+
+3.2 Lagrangian state space: tangent bundle
+The natural state space of Lagrangian mechanics is the tangent bundle:
+\[
+\boxed{M_L=TQ.}
+\]
+
+A state is specified by
+\[
+z=(q,\dot q).
+\]
+
+The configuration and velocity are therefore independent coordinates on the state space, although the velocity belongs to the tangent space at the given configuration.
+
+The dimension is
+\[
+\dim TQ=2\dim Q=2n.
+\]
+
+The tangent bundle is naturally a fiber bundle over configuration space:
+\[
+\begin{array}{ccc}
+TQ & \longrightarrow & \\
+\downarrow\pi_Q &&\\
+Q &&
+\end{array}
+\]
+
+The projection
+\[
+\pi_Q(q,\dot q)=q
+\]
+
+forgets the velocity and retains the configuration.
+
+This is a useful example of a general construction: the state space is a bundle over the configuration space, and the fiber describes additional information needed to specify the state.
+3.3 Hamiltonian state space: cotangent bundle
+In Hamiltonian mechanics, the state space is the cotangent bundle:
+\[
+\boxed{M_H=T^*Q.}
+\]
+
+A state is
+\[
+z=(q,p),
+\]
+
+where \(p\in T_q^*Q\) is the canonical momentum.
+
+The projection is
+\[
+\pi_Q^*(q,p)=q.
+\]
+
+The dimension is again \(2n\).
+
+Why use the cotangent bundle rather than the tangent bundle?
+
+The answer is that momenta are naturally covectors. The Legendre transformation provides the correspondence between velocities and momenta.
+
+Given a Lagrangian \(L:TQ\to\mathbb R\), define
+\[
+p_i=\frac{\partial L}{\partial\dot q^i}.
+\]
+
+This defines the Legendre map
+\[
+\boxed{
+\mathbb FL:TQ\longrightarrow T^*Q.
+}
+\]
+
+A regular Lagrangian is one for which
+\[
+\det\left(
+\frac{\partial^2L}
+{\partial\dot q^i\partial\dot q^j}
+\right)\neq0.
+\]
+
+In this case the Legendre map is locally invertible.
+
+Thus, Lagrangian and Hamiltonian mechanics can describe the same physical system using different state-space realizations.
+
+However, the two spaces are not intrinsically identical: their identification depends on the Lagrangian and its regularity.
+3.4 General state spaces
+It is not necessary to construct the state space as either a tangent or a cotangent bundle.
+
+In a more general formulation, one can begin with an arbitrary smooth manifold
+\[
+\boxed{M,\qquad \dim M=m,}
+\]
+
+whose points represent instantaneous states.
+
+The dimension need not be twice the dimension of a configuration space unless additional assumptions are imposed.
+
+For example:
+- The phase space of a spin system can have a nontrivial geometrical structure.
+- The state space of a rigid body in reduced variables can be a manifold different from a cotangent bundle.
+- A system with constraints can have a state space restricted to a submanifold.
+- A Poisson system can have a state space whose Poisson structure is degenerate.
+This leads naturally to the symplectic and Poisson formulations.
+3.5 Symplectic manifolds as state spaces
+A symplectic manifold is a pair
+\[
+\boxed{(M,\omega)}
+\]
+
+where \(M\) is a smooth manifold of even dimension \(2n\), and \(\omega\) is a differential two-form satisfying:
+
+Closedness
+\[
+d\omega=0.
+\]
+
+Nondegeneracy
+\[
+\iota_v\omega=0
+\quad\Longrightarrow\quad v=0.
+\]
+
+In local coordinates, a symplectic form can be represented as
+\[
+\omega=\frac12\omega_{ij}(z)\,
+dz^i\wedge dz^j,
+\]
+
+where the matrix \(\omega_{ij}\) is antisymmetric and nonsingular.
+
+Nondegeneracy means that the mapping
+\[
+v\longmapsto\iota_v\omega
+\]
+
+is an isomorphism from \(T_zM\) to \(T_z^*M\).
+
+The cotangent bundle \(T^*Q\) has a canonical symplectic form:
+\[
+\theta=p_i\,dq^i,
+\]
+
+\[
+\boxed{
+\omega=-d\theta=dq^i\wedge dp_i.
+}
+\]
+
+This is the fundamental geometrical structure of ordinary Hamiltonian mechanics.
+
+However, not every symplectic manifold is globally a cotangent bundle. Symplectic manifolds can possess nontrivial topology, and their symplectic forms need not be globally exact.
+
+Thus, starting directly with a symplectic manifold generalizes the conventional cotangent-bundle formulation.
+3.6 Poisson manifolds as generalized state spaces
+A Poisson manifold is a smooth manifold \(M\) equipped with a Poisson bracket
+\[
+\{\, ,\,\}:C^\infty(M)\times C^\infty(M)
+\longrightarrow C^\infty(M).
+\]
+
+The bracket is bilinear, antisymmetric, satisfies the Leibniz rule, and obeys the Jacobi identity.
+
+It can be expressed through a bivector field \(\Pi\):
+\[
+\{f,g\}=\Pi(df,dg).
+\]
+
+In coordinates,
+\[
+\{f,g\}
+=
+\Pi^{ij}(z)
+\frac{\partial f}{\partial z^i}
+\frac{\partial g}{\partial z^j}.
+\]
+
+The matrix \(\Pi^{ij}\) need not be invertible.
+
+A symplectic manifold is therefore a special case of a Poisson manifold, namely the case in which the Poisson structure is nondegenerate.
+
+A degenerate Poisson structure produces a foliation, under suitable regularity conditions, into symplectic leaves. The dynamics is confined to these leaves.
+
+This generalization is useful in rigid-body mechanics, systems with conserved quantities, and reduction procedures.
+3.7 Pure and mixed states
+There is a second distinction concerning the nature of the state.
+
+In the deterministic description, a pure classical state is a point
+\[
+\boxed{z\in M.}
+\]
+
+It specifies a definite instantaneous state of the system.
+
+A statistical ensemble is described by a probability measure
+\[
+\boxed{\mathsf P\in\mathcal P(M),}
+\]
+
+where \(\mathcal P(M)\) denotes the space of probability measures on \(M\).
+
+The probability assigned to a measurable subset \(A\subset M\) is
+\[
+\mathsf P(A)\in[0,1].
+\]
+
+The measure satisfies
+\[
+\mathsf P(M)=1,
+\]
+
+and countable additivity.
+
+A pure state can be embedded into the space of probability measures as a Dirac measure:
+\[
+\boxed{
+\mathsf P_z=\delta_z.
+}
+\]
+
+For every suitable function \(f\),
+\[
+\int_M f(x)\,d\delta_z(x)=f(z).
+\]
+
+Thus, a pure state is a special probability measure concentrated at a single point.
+
+A mixed state is a probability measure that is not concentrated at a single point.
+
+For example, a finite ensemble can be written
+\[
+\mathsf P
+=
+\sum_{a=1}^{N}w_a\delta_{z_a},
+\]
+
+where
+\[
+w_a\geq0,\qquad \sum_a w_a=1.
+\]
+
+For an ensemble with a smooth density,
+\[
+d\mathsf P=\rho(z)\,d\mu(z),
+\]
+
+where \(d\mu\) is an appropriately chosen reference measure.
+
+On a symplectic manifold, a natural choice is the Liouville measure:
+\[
+d\mu=\frac{\omega^n}{n!},
+\]
+
+up to orientation and normalization conventions.
+
+The expectation value of an observable \(f\) is
+\[
+\boxed{
+\langle f\rangle_{\mathsf P}
+=
+\int_M f(z)\,d\mathsf P(z).
+}
+\]
+
+This provides a unified mathematical description of individual mechanical systems and statistical ensembles.
+
+A qualification about terminology: pure and mixed states are useful classical analogies with quantum terminology, but they are not identical concepts. In classical mechanics, a probability measure can be decomposed into point measures, and its statistical interpretation depends on what information about the system is available. In particular, a statistical mixture does not necessarily imply any intrinsic indeterminacy in the underlying mechanical state.
+
+4. Dynamics on the state space
+Having specified a state space \(M\), we now introduce the dynamical law.
+
+The most general deterministic description uses a vector field.
+4.1 Autonomous dynamics
+An autonomous dynamical system on \(M\) is specified by a smooth vector field
+\[
+X\in\mathfrak X(M),
+\]
+
+where \(\mathfrak X(M)\) denotes the space of smooth vector fields on \(M\).
+
+The equation of motion is
+\[
+\boxed{
+\dot z=X(z).
+}
+\]
+
+The solution through an initial state \(z_0\) is an integral curve
+\[
+z(t)=\Phi_t(z_0).
+\]
+
+The flow is the family of mappings
+\[
+\Phi_t:M\longrightarrow M.
+\]
+
+The dynamical law can therefore be formulated in two equivalent ways:
+- A vector field on the state space.
+- A one-parameter family of evolution mappings.
+This equivalence holds locally, with global completeness required for a flow defined for all real times.
+4.2 Nonautonomous dynamics
+If the dynamical law depends explicitly on time,
+\[
+\boxed{
+\dot z=X_t(z),
+}
+\]
+
+we have a nonautonomous system.
+
+Its evolution is described by
+\[
+z(t)=\Phi_{t,t_0}(z_0).
+\]
+
+The evolution mappings satisfy
+\[
+\Phi_{t_0,t_0}=\operatorname{id},
+\]
+
+and
+\[
+\Phi_{t_2,t_0}
+=
+\Phi_{t_2,t_1}\circ\Phi_{t_1,t_0}.
+\]
+
+Unlike the autonomous case, the evolution does not generally depend only on the time difference \(t-t_0\).
+4.3 Newtonian dynamics
+For a system with configuration space \(Q\), Newtonian mechanics is naturally formulated through a second-order differential equation on \(Q\).
+
+For a natural mechanical system with Riemannian kinetic metric \(g\),
+\[
+L(q,\dot q)=
+\frac12g_{ij}(q)\dot q^i\dot q^j-V(q),
+\]
+
+the equations are
+\[
+\boxed{
+\nabla_{\dot q}\dot q
+=
+-\operatorname{grad}_g V.
+}
+\]
+
+In local coordinates,
+\[
+\ddot q^i+
+\Gamma^i_{jk}\dot q^j\dot q^k
+=
+-g^{ij}\partial_jV.
+\]
+
+Although this is a second-order equation on \(Q\), it can be rewritten as a first-order vector field on \(TQ\):
+\[
+\dot q^i=v^i,
+\]
+
+\[
+\dot v^i=
+-\Gamma^i_{jk}v^jv^k
+-g^{ij}\partial_jV.
+\]
+
+Thus Newtonian dynamics also defines a flow on the state space \(TQ\).
+4.4 Lagrangian dynamics
+A Lagrangian is a smooth function
+\[
+L:TQ\times\mathbb R\longrightarrow\mathbb R.
+\]
+
+It defines an action functional on the space of admissible curves:
+\[
+S[q]=
+\int_{t_0}^{t_1}L(q,\dot q,t)\,dt.
+\]
+
+The dynamical trajectories are stationary points of the action:
+\[
+\delta S=0.
+\]
+
+With fixed endpoints, the resulting equations are
+\[
+\boxed{
+\frac{d}{dt}\frac{\partial L}{\partial\dot q^i}
+-
+\frac{\partial L}{\partial q^i}=0.
+}
+\]
+
+For a regular Lagrangian, these equations determine a vector field on \(TQ\).
+
+Thus, the Lagrangian formulation provides a prescription for constructing the dynamics from a scalar function on the tangent bundle.
+4.5 Hamiltonian dynamics
+A Hamiltonian system is specified by
+\[
+(M,\omega,H),
+\]
+
+where:
+- \(M\) is a smooth manifold;
+- \(\omega\) is a symplectic form;
+- \(H:M\to\mathbb R\) is a Hamiltonian function.
+The Hamiltonian vector field \(X_H\) is uniquely determined by
+\[
+\boxed{
+\iota_{X_H}\omega=dH.
+}
+\]
+
+The dynamics is
+\[
+\dot z=X_H(z).
+\]
+
+In canonical coordinates,
+\[
+\omega=dq^i\wedge dp_i,
+\]
+
+and
+\[
+X_H=
+\frac{\partial H}{\partial p_i}
+\frac{\partial}{\partial q^i}
+-
+\frac{\partial H}{\partial q^i}
+\frac{\partial}{\partial p_i}.
+\]
+
+Consequently,
+\[
+\dot q^i=\frac{\partial H}{\partial p_i},
+\qquad
+\dot p_i=-\frac{\partial H}{\partial q^i}.
+\]
+
+The Hamiltonian formulation is therefore a particular geometrical realization of the general vector-field description of dynamics.
+4.6 Conservation laws
+A function
+\[
+F:M\longrightarrow\mathbb R
+\]
+
+is a conserved quantity if it remains constant along every dynamical trajectory.
+
+For an autonomous vector field \(X\),
+\[
+\boxed{X(F)=0.}
+\]
+
+Equivalently,
+\[
+F\circ\Phi_t=F.
+\]
+
+For Hamiltonian dynamics,
+\[
+X_H(F)=\{F,H\},
+\]
+
+so conservation is expressed by
+\[
+\boxed{\{F,H\}=0.}
+\]
+
+In particular, the Hamiltonian itself is conserved for autonomous dynamics:
+\[
+\{H,H\}=0.
+\]
+
+This formulation makes conservation laws independent of the choice of coordinates.
+5. Induced dynamics on probability measures
+The same dynamical law that determines the evolution of individual states also determines the evolution of statistical ensembles.
+
+This is an important feature of the unified formulation.
+5.1 Push-forward of probability measures
+Let
+\[
+\Phi_t:M\longrightarrow M
+\]
+
+be the evolution mapping of a deterministic system.
+
+Given an initial probability measure \(\mathsf P_0\), its evolution is defined by the push-forward:
+\[
+\boxed{
+\mathsf P_t=(\Phi_t)_*\mathsf P_0.
+}
+\]
+
+The push-forward measure is defined by
+\[
+\boxed{
+[(\Phi_t)_*\mathsf P_0](A)
+=
+\mathsf P_0(\Phi_t^{-1}(A)),
+}
+\]
+
+for every measurable subset \(A\subset M\).
+
+Notice that this definition uses the inverse image of a set, even when the inverse mapping does not exist.
+
+If the evolution is invertible, the formula has the intuitive interpretation that the probability of finding the system in \(A\) at time \(t\) equals the initial probability of finding it in the set of states that evolve into \(A\).
+
+For a pure state,
+\[
+\mathsf P_0=\delta_{z_0},
+\]
+
+we obtain
+\[
+\mathsf P_t=\delta_{\Phi_t(z_0)}.
+\]
+
+Thus, the evolution of pure states is contained within the evolution of probability measures.
+5.2 Evolution of probability densities
+Suppose the probability measure has a smooth density with respect to a reference volume form \(\mu\):
+\[
+d\mathsf P_t=\rho(z,t)\,d\mu(z).
+\]
+
+The evolution is governed by the continuity equation
+\[
+\boxed{
+\frac{\partial\rho}{\partial t}
++
+\operatorname{div}_{\mu}(\rho X_t)=0.
+}
+\]
+
+Here the divergence is defined through the Lie derivative of the volume form:
+\[
+\mathcal L_X\mu
+=
+(\operatorname{div}_{\mu}X)\mu.
+\]
+
+If \(X=X^i\partial_i\) and
+\[
+d\mu=m(z)\,dz^1\cdots dz^m,
+\]
+
+then
+\[
+\operatorname{div}_{\mu}X
+=
+\frac{1}{m(z)}
+\frac{\partial}{\partial z^i}
+\left(m(z)X^i\right).
+\]
+
+For a Hamiltonian system, the symplectic volume is preserved, and the continuity equation becomes the Liouville equation:
+\[
+\boxed{
+\frac{\partial\rho}{\partial t}
++\{\rho,H\}=0.
+}
+\]
+
+This establishes the mathematical connection between deterministic mechanics and classical statistical mechanics.
+5.3 Statistical observables
+An observable is represented by a real-valued function
+\[
+F:M\longrightarrow\mathbb R.
+\]
+
+For an individual state \(z\), its value is simply
+\[
+F(z).
+\]
+
+For an ensemble, the expectation is
+\[
+\langle F\rangle
+=
+\int_M F(z)\,d\mathsf P(z).
+\]
+
+Its time evolution follows from the dynamical law:
+\[
+\frac{d}{dt}\langle F\rangle
+=
+\left\langle
+\frac{\partial F}{\partial t}+X_t(F)
+\right\rangle,
+\]
+
+assuming the relevant regularity and integrability conditions.
+
+For Hamiltonian dynamics,
+\[
+\boxed{
+\frac{d}{dt}\langle F\rangle
+=
+\left\langle
+\frac{\partial F}{\partial t}
++\{F,H\}
+\right\rangle.
+}
+\]
+
+This is the ensemble version of the ordinary equation for the evolution of observables.
+
+6. Transformations, symmetries and equivalence
+The mathematical framework also needs a language for transformations of configurations, states and dynamics.
+6.1 Transformations of configuration space
+A transformation of configurations is a mapping
+\[
+f:Q\longrightarrow Q.
+\]
+
+If \(f\) is a diffeomorphism, it defines a smooth, invertible change of configurations.
+
+Such a mapping induces transformations on both tangent and cotangent bundles.
+
+On the tangent bundle,
+\[
+(q,v)\longmapsto(f(q),f_*v).
+\]
+
+On the cotangent bundle, the induced transformation is
+\[
+(q,p)\longmapsto
+\left(f(q),(f^{-1})^*p\right).
+\]
+
+The latter is the cotangent lift of the diffeomorphism.
+
+It preserves the canonical symplectic structure.
+6.2 Transformations of state space
+More generally, a transformation of states is a mapping
+\[
+\Psi:M\longrightarrow M.
+\]
+
+If \(\Psi\) is a diffeomorphism, it transforms vector fields by push-forward:
+\[
+\Psi_*X.
+\]
+
+The transformed dynamics is
+\[
+\dot z'=(\Psi_*X)(z').
+\]
+
+If \(z'=\Psi(z)\), this means
+\[
+\dot z'=d\Psi_z(X(z)).
+\]
+
+The transformation is a symmetry of the dynamical system if
+\[
+\boxed{
+\Psi_*X=X.
+}
+\]
+
+Equivalently, it commutes with the evolution:
+\[
+\Psi\circ\Phi_t=\Phi_t\circ\Psi.
+\]
+
+This definition concerns dynamical symmetry, independently of any particular coordinate representation.
+6.3 Symplectic transformations
+On a symplectic state space \((M,\omega)\), a diffeomorphism \(\Psi\) is symplectic if
+\[
+\boxed{\Psi^*\omega=\omega.}
+\]
+
+Such transformations preserve the symplectic structure.
+
+If, in addition,
+\[
+H\circ\Psi=H,
+\]
+
+then \(\Psi\) is a symmetry of the Hamiltonian system.
+
+The infinitesimal version leads to Noether's theorem and the momentum-map construction.
+6.4 Equivalence of dynamical systems
+Two dynamical systems
+\[
+(M_1,X_1),\qquad (M_2,X_2)
+\]
+
+are smoothly conjugate if there exists a diffeomorphism
+\[
+\Psi:M_1\longrightarrow M_2
+\]
+
+such that
+\[
+\boxed{
+\Psi_*X_1=X_2.
+}
+\]
+
+Their flows are then related by
+\[
+\Psi\circ\Phi_t^{(1)}
+=
+\Phi_t^{(2)}\circ\Psi.
+\]
+
+This means that the two systems have equivalent dynamics expressed in different state-space descriptions.
+
+This concept is particularly useful when comparing Newtonian, Lagrangian and Hamiltonian formulations.
+
+A stronger notion of equivalence may be required if the transformation must also preserve a particular metric, symplectic form, physical observable, or time parametrization.
+
+7. Constraints and restricted state spaces
+A mechanical system may possess restrictions on its admissible configurations or states.
+
+These can be incorporated geometrically.
+7.1 Constraint submanifolds
+Let \(M\) be a state space and let
+\[
+\phi_a:M\longrightarrow\mathbb R,
+\qquad a=1,\ldots,k,
+\]
+
+be smooth constraint functions.
+
+The constraint surface is
+\[
+\boxed{
+C=\{z\in M:\phi_a(z)=0\}.
+}
+\]
+
+If the differentials \(d\phi_a\) are independent on \(C\), the regular value theorem implies that \(C\) is a submanifold of dimension
+\[
+\dim C=\dim M-k.
+\]
+
+The constrained dynamics must preserve this submanifold.
+
+For a vector field \(X\), this requires
+\[
+X(\phi_a)|_C=0.
+\]
+
+Thus, constraints restrict not only the possible states but also the admissible dynamical vector fields.
+7.2 Holonomic and nonholonomic constraints
+A holonomic constraint is imposed on configurations:
+\[
+f_a(q,t)=0.
+\]
+
+A nonholonomic constraint generally involves velocities:
+\[
+A_i^a(q,t)\dot q^i+A_0^a(q,t)=0.
+\]
+
+The distinction is geometrical: a holonomic constraint restricts the configuration manifold, whereas a nonholonomic constraint restricts the admissible tangent directions.
+7.3 Reduction
+Sometimes different points of a state space represent physically equivalent states.
+
+For example, a gauge transformation may change the mathematical description without changing the physical state.
+
+If a suitable group \(G\) acts on \(M\), the space of equivalence classes can be represented by a quotient:
+\[
+M/G.
+\]
+
+When the group action is not free or proper, this quotient may fail to be a smooth manifold and may instead have a more complicated stratified structure.
+
+In symplectic mechanics, reduction is particularly important. Under appropriate assumptions, the reduced phase space is
+\[
+M_{\mathrm{red}}=J^{-1}(\mu)/G_\mu.
+\]
+
+This construction removes redundant degrees of freedom while retaining the relevant dynamics.
+
+8. The complete conceptual framework
+We can now state the mathematical architecture of classical mechanics in a compact form.
+Classical mechanics
+Level 1
+Configuration space
+\[
+Q:\text{ smooth manifold}
+\]
+
+- Points: configurations.
+- Curves: possible motions.
+- Tangent spaces: velocities.
+- Cotangent spaces: covectors.
+- Additional geometry: metrics, connections, constraints.
+
+
+Level 2
+State space
+\[
+M=TQ,\quad T^*Q,\quad\text{or general }M
+\]
+
+- Pure states: \(z\in M\).
+- Mixed states: \(\mathsf P\in\mathcal P(M)\).
+- Additional geometry: symplectic, Poisson, contact.
+
+
+Level 3
+Dynamics
+\[
+\dot z=X_t(z)
+\]
+
+- Newtonian dynamics.
+- Lagrangian dynamics.
+- Hamiltonian dynamics.
+- General vector-field dynamics.
+- Evolution of probability measures.
+
+
+Additional structures applicable at different levels
+Symmetries
+
+
+Constraints
+
+
+Reduction
+
+
+Integrability
+
+
+Stability
+
+
+Statistics
+
+
+
+
+9. A particularly important conceptual distinction
+I would emphasize three distinctions in the presentation.
+
+First: configuration space versus state space.
+
+The configuration space describes the possible arrangements of the system. The state space contains all the information required to determine its instantaneous evolution.
+
+Second: state space versus geometrical structure on state space.
+
+A smooth manifold can serve as a state space without being symplectic. A symplectic form, Poisson bracket, metric or contact form is additional geometrical structure.
+
+Third: state versus dynamics.
+
+The same state space can support many different dynamical systems. Conversely, the same physical dynamics can sometimes be represented on different state spaces.
+
+These distinctions are particularly useful when extending the framework to other branches of physics.
+
+10. Generalization to other physical theories
+The framework is not restricted to classical mechanics. It suggests a general architecture for theoretical physics.
+Theory	Configuration or basic space	State space	Dynamics
+Newtonian mechanics	\(Q\)	\(TQ\)	Second-order vector field
+Lagrangian mechanics	\(Q\)	\(TQ\)	Variational principle
+Hamiltonian mechanics	\(Q\)	\(T^*Q\) or \((M,\omega)\)	Hamiltonian vector field
+Classical statistical mechanics	\(Q\)	Probability measures on \(M\)	Liouville or kinetic evolution
+Relativistic particle mechanics	Spacetime and/or worldline configuration space	Appropriate extended or constrained state space	Relativistic equations of motion
+Quantum mechanics	Hilbert space or a suitable state manifold	Pure and mixed quantum states	Schrödinger or quantum dynamical evolution
+Classical field theory	Space of field configurations	Field phase space	Field equations or Hamiltonian flow
+
+The table is schematic: relativistic theories, gauge theories and field theories require additional structures, and their configuration and state spaces can be infinite-dimensional or constrained.
+
+My recommendation for your book: make the three-level framework the organizing principle of the introductory mathematical discussion. Then introduce particular geometrical structures only when they become necessary.
+
+This avoids identifying classical mechanics with Hamiltonian mechanics, or mechanics in general with symplectic geometry. It also makes the transition to quantum mechanics much more natural: one can ask separately what replaces the configuration space, what constitutes a state, and what mathematical structure governs its evolution.
+
+what is tangent bundle projection
+The tangent bundle projection is the natural map that assigns to every tangent vector the point of the manifold at which that vector is attached.
+
+Let 
+Q
+Q be a smooth manifold. Its tangent bundle is
+
+T
+Q
+=
+⋃
+q
+∈
+Q
+T
+q
+Q
+,
+TQ= 
+q∈Q
+⋃
+​
+ T 
+q
+​
+ Q,
+where 
+T
+q
+Q
+T 
+q
+​
+ Q is the tangent space at 
+q
+q.
+
+Every element of 
+T
+Q
+TQ is therefore a pair in the geometric sense: a base point 
+q
+∈
+Q
+q∈Q and a tangent vector 
+v
+q
+∈
+T
+q
+Q
+v 
+q
+​
+ ∈T 
+q
+​
+ Q.
+
+The tangent bundle projection is the map
+
+τ
+Q
+:
+T
+Q
+⟶
+Q
+,
+τ
+Q
+(
+v
+q
+)
+=
+q
+.
+τ 
+Q
+​
+ :TQ⟶Q,τ 
+Q
+​
+ (v 
+q
+​
+ )=q.
+​
+ 
+It simply forgets the tangent vector and retains its base point.
+
+1. Example: ordinary three-dimensional space
+For 
+Q
+=
+R
+3
+Q=R 
+3
+ , a tangent vector can be represented by
+
+(
+q
+,
+v
+)
+=
+(
+x
+,
+y
+,
+z
+;
+v
+x
+,
+v
+y
+,
+v
+z
+)
+.
+(q,v)=(x,y,z;v 
+x
+​
+ ,v 
+y
+​
+ ,v 
+z
+​
+ ).
+The projection is
+
+τ
+R
+3
+(
+x
+,
+y
+,
+z
+;
+v
+x
+,
+v
+y
+,
+v
+z
+)
+=
+(
+x
+,
+y
+,
+z
+)
+.
+τ 
+R 
+3
+ 
+​
+ (x,y,z;v 
+x
+​
+ ,v 
+y
+​
+ ,v 
+z
+​
+ )=(x,y,z).
+Thus, the tangent bundle is identified with
+
+T
+R
+3
+≃
+R
+3
+×
+R
+3
+,
+TR 
+3
+ ≃R 
+3
+ ×R 
+3
+ ,
+and the projection is just projection onto the first factor.
+
+2. Why is this projection important in mechanics?
+A point of the tangent bundle 
+T
+Q
+TQ represents a possible instantaneous mechanical state:
+
+(
+q
+,
+v
+)
+,
+(q,v),
+where 
+q
+q is the configuration and 
+v
+v its velocity.
+
+A dynamical trajectory in 
+T
+Q
+TQ is a curve
+
+Γ
+(
+t
+)
+=
+(
+q
+(
+t
+)
+,
+v
+(
+t
+)
+)
+.
+Γ(t)=(q(t),v(t)).
+Its projection onto configuration space is
+
+τ
+Q
+(
+Γ
+(
+t
+)
+)
+=
+q
+(
+t
+)
+.
+τ 
+Q
+​
+ (Γ(t))=q(t).
+In other words, the projection takes a trajectory in position-velocity space and gives the corresponding trajectory in configuration space.
+
+This is precisely what we need to formulate second-order dynamics.
+
+3. The SODE condition revisited
+A vector field 
+X
+X on 
+T
+Q
+TQ assigns to each state 
+(
+q
+,
+v
+)
+(q,v) a tangent vector
+
+X
+(
+q
+,
+v
+)
+∈
+T
+(
+q
+,
+v
+)
+(
+T
+Q
+)
+.
+X(q,v)∈T 
+(q,v)
+​
+ (TQ).
+The differential of the projection,
+
+T
+τ
+Q
+:
+T
+(
+T
+Q
+)
+⟶
+T
+Q
+,
+Tτ 
+Q
+​
+ :T(TQ)⟶TQ,
+maps this tangent vector back to a tangent vector at 
+q
+q.
+
+The condition for 
+X
+X to describe a second-order differential equation is
+
+T
+τ
+Q
+∘
+X
+=
+id
+⁡
+T
+Q
+.
+Tτ 
+Q
+​
+ ∘X=id 
+TQ
+​
+ .
+​
+ 
+This means that the projection of the dynamical vector 
+X
+(
+q
+,
+v
+)
+X(q,v) must be exactly the velocity 
+v
+v already present in the state.
+
+Consequently, in local coordinates,
+
+X
+=
+v
+i
+∂
+∂
+q
+i
++
+F
+i
+(
+q
+,
+v
+)
+∂
+∂
+v
+i
+.
+X=v 
+i
+  
+∂q 
+i
+ 
+∂
+​
+ +F 
+i
+ (q,v) 
+∂v 
+i
+ 
+∂
+​
+ .
+The first part says that the rate of change of configuration is velocity; the second part specifies acceleration.
+
+The essential distinction: 
+τ
+Q
+τ 
+Q
+​
+  projects points of 
+T
+Q
+TQ onto 
+Q
+Q, whereas 
+T
+τ
+Q
+Tτ 
+Q
+​
+  projects tangent vectors of 
+T
+Q
+TQ onto tangent vectors of 
+Q
+Q. The latter is the map appearing in the definition of a second-order vector field.
+
+how masses are expressed in this picture?
+In this geometric picture, mass is not part of the tangent bundle itself. The tangent bundle 
+T
+Q
+TQ describes the possible configurations and velocities. Mass enters through the specification of the dynamics, most naturally through the Lagrangian or, equivalently in many cases, through a metric on configuration space.
+
+There are several complementary ways to express this.
+
+1. A single particle: mass as a parameter in the Lagrangian
+Consider a particle moving in Euclidean space,
+
+Q
+=
+R
+3
+,
+T
+Q
+≃
+R
+3
+×
+R
+3
+.
+Q=R 
+3
+ ,TQ≃R 
+3
+ ×R 
+3
+ .
+Its state is
+
+(
+q
+,
+v
+)
+∈
+T
+Q
+.
+(q,v)∈TQ.
+For a particle of mass 
+m
+m, the Lagrangian is
+
+L
+(
+q
+,
+v
+)
+=
+1
+2
+m
+ 
+∣
+v
+∣
+2
+−
+V
+(
+q
+)
+.
+L(q,v)= 
+2
+1
+​
+ m∣v∣ 
+2
+ −V(q).
+The mass determines the kinetic-energy term. The Euler–Lagrange equations give
+
+m
+q
+¨
+=
+−
+∇
+V
+(
+q
+)
+.
+m 
+q
+¨
+​
+ =−∇V(q).
+Thus the corresponding SODE vector field on 
+T
+Q
+TQ is
+
+X
+=
+v
+i
+∂
+∂
+q
+i
+−
+1
+m
+∂
+V
+∂
+q
+i
+∂
+∂
+v
+i
+.
+X=v 
+i
+  
+∂q 
+i
+ 
+∂
+​
+ − 
+m
+1
+​
+  
+∂q 
+i
+ 
+∂V
+​
+  
+∂v 
+i
+ 
+∂
+​
+ .
+​
+ 
+Notice that the mass does not change the underlying state space 
+T
+Q
+TQ; it changes the vector field describing the evolution on that space.
+
+2. Mass as part of a metric on configuration space
+A more geometric formulation is possible.
+
+Let 
+Q
+Q be a configuration manifold equipped with a Riemannian metric 
+g
+g. The kinetic energy is
+
+T
+(
+q
+,
+v
+)
+=
+1
+2
+g
+q
+(
+v
+,
+v
+)
+.
+T(q,v)= 
+2
+1
+​
+ g 
+q
+​
+ (v,v).
+For a system of particles with ordinary Euclidean positions, the mass-weighted metric is
+
+g
+q
+(
+v
+,
+v
+)
+=
+∑
+a
+=
+1
+N
+m
+a
+ 
+∣
+v
+a
+∣
+2
+.
+g 
+q
+​
+ (v,v)= 
+a=1
+∑
+N
+​
+ m 
+a
+​
+ ∣v 
+a
+​
+ ∣ 
+2
+ .
+The Lagrangian becomes
+
+L
+(
+q
+,
+v
+)
+=
+1
+2
+g
+q
+(
+v
+,
+v
+)
+−
+V
+(
+q
+)
+.
+L(q,v)= 
+2
+1
+​
+ g 
+q
+​
+ (v,v)−V(q).
+The equations of motion are
+
+∇
+q
+˙
+q
+˙
+=
+−
+grad
+⁡
+g
+V
+.
+∇ 
+q
+˙
+​
+ 
+​
+  
+q
+˙
+​
+ =−grad 
+g
+​
+ V.
+​
+ 
+Here 
+∇
+∇ is the Levi-Civita connection associated with 
+g
+g.
+
+In local coordinates,
+
+q
+¨
+i
++
+Γ
+j
+k
+i
+q
+˙
+j
+q
+˙
+k
+=
+−
+g
+i
+j
+∂
+j
+V
+.
+q
+¨
+​
+  
+i
+ +Γ 
+jk
+i
+​
+  
+q
+˙
+​
+  
+j
+  
+q
+˙
+​
+  
+k
+ =−g 
+ij
+ ∂ 
+j
+​
+ V.
+The corresponding SODE is
+
+X
+=
+v
+i
+∂
+∂
+q
+i
+−
+(
+Γ
+j
+k
+i
+v
+j
+v
+k
++
+g
+i
+j
+∂
+j
+V
+)
+∂
+∂
+v
+i
+.
+X=v 
+i
+  
+∂q 
+i
+ 
+∂
+​
+ −(Γ 
+jk
+i
+​
+ v 
+j
+ v 
+k
+ +g 
+ij
+ ∂ 
+j
+​
+ V) 
+∂v 
+i
+ 
+∂
+​
+ .
+This is an important conceptual point: in natural mechanical systems, the masses can be incorporated into the geometry of configuration space.
+
+For example, for 
+N
+N particles in three-dimensional space,
+
+Q
+=
+(
+R
+3
+)
+N
+,
+Q=(R 
+3
+ ) 
+N
+ ,
+and the metric is
+
+d
+s
+2
+=
+∑
+a
+=
+1
+N
+m
+a
+ 
+d
+r
+a
+2
+.
+ds 
+2
+ = 
+a=1
+∑
+N
+​
+ m 
+a
+​
+ dr 
+a
+2
+​
+ .
+The masses determine the geometry in which the kinetic energy is measured.
+
+3. The Hamiltonian picture: mass and the Legendre transformation
+There is another way to see the role of mass.
+
+The Lagrangian defines a Legendre map
+
+F
+L
+:
+T
+Q
+⟶
+T
+∗
+Q
+,
+FL:TQ⟶T 
+∗
+ Q,
+given by
+
+(
+q
+,
+v
+)
+⟼
+(
+q
+,
+p
+)
+,
+p
+i
+=
+∂
+L
+∂
+v
+i
+.
+(q,v)⟼(q,p),p 
+i
+​
+ = 
+∂v 
+i
+ 
+∂L
+​
+ .
+For the ordinary kinetic energy,
+
+p
+i
+=
+m
+v
+i
+.
+p 
+i
+​
+ =mv 
+i
+​
+ .
+Thus mass determines the relation between velocity and momentum.
+
+The Hamiltonian is
+
+H
+(
+q
+,
+p
+)
+=
+∣
+p
+∣
+2
+2
+m
++
+V
+(
+q
+)
+,
+H(q,p)= 
+2m
+∣p∣ 
+2
+ 
+​
+ +V(q),
+and Hamilton's equations are
+
+q
+˙
+i
+=
+p
+i
+m
+,
+p
+˙
+i
+=
+−
+∂
+i
+V
+.
+q
+˙
+​
+  
+i
+ = 
+m
+p 
+i
+​
+ 
+​
+ , 
+p
+˙
+​
+  
+i
+​
+ =−∂ 
+i
+​
+ V.
+So in the Hamiltonian formulation mass appears in the relation between momentum and velocity and in the kinetic part of the Hamiltonian.
+
+4. What about systems with different masses?
+For 
+N
+N particles, the configuration space is
+
+Q
+=
+(
+R
+3
+)
+N
+,
+Q=(R 
+3
+ ) 
+N
+ ,
+and the state space is
+
+T
+Q
+≃
+(
+R
+3
+)
+N
+×
+(
+R
+3
+)
+N
+.
+TQ≃(R 
+3
+ ) 
+N
+ ×(R 
+3
+ ) 
+N
+ .
+The Lagrangian is
+
+L
+=
+1
+2
+∑
+a
+=
+1
+N
+m
+a
+∣
+v
+a
+∣
+2
+−
+V
+(
+r
+1
+,
+…
+,
+r
+N
+)
+.
+L= 
+2
+1
+​
+  
+a=1
+∑
+N
+​
+ m 
+a
+​
+ ∣v 
+a
+​
+ ∣ 
+2
+ −V(r 
+1
+​
+ ,…,r 
+N
+​
+ ).
+The equations are
+
+m
+a
+r
+¨
+a
+=
+−
+∇
+a
+V
+,
+a
+=
+1
+,
+…
+,
+N
+.
+m 
+a
+​
+  
+r
+¨
+  
+a
+​
+ =−∇ 
+a
+​
+ V,a=1,…,N.
+All masses are encoded in the kinetic-energy metric, while the configuration and state spaces remain the same regardless of their numerical values.
+
+5. A useful distinction for your book
+It is worth separating three geometrical and dynamical ingredients:
+
+Object
+
+What it describes
+
+Where mass enters
+
+Configuration manifold 
+Q
+Q
+
+Possible configurations
+
+Usually nowhere
+
+Tangent bundle 
+T
+Q
+TQ
+
+Positions and velocities
+
+Not intrinsically
+
+Lagrangian 
+L
+:
+T
+Q
+→
+R
+L:TQ→R
+
+Kinetic and potential energies
+
+In kinetic energy
+
+Metric 
+g
+g on 
+Q
+Q
+
+Geometry of kinetic energy
+
+Through mass parameters
+
+Legendre map 
+T
+Q
+→
+T
+∗
+Q
+TQ→T 
+∗
+ Q
+
+Velocity-momentum relation
+
+Explicitly
+
+Hamiltonian 
+H
+:
+T
+∗
+Q
+→
+R
+H:T 
+∗
+ Q→R
+
+Dynamics in phase space
+
+In kinetic energy
+
+One qualification: the interpretation of mass as a metric is especially natural for natural mechanical systems, with kinetic energy quadratic in velocities. More general Lagrangians need not arise from a Riemannian metric.
+
+My suggestion: in your general framework, introduce the configuration manifold first, then the tangent bundle, and only afterward introduce a kinetic-energy metric and a Lagrangian. This makes clear that the geometry of possible motions is logically distinct from the physical parameters governing those motions.
+
+may I say that bundle projection mean usual transformation of second oder eqs into first order by desinating first derivatives as independent variables
+Yes, that is a good way to understand the connection, but I would make one distinction: the bundle projection itself is not the transformation of a second-order equation into a first-order system. Rather, it is the geometrical map that makes this reformulation possible.
+
+Let us see this in the familiar coordinate picture.
+
+1. The usual procedure
+Consider a second-order system
+
+q
+¨
+i
+=
+F
+i
+(
+q
+,
+q
+˙
+)
+.
+q
+¨
+​
+  
+i
+ =F 
+i
+ (q, 
+q
+˙
+​
+ ).
+We introduce new independent state variables
+
+v
+i
+=
+q
+˙
+i
+.
+v 
+i
+ = 
+q
+˙
+​
+  
+i
+ .
+The equation becomes the first-order system
+
+{
+q
+˙
+i
+=
+v
+i
+,
+v
+˙
+i
+=
+F
+i
+(
+q
+,
+v
+)
+.
+{ 
+q
+˙
+​
+  
+i
+ =v 
+i
+ ,
+v
+˙
+  
+i
+ =F 
+i
+ (q,v).
+​
+ 
+The new state is 
+(
+q
+,
+v
+)
+(q,v), which belongs to the tangent bundle 
+T
+Q
+TQ.
+
+Thus, the familiar procedure of introducing velocities as independent variables is precisely the passage from the configuration manifold 
+Q
+Q to its tangent bundle 
+T
+Q
+TQ.
+
+2. The geometrical meaning of the projection
+The bundle projection
+
+τ
+Q
+:
+T
+Q
+⟶
+Q
+τ 
+Q
+​
+ :TQ⟶Q
+is given locally by
+
+τ
+Q
+(
+q
+,
+v
+)
+=
+q
+.
+τ 
+Q
+​
+ (q,v)=q.
+It forgets the velocity variables and retains the configuration.
+
+Now consider the first-order system as a vector field on 
+T
+Q
+TQ:
+
+X
+=
+v
+i
+∂
+∂
+q
+i
++
+F
+i
+(
+q
+,
+v
+)
+∂
+∂
+v
+i
+.
+X=v 
+i
+  
+∂q 
+i
+ 
+∂
+​
+ +F 
+i
+ (q,v) 
+∂v 
+i
+ 
+∂
+​
+ .
+Its first component is 
+v
+i
+v 
+i
+ , not an arbitrary function of 
+q
+q and 
+v
+v. This is exactly what guarantees that the first-order system really represents the original second-order equation.
+
+In coordinate-independent form, this condition is
+
+T
+τ
+Q
+∘
+X
+=
+id
+⁡
+T
+Q
+.
+Tτ 
+Q
+​
+ ∘X=id 
+TQ
+​
+ .
+​
+ 
+This is the defining property of a second-order differential equation field (SODE).
+
+3. An important conceptual distinction
+There are three related but different operations:
+
+Operation
+
+Geometrical meaning
+
+Introduce 
+v
+=
+q
+˙
+v= 
+q
+˙
+​
+ 
+
+Replace a second-order equation by a first-order system
+
+Pass from 
+Q
+Q to 
+T
+Q
+TQ
+
+Enlarge the state space to include velocities
+
+Apply 
+τ
+Q
+:
+T
+Q
+→
+Q
+τ 
+Q
+​
+ :TQ→Q
+
+Project a position-velocity state onto its configuration
+
+So I would phrase it in your book as follows:
+
+The standard reduction of a second-order differential equation to a first-order system is naturally formulated on the tangent bundle of the configuration manifold. The tangent bundle projection maps each position-velocity state to its underlying configuration, while the defining SODE condition ensures that the configuration evolves with the velocity specified by that state.
+
+There is a further point worth emphasizing: this construction is not merely a convenient rewriting of equations. It is coordinate-independent. The tangent bundle and its projection exist intrinsically, so the procedure works on arbitrary smooth configuration manifolds, not just on 
+R
+n
+R 
+n
+ .
+
+That is the real advantage of the geometric formulation.
+
+how to define time space it is not R since time flow is not reversible
+Your observation raises an important distinction: the mathematical time parameter and the physical direction of time evolution are not the same thing.
+
+However, I would not conclude that time cannot be represented by 
+R
+R. It depends on what we mean by time and what kind of dynamics we are describing.
+
+There are several possibilities.
+
+1. Time as 
+R
+R: reversible evolution
+In ordinary autonomous mechanics, we write
+
+d
+z
+d
+t
+=
+X
+(
+z
+)
+,
+t
+∈
+R
+.
+dt
+dz
+​
+ =X(z),t∈R.
+The corresponding flow is
+
+Φ
+t
+:
+M
+⟶
+M
+,
+Φ 
+t
+​
+ :M⟶M,
+with
+
+Φ
+0
+=
+id
+⁡
+,
+Φ
+t
++
+s
+=
+Φ
+t
+∘
+Φ
+s
+,
+Φ
+−
+t
+=
+Φ
+t
+−
+1
+.
+Φ 
+0
+​
+ =id,Φ 
+t+s
+​
+ =Φ 
+t
+​
+ ∘Φ 
+s
+​
+ ,Φ 
+−t
+​
+ =Φ 
+t
+−1
+​
+ .
+This is a one-parameter group of transformations.
+
+If the dynamics is complete, the flow exists for all positive and negative times. The mathematical parameter belongs to 
+R
+R, and the evolution is reversible in the sense that the flow maps are invertible.
+
+Notice that this does not necessarily mean that the physical laws are invariant under time reversal 
+t
+↦
+−
+t
+t↦−t. Invertibility of evolution and time-reversal symmetry are different properties.
+
+2. Time as 
+R
++
+=
+[
+0
+,
+∞
+)
+R 
++
+​
+ =[0,∞): irreversible evolution
+For irreversible processes, a more natural structure is a one-parameter semigroup:
+
+Φ
+t
+:
+M
+⟶
+M
+,
+t
+≥
+0
+,
+Φ 
+t
+​
+ :M⟶M,t≥0,
+satisfying
+
+Φ
+0
+=
+id
+⁡
+,
+Φ
+t
++
+s
+=
+Φ
+t
+∘
+Φ
+s
+.
+Φ 
+0
+​
+ =id,Φ 
+t+s
+​
+ =Φ 
+t
+​
+ ∘Φ 
+s
+​
+ .
+​
+ 
+But generally,
+
+Φ
+t
+−
+1
+Φ 
+t
+−1
+​
+ 
+does not exist as an evolution map in the same physical state space.
+
+Examples include:
+
+Diffusion and heat conduction.
+
+Viscous fluid dynamics.
+
+Relaxation towards equilibrium.
+
+Markov processes.
+
+Certain effective descriptions of open systems.
+
+For example, the heat equation
+
+∂
+u
+∂
+t
+=
+κ
+Δ
+u
+,
+t
+≥
+0
+,
+∂t
+∂u
+​
+ =κΔu,t≥0,
+defines a forward evolution. Recovering an earlier temperature distribution from a later one is generally an ill-posed problem.
+
+Here 
+R
++
+R 
++
+​
+  is a natural time domain.
+
+3. Time as an ordered set
+There is an even more general possibility.
+
+We may define time as a set 
+T
+T equipped with an ordering relation
+
+≤
+≤
+and a suitable structure for measuring intervals or defining evolution.
+
+For example, we might require:
+
+An ordering of events.
+
+A notion of temporal separation.
+
+A composition law for evolution between times.
+
+In this formulation, time need not initially be identified with either 
+R
+R or 
+R
++
+R 
++
+​
+ .
+
+For ordinary continuous physical time, however, one usually introduces additional structure, such as a one-dimensional manifold or an interval in 
+R
+R.
+
+4. An important distinction: time axis versus time evolution
+I think this is particularly important for your general framework.
+
+Consider two different objects:
+
+A. Time domain
+
+The set of allowed time parameters:
+
+T
+=
+R
+,
+R
++
+,
+[
+0
+,
+T
+0
+]
+,
+T=R,R 
++
+​
+ ,[0,T 
+0
+​
+ ],
+or a more general ordered parameter space.
+
+B. Evolution law
+
+The maps describing how states evolve:
+
+Φ
+t
+,
+s
+:
+M
+⟶
+M
+.
+Φ 
+t,s
+​
+ :M⟶M.
+They satisfy the composition rule
+
+Φ
+t
+,
+s
+∘
+Φ
+s
+,
+r
+=
+Φ
+t
+,
+r
+,
+Φ
+t
+,
+t
+=
+id
+⁡
+.
+Φ 
+t,s
+​
+ ∘Φ 
+s,r
+​
+ =Φ 
+t,r
+​
+ ,Φ 
+t,t
+​
+ =id.
+​
+ 
+For irreversible evolution, these maps need not be invertible.
+
+This formulation is more general than the autonomous flow 
+Φ
+t
+Φ 
+t
+​
+ . It also accommodates explicitly time-dependent dynamics.
+
+5. What I would recommend for your book
+I would introduce time separately from configuration space and state space.
+
+A possible general framework is
+
+(
+Q
+,
+ 
+M
+,
+ 
+T
+,
+ 
+Φ
+t
+,
+s
+)
+.
+(Q, M, T, Φ 
+t,s
+​
+ ).
+​
+ 
+Here:
+
+Q
+Q is the configuration manifold.
+
+M
+M is the state space.
+
+T
+T is the time domain.
+
+Φ
+t
+,
+s
+Φ 
+t,s
+​
+  describes evolution from time 
+s
+s to time 
+t
+t.
+
+Then distinguish three important cases:
+
+Dynamics
+
+Time domain
+
+Evolution structure
+
+Reversible autonomous
+
+R
+R
+
+One-parameter group
+
+Irreversible autonomous
+
+R
++
+R 
++
+​
+ 
+
+One-parameter semigroup
+
+General time-dependent
+
+Ordered interval
+
+Two-parameter evolution family
+
+One final qualification: irreversible dynamics does not always require a time domain restricted to 
+R
++
+R 
++
+​
+ . One can use 
+t
+∈
+R
+t∈R while defining a forward evolution that is not invertible. The restriction to 
+R
++
+R 
++
+​
+  is a choice of temporal domain, not a mathematical consequence of irreversibility.
+
+My central suggestion: do not identify time with the evolution parameter too early. Introduce a time domain and an evolution law as separate ingredients. This will make your framework applicable not only to classical mechanics, but also to dissipative mechanics, thermodynamics, diffusion, and statistical physics.
+
+so in general extended(?) configuration space should be defined as bundle over T or even more general construction which admits changing dimension of Q during evolution?
+Yes. I think you are approaching a more general framework, but I would distinguish two extensions:
+
+Time-dependent configuration spaces: the configuration manifold may depend on time.
+
+Changing configuration spaces: the number or nature of degrees of freedom may change during evolution.
+
+The first is naturally described by a fibre bundle over time. The second requires a more general construction than an ordinary fibre bundle with a fixed typical fibre.
+
+1. Time-dependent configuration space as a bundle
+Let 
+T
+T be the time domain. Instead of assuming one fixed configuration manifold 
+Q
+Q, introduce a bundle
+
+E
+⟶
+Q
+t
+↓
+π
+T
+E
+↓π
+T
+​
+  
+⟶
+​
+  
+Q 
+t
+​
+ 
+​
+ 
+More precisely, we have
+
+π
+:
+E
+⟶
+T
+,
+π:E⟶T,
+​
+ 
+where the fibre over a time 
+t
+t is
+
+E
+t
+=
+π
+−
+1
+(
+t
+)
+=
+Q
+t
+.
+E 
+t
+​
+ =π 
+−1
+ (t)=Q 
+t
+​
+ .
+Thus, the configuration space at time 
+t
+t is 
+Q
+t
+Q 
+t
+​
+ .
+
+If all fibres are diffeomorphic to one fixed manifold 
+Q
+Q, we have an ordinary fibre bundle with typical fibre 
+Q
+Q.
+
+A point of 
+E
+E specifies a configuration at a particular time:
+
+(
+t
+,
+q
+)
+,
+q
+∈
+Q
+t
+.
+(t,q),q∈Q 
+t
+​
+ .
+This is often called the extended configuration space or space-time configuration bundle.
+
+Example: a moving boundary
+Consider a particle confined to an interval whose length changes with time:
+
+Q
+t
+=
+(
+0
+,
+L
+(
+t
+)
+)
+.
+Q 
+t
+​
+ =(0,L(t)).
+The total space is
+
+E
+=
+{
+(
+t
+,
+x
+)
+:
+0
+<
+x
+<
+L
+(
+t
+)
+}
+,
+E={(t,x):0<x<L(t)},
+with projection
+
+π
+(
+t
+,
+x
+)
+=
+t
+.
+π(t,x)=t.
+The configuration space changes with time, although its dimension remains one.
+
+Khan Academy
+2. Dynamics on the extended configuration space
+For a fixed configuration manifold 
+Q
+Q, second-order dynamics is naturally represented by a SODE on 
+T
+Q
+TQ.
+
+For a time-dependent configuration bundle 
+E
+→
+T
+E→T, the corresponding construction uses the vertical tangent bundle
+
+V
+E
+=
+ker
+⁡
+T
+π
+⊂
+T
+E
+.
+VE=kerTπ⊂TE.
+The vertical tangent space at 
+(
+t
+,
+q
+)
+(t,q) consists of infinitesimal changes of configuration while holding time fixed:
+
+V
+(
+t
+,
+q
+)
+E
+≃
+T
+q
+Q
+t
+.
+V 
+(t,q)
+​
+ E≃T 
+q
+​
+ Q 
+t
+​
+ .
+The first jet bundle 
+J
+1
+E
+J 
+1
+ E is particularly useful. Its elements represent first derivatives of sections 
+q
+(
+t
+)
+q(t) of 
+E
+E.
+
+For a one-dimensional time base, locally,
+
+J
+1
+E
+:
+(
+t
+,
+q
+i
+,
+v
+i
+)
+.
+J 
+1
+ E:(t,q 
+i
+ ,v 
+i
+ ).
+This is the natural replacement for 
+T
+Q
+TQ in time-dependent mechanics.
+
+A second-order evolution equation can be written locally as
+
+d
+q
+i
+d
+t
+=
+v
+i
+,
+d
+v
+i
+d
+t
+=
+F
+i
+(
+t
+,
+q
+,
+v
+)
+.
+dt
+dq 
+i
+ 
+​
+ =v 
+i
+ , 
+dt
+dv 
+i
+ 
+​
+ =F 
+i
+ (t,q,v).
+The important distinction is that 
+J
+1
+E
+J 
+1
+ E is defined using the bundle 
+E
+→
+T
+E→T, whereas 
+T
+Q
+TQ is the tangent bundle of a fixed configuration manifold.
+
+For a fixed 
+Q
+Q, the two descriptions are closely related:
+
+J
+1
+(
+T
+×
+Q
+)
+≃
+T
+×
+T
+Q
+.
+J 
+1
+ (T×Q)≃T×TQ.
+3. What if the dimension of configuration space changes?
+Here the situation becomes more interesting.
+
+An ordinary fibre bundle has a fixed typical fibre. Consequently, all its fibres have the same dimension:
+
+dim
+⁡
+Q
+t
+=
+constant
+.
+dimQ 
+t
+​
+ =constant.
+Therefore, a change in the number of degrees of freedom cannot be described by an ordinary smooth fibre bundle over time.
+
+For example, suppose a system can undergo
+
+A
++
+B
+⟶
+C
+.
+A+B⟶C.
+Before the reaction, we might describe two particles by
+
+Q
+b
+e
+f
+o
+r
+e
+=
+R
+3
+×
+R
+3
+,
+Q 
+before
+​
+ =R 
+3
+ ×R 
+3
+ ,
+whereas afterwards,
+
+Q
+a
+f
+t
+e
+r
+=
+R
+3
+.
+Q 
+after
+​
+ =R 
+3
+ .
+The dimensions differ:
+
+dim
+⁡
+Q
+b
+e
+f
+o
+r
+e
+=
+6
+,
+dim
+⁡
+Q
+a
+f
+t
+e
+r
+=
+3.
+dimQ 
+before
+​
+ =6,dimQ 
+after
+​
+ =3.
+There is no ordinary smooth bundle with these two spaces as fibres over different times.
+
+We need a more general construction.
+
+4. Three possible mathematical frameworks
+A. Stratified configuration space
+One possibility is to introduce a total configuration space with different-dimensional strata:
+
+Q
+=
+⋃
+α
+Q
+α
+.
+Q= 
+α
+⋃
+​
+ Q 
+α
+​
+ .
+Each stratum represents a different physical sector, for example:
+
+Q
+2
+=
+two-particle configurations
+,
+Q
+1
+=
+one-particle configurations
+.
+Q 
+2
+​
+ =two-particle configurations,Q 
+1
+​
+ =one-particle configurations.
+The dynamics can include transitions between strata.
+
+This is useful when the number of particles or constituents changes.
+
+B. Disjoint union of configuration manifolds
+A simpler construction is
+
+Q
+=
+∐
+α
+Q
+α
+.
+Q= 
+α
+∐
+​
+ Q 
+α
+​
+ .
+​
+ 
+Here 
+α
+α labels different sectors, such as particle number, chemical composition, or topology.
+
+The state space can similarly be constructed as
+
+M
+=
+∐
+α
+M
+α
+.
+M= 
+α
+∐
+​
+ M 
+α
+​
+ .
+However, a smooth vector field on a disjoint union cannot by itself generate transitions between its disconnected components. We must add transition rules, reaction events, or a more general dynamical structure.
+
+C. Hybrid dynamical systems
+Another possibility is to use continuous dynamics within each sector and discrete transitions between sectors.
+
+For example,
+
+z
+˙
+α
+=
+X
+α
+(
+z
+α
+)
+z
+˙
+  
+α
+​
+ =X 
+α
+​
+ (z 
+α
+​
+ )
+describes evolution inside sector 
+α
+α, while a transition rule
+
+(
+z
+α
+,
+α
+)
+⟶
+(
+z
+β
+,
+β
+)
+(z 
+α
+​
+ ,α)⟶(z 
+β
+​
+ ,β)
+describes a change of physical sector.
+
+This is the framework of hybrid dynamical systems. It is useful for reactions, impacts, particle creation and annihilation in effective models, and systems with changing constraints.
+
+5. A possible general framework for your book
+I would organize the geometrical structure as follows:
+
+I. Temporal structure
+
+T
+=
+time domain
+T=time domain
+II. Configuration structure
+
+π
+:
+E
+⟶
+T
+,
+E
+t
+=
+Q
+t
+π:E⟶T,E 
+t
+​
+ =Q 
+t
+​
+ 
+For fixed-dimensional configuration spaces, this is a fibre bundle.
+
+III. State structure
+
+M
+t
+=
+state space at time 
+t
+M 
+t
+​
+ =state space at time t
+For ordinary mechanics, this is typically 
+T
+Q
+t
+TQ 
+t
+​
+  or 
+T
+∗
+Q
+t
+T 
+∗
+ Q 
+t
+​
+ .
+
+IV. Dynamical structure
+
+Φ
+t
+,
+s
+:
+M
+s
+⟶
+M
+t
+Φ 
+t,s
+​
+ :M 
+s
+​
+ ⟶M 
+t
+​
+ 
+The evolution may be reversible or irreversible, and may preserve or change the physical sector.
+
+For changing-dimensional systems, replace the ordinary bundle by a stratified space, a disjoint union of sectors with transition rules, or another suitable generalized structure.
+
+6. One further physical distinction
+There are two fundamentally different meanings of changing the number of degrees of freedom:
+
+Change of description: a particle is replaced by several effective constituents, or constraints are removed. The underlying physical system may still have a fixed-dimensional state space.
+
+Actual change of physical sector: particles are created or annihilated, chemical species react, or a system changes its composition. The relevant configuration space itself may change.
+
+These should not be conflated. For instance, the formation of a hydrogen atom from a proton and an electron does not necessarily reduce the number of dynamical degrees of freedom: the two-particle description still includes relative and centre-of-mass motion. A change of particle number is a different matter.
+
+My recommendation: use 
+E
+→
+T
+E→T as the general starting point for time-dependent configuration geometry, but do not call every changing-dimensional construction a fibre bundle. Introduce stratified or hybrid configuration spaces as a separate extension. This gives you a coherent hierarchy without forcing all physical processes into the geometry of an ordinary manifold.
+
+let us have E->T as configuration geometry, how can we describe transition to relativistic theory which 'mixes' fibers
+This is a very important point. In fact, it reveals a limitation of interpreting 
+E
+→
+T
+E→T as a configuration bundle when moving from Newtonian mechanics to relativity.
+
+The essential difference is that in Newtonian mechanics we have an absolute time parameter and a configuration space at each instant. In relativity, space and time are no longer independent structures: Lorentz transformations mix temporal and spatial coordinates.
+
+I would formulate the transition in three steps.
+
+1. Newtonian picture: a bundle over absolute time
+We start with
+
+π
+:
+E
+⟶
+T
+,
+π:E⟶T,
+where 
+T
+=
+R
+T=R, and
+
+E
+t
+=
+π
+−
+1
+(
+t
+)
+=
+Q
+t
+.
+E 
+t
+​
+ =π 
+−1
+ (t)=Q 
+t
+​
+ .
+For a fixed configuration manifold 
+Q
+Q, the simplest case is
+
+E
+=
+R
+×
+Q
+.
+E=R×Q.
+A configuration is represented by
+
+(
+t
+,
+q
+)
+∈
+E
+.
+(t,q)∈E.
+A motion is a section
+
+s
+:
+T
+⟶
+E
+,
+s
+(
+t
+)
+=
+(
+t
+,
+q
+(
+t
+)
+)
+,
+s:T⟶E,s(t)=(t,q(t)),
+satisfying
+
+π
+∘
+s
+=
+id
+⁡
+T
+.
+π∘s=id 
+T
+​
+ .
+The crucial property is that every configuration belongs to a definite time fibre.
+
+In Newtonian mechanics, this structure is compatible with the Galilean spacetime picture: absolute time is preserved under changes of inertial frame.
+
+2. Relativistic picture: spacetime replaces absolute time
+In special relativity, we start instead with spacetime 
+M
+M, a four-dimensional Lorentzian manifold:
+
+(
+M
+,
+g
+)
+,
+signature
+⁡
+(
++
+−
+−
+−
+)
+.
+(M,g),signature(+−−−).
+There is no invariant decomposition
+
+M
+=
+T
+×
+Q
+M=T×Q
+into absolute time and space.
+
+For example, a Lorentz transformation in one spatial dimension gives
+
+c
+t
+′
+=
+γ
+(
+c
+t
+−
+β
+x
+)
+,
+x
+′
+=
+γ
+(
+x
+−
+β
+c
+t
+)
+.
+ct 
+′
+ 
+x 
+′
+ 
+​
+  
+=γ(ct−βx),
+=γ(x−βct).
+​
+ 
+The new time coordinate depends on the old spatial coordinate, and conversely.
+
+Therefore, a hypersurface 
+t
+=
+c
+o
+n
+s
+t
+t=const in one inertial frame is not generally a hypersurface 
+t
+′
+=
+c
+o
+n
+s
+t
+t 
+′
+ =const in another.
+
+File:Minkowski lightcone lorentztransform.svg - Wikimedia Commons
+This is what you mean by mixing fibres. A Lorentz transformation does not preserve the fibres of a chosen projection
+
+π
+:
+M
+⟶
+T
+.
+π:M⟶T.
+But there is an important qualification: relativity does not forbid choosing a time function and a corresponding foliation. It says that such a choice is not generally absolute or Lorentz invariant.
+
+3. Relativistic configuration geometry: use spacetime as the base
+There are two natural constructions, depending on what we want to describe.
+
+A. Relativistic point particle
+For a relativistic point particle, the worldline is a curve
+
+x
+:
+I
+⟶
+M
+,
+x:I⟶M,
+where 
+I
+I is a one-dimensional parameter interval.
+
+Its velocity belongs to the tangent space of spacetime:
+
+x
+˙
+(
+λ
+)
+∈
+T
+x
+(
+λ
+)
+M
+.
+x
+˙
+ (λ)∈T 
+x(λ)
+​
+ M.
+Thus, the natural configuration geometry is the tangent bundle of spacetime:
+
+T
+M
+⟶
+M
+.
+TM⟶M.
+​
+ 
+The particle's state is a spacetime event together with a spacetime tangent vector.
+
+For a massive particle, the velocity is constrained by
+
+g
+μ
+ν
+x
+˙
+μ
+x
+˙
+ν
+=
+c
+2
+g 
+μν
+​
+  
+x
+˙
+  
+μ
+  
+x
+˙
+  
+ν
+ =c 
+2
+ 
+when 
+λ
+λ is proper time.
+
+The dynamics is then formulated on an appropriate submanifold of 
+T
+M
+TM, or on a corresponding cotangent-bundle phase space.
+
+Notice that the base of the tangent bundle is now spacetime itself, not a spatial configuration manifold at a particular time.
+
+B. Relativistic field theory
+For fields, the situation is even more revealing.
+
+Suppose a field is described by components 
+ϕ
+A
+(
+x
+)
+ϕ 
+A
+ (x) over spacetime. The configuration space of fields is a space of sections,
+
+C
+=
+Γ
+(
+Y
+→
+M
+)
+,
+C=Γ(Y→M),
+where 
+Y
+→
+M
+Y→M is the field bundle.
+
+The field bundle has spacetime as its base, and its fibres contain possible field values.
+
+For example, for a scalar field,
+
+Y
+=
+M
+×
+R
+,
+Y=M×R,
+and a field is a section
+
+ϕ
+:
+M
+⟶
+Y
+.
+ϕ:M⟶Y.
+The field dynamics is described by a Lagrangian density on the first jet bundle
+
+J
+1
+Y
+.
+J 
+1
+ Y.
+This is the natural geometric formulation of relativistic field theory.
+
+It is worth noticing that here the bundle fibres are not spatial configurations at successive times. They are possible field values at spacetime events.
+
+4. Can we retain the original bundle 
+E
+→
+T
+E→T?
+Yes. This is particularly useful if we want to compare Newtonian and relativistic mechanics.
+
+Choose a time function
+
+t
+:
+M
+⟶
+R
+.
+t:M⟶R.
+If its level sets are regular spacelike hypersurfaces, we obtain a foliation
+
+M
+=
+⋃
+t
+∈
+T
+Σ
+t
+,
+Σ
+t
+=
+t
+−
+1
+(
+t
+)
+.
+M= 
+t∈T
+⋃
+​
+ Σ 
+t
+​
+ ,Σ 
+t
+​
+ =t 
+−1
+ (t).
+We can now interpret
+
+E
+⟶
+T
+,
+E
+t
+=
+Σ
+t
+E⟶T,E 
+t
+​
+ =Σ 
+t
+​
+ 
+as a bundle of spatial configurations over a chosen time coordinate.
+
+But this decomposition depends on the choice of time function. Another observer, or another foliation, may produce different fibres.
+
+In general relativity, globally hyperbolic spacetimes admit Cauchy foliations, and one can write the metric in ADM form:
+
+d
+s
+2
+=
+N
+2
+c
+2
+d
+t
+2
+−
+h
+i
+j
+(
+d
+x
+i
++
+N
+i
+d
+t
+)
+(
+d
+x
+j
++
+N
+j
+d
+t
+)
+.
+ds 
+2
+ =N 
+2
+ c 
+2
+ dt 
+2
+ −h 
+ij
+​
+ (dx 
+i
+ +N 
+i
+ dt)(dx 
+j
+ +N 
+j
+ dt).
+Here:
+
+N
+N is the lapse function;
+
+N
+i
+N 
+i
+  is the shift vector;
+
+h
+i
+j
+h 
+ij
+​
+  is the spatial metric on each hypersurface.
+
+The shift is especially interesting: it describes how the spatial coordinates of one slice are related to those of a neighbouring slice. The lapse describes the separation in proper time between slices.
+
+This is a geometrical way to retain a time-dependent configuration-space description without assuming absolute Newtonian time.
+
+5. The hierarchy I would propose
+For your book, I would distinguish the following structures:
+
+Newtonian mechanics
+
+Q
+⟶
+E
+→
+T
+Q⟶E→T
+Configuration fibres over absolute time.
+
+Relativistic particle mechanics
+
+M
+⟶
+T
+M
+→
+M
+M⟶TM→M
+Spacetime is the configuration manifold; particle velocities are spacetime tangent vectors.
+
+Relativistic field theory
+
+Y
+→
+M
+⟶
+J
+1
+Y
+Y→M⟶J 
+1
+ Y
+Field values are attached to spacetime events; derivatives are represented by jets.
+
+Relativistic dynamics with a chosen foliation
+
+E
+→
+T
+,
+E
+t
+=
+Σ
+t
+E→T,E 
+t
+​
+ =Σ 
+t
+​
+ 
+A useful observer-dependent decomposition of spacetime into spatial configurations.
+
+6. A particularly important conceptual point
+I would avoid saying that relativity simply mixes the fibres of the Newtonian configuration bundle. More precisely:
+
+Newtonian spacetime possesses a preferred temporal structure, so its spatial fibres have an absolute physical meaning.
+
+Relativistic spacetime does not possess a preferred temporal direction or preferred simultaneity hypersurfaces.
+
+A foliation can nevertheless be chosen, but it is additional structure rather than part of the Lorentzian geometry itself.
+
+This distinction is important because it allows us to understand relativistic mechanics as a generalization of the Newtonian framework without treating a particular observer's space-time decomposition as fundamental.
+
+One question that determines how to develop this further: are you aiming at a unified framework for relativistic particle mechanics (including SHP-type theories with an invariant evolution parameter), or for relativistic mechanics and field theory together? The appropriate configuration geometry differs substantially between these two cases.
+
+
