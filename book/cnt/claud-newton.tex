@@ -1,0 +1,123 @@
+\section{The least action principle as a ``Law of Nature''}
+\paragraph{The jump from BVP to IVP is legitimate only locally.}
+Hamilton's principle fixes $q(t_1)$ and $q(t_2)$. The physical question fixes $q$ and $\dot q$ at one instant. The two are related through Hamilton's principal function $S(q_2,q_1;T)$, via
+\[
+  p_1 = -\frac{\partial S}{\partial q_1}.
+\]
+That map is one-to-one only while $\partial^2 S/\partial q_1\partial q_2$ is non-degenerate, that is, before conjugate points (caustics). Past them the BVP may have no solutions or many. The harmonic oscillator with $T=\pi/\omega$ is the standard example: most endpoint pairs have no solution, and $(q,-q)$ pairs have infinitely many. So the action is stationary, not least, and for long intervals it is generally a saddle. ``Least'' is a misnomer, and the ``teleological'' flavor comes entirely from the BVP setup.
+
+\paragraph{The boundary conditions carry no physics.}
+Their only job is to kill the boundary terms, and the resulting Euler--Lagrange equations are local, so they do not know about $t_1$ and $t_2$. That fits your reading: the variation is a device for producing the equations, and the content lies in the equations, which experiment tests.
+
+\paragraph{Hamilton's principle is not universal, even within mechanics.}
+\begin{itemize}[nosep]
+  \item Applied to nonholonomic constraints, it gives the vakonomic equations, which differ from the correct d'Alembert--Lagrange ones. The integral principle fails exactly where the differential one succeeds.
+  \item Generic dissipative systems have no local-in-time action at all (Helmholtz conditions). Variational IVP formulations exist, such as Galley's doubled-variable action, but they are Schwinger--Keldysh-like constructions and a different object from Hamilton's principle.
+\end{itemize}
+
+\paragraph{The differential principles fit the IVP.}
+Gauss's principle of least constraint takes $q$ and $\dot q$ at an instant and picks the acceleration that minimizes the constraint measure $Z$. It is a true minimum, it needs no endpoints, and it handles nonholonomic constraints correctly. If one wants a variational statement that looks like a law, this is a better candidate than Hamilton's.
+
+\paragraph{Where I would resist ``merely heuristic''.}
+The action is more than a trick for generating equations. Noether's theorem ties symmetries to conservation laws through it, it organizes constraints and gauge structure, and it supplies the weight in the path integral. In QM, BVP is the natural language: the propagator $K(q_2,t_2;q_1,t_1)$ is a two-point object, and the classical IVP re-emerges by stationary phase on wave packets with definite $q$ and $p$. But these are properties of the Lagrangian/symplectic structure of one class of systems, not of the ``extremal'' idea. So I would phrase it as: a powerful representation of the variational subclass of dynamics, not a law that dynamics must obey.
+\end{claudea}
+
+% =========================================================================
+\section{Choosing the right word}
+
+I'd steer away from ``deceptive''. It implies intent to deceive, and the authors are sincere. They usually inherit the tradition of calling it a ``principle'' and a ``law'' without checking what the word commits them to. You can make a stronger case with more precise terms.
+
+\paragraph{Misleading} is accurate for the effect on readers. ``Nature chooses the path of least action'' suggests foresight (the final state is specified before the motion happens) and a minimum, and neither is true. The ``least'' is a misnomer, and the teleological picture comes from the BVP setup.
+
+\paragraph{Overstated} or \textbf{overreaching} fits the status claim. A law of nature is something experiment could in principle contradict. The action principle fails as a universal statement: it gives the wrong equations for nonholonomic constraints (vakonomic vs.\ d'Alembert--Lagrange), and it does not cover generic dissipative systems.
+
+\paragraph{Conflation} is probably the most precise charge. It confuses a mathematical representation (a compact way of encoding a class of equations of motion) with an empirical statement about nature. The equations carry the physical content, and the action is a very good way to organize them for the variational subclass.
+
+For your own positive wording, you could call it a \emph{principle of construction}, a \emph{generating principle}, or an \emph{organizing principle}, rather than a principle of nature. A sentence like ``a powerful way to obtain and structure equations of motion, not a law that motion must obey'' says what you mean without sounding dismissive.
+
+Name the counterexamples (conjugate points, vakonomic mechanics, dissipation) at the point where you make the charge. With those on the page, even a strong word like ``misleading'' reads as a conclusion rather than a complaint.
+\section{Galley's doubled-variable action}
+Galley's starting point is the same mismatch you raised: Hamilton's principle is posed as a boundary-value problem in time, yet the equations it yields are solved with initial data. His repair is in Phys.\ Rev.\ Lett.\ \textbf{110}, 174301 (arXiv:1210.2745)~\cite{galley2013}.
+
+\paragraph{Construction.}
+Double every variable, $q \to (q_1,q_2)$, and take an action $\int K\,dt$ with
+\[
+  K = L(q_1,\dot q_1) - L(q_2,\dot q_2)
+      + K_{\mathrm{nc}}(q_1,q_2,\dot q_1,\dot q_2,t).
+\]
+The two copies stand for the same physical path, so the action must be antisymmetric under exchanging them, up to a constant. That requirement forces $K_{\mathrm{nc}}$ to be antisymmetric. Define
+\[
+  q_+ = \tfrac12 (q_1+q_2), \qquad q_- = q_1 - q_2 .
+\]
+In the ``physical limit,'' $q_-\to 0$ and $q_+\to q$. To lowest order,
+$K_{\mathrm{nc}} = F(q_+,\dot q_+,t)\cdot q_-$. Vary $q_-$, then set $q_-=0$, and you get
+\[
+  \frac{d}{dt}\frac{\partial L}{\partial \dot q} - \frac{\partial L}{\partial q} = F,
+\]
+where $F$ can be friction or any other non-conservative force. For a damped oscillator,
+\[
+  K = m\,\dot q_+\dot q_- - k\,q_+ q_- - \alpha\,\dot q_+ q_- .
+\]
+
+\paragraph{Boundary conditions.}
+Both copies start from the same initial data. At $t_f$ they are not given prescribed values. They are only required to be equal (the ``equality condition''), which makes the final-time boundary terms vanish. The ``$+$'' variable then runs forward from the initial conditions, while the ``$-$'' variable is effectively evolved backward because of that final-time condition. Since $q_-\equiv 0$ satisfies its own problem, the final condition carries no information about the physical trajectory. The BVP is still there, but it has been moved into the $q_-$ sector, which is trivial on the solution.
+
+\paragraph{Why it is Schwinger--Keldysh-like.}
+The two copies are the forward and backward branches of a closed time path, and the equality at $t_f$ is the trace that closes it. The construction is the classical analogue of Schwinger's doubled quantum formalism, and the nonconservative action can be derived as the classical limit of a fuller quantum theory. In that dictionary $q_-$ is the ``quantum'' difference variable, $q_+$ is the ``classical'' average, and $K_{\mathrm{nc}}$ plays the role of the Feynman--Vernon influence functional. Bateman's 1931 dual-oscillator Lagrangian for damping is an early relative.
+
+\paragraph{How this bears on your argument.}
+\begin{enumerate}[nosep]
+  \item \textbf{The doubling is scaffolding.} The doubled variables are a mathematical construct, not two physical systems. Off-shell the copies vary independently, and on-shell the uniqueness of the IVP and the antisymmetry force them to coincide.
+  \item \textbf{The numerical value of the action means nothing.} $K$ vanishes at $q_-=0$, so $S=0$ on the physical solution. Hamilton's principal function $S(q_2,q_1;T)$ has real meaning (it generates the canonical map), but here only the variational recipe survives, not the number.
+  \item \textbf{$K_{\mathrm{nc}}$ is put in by hand.} It is chosen by symmetry arguments or by reverse-engineering the known equations. The embedding is also nearly unrestricted: a later Hamiltonian treatment argues that virtually any classical initial-value problem can be embedded in the enlarged symplectic manifold~\cite{hamiltonian2025}. My reading is that the formalism constrains the non-conservative part very little, since $F\cdot q_-$ accommodates any $F$. That supports your view that the variational form encodes known equations rather than dictating them.
+\end{enumerate}
+
+So Galley's work confirms your diagnosis that the BVP/IVP mismatch is real. His fix changes the variational problem instead of reinterpreting Hamilton's principle.
+
+For further reading, Galley--Tsang--Stein~\cite{galley2014} extends it to fields, and Ref.~\cite{hamiltonian2025} develops the Hamiltonian version.
+\section{The meaning of Newton's first law}
+You're right that it looks redundant: set $F=0$ in $F=ma$ and you get $a=0$. That works only if you already know the frame is inertial, and that is exactly what the first law supplies.
+
+\paragraph{What the first law adds.}
+$F=ma$ can be written in any frame, and in a rotating frame a body with no real interaction accelerates. The second law is therefore valid only in a special class of frames, and the first law asserts that this class exists: there are frames in which a body free of interactions moves uniformly in a straight line. The first law is a postulate about the frames, and the second law is a dynamical law that holds in them. Without it you would have to treat centrifugal and Coriolis terms as forces in every frame, and ``force'' would stop meaning ``interaction with something''.
+
+The law also carries an anti-Aristotelian claim. Uniform motion needs no cause, only a change of motion does. Newton took this from Galileo.
+
+\paragraph{Circularity.}
+``Free of forces'' cannot be defined by $F=ma$ without going in circles, because the second law is what would tell you $F$. The standard repairs are:
+\begin{itemize}[nosep]
+  \item \textbf{Operational:} identify forces independently (springs, contact, gravitational attraction between identified bodies) and take ``free'' to mean far from everything, or a frame where all identified interactions are accounted for.
+  \item \textbf{Lange/Mach style:} define the inertial frame (and the time scale) as those in which free bodies move uniformly. The first law then partly serves as a definition of ``uniform'', since the clock is whichever one makes free motion uniform, and partly as the empirical claim that one frame and time scale does this for all free bodies at once.
+\end{itemize}
+
+\paragraph{Lagrangian version.}
+Landau--Lifshitz~\cite{landau} start from the assumption that in an inertial frame space is homogeneous and isotropic and time is homogeneous. The free-particle Lagrangian can then depend only on $v^2$, and uniform motion follows. Here the first law is the existence of a frame with these symmetries, and the Galilean group is what relates one such frame to another.
+
+\paragraph{Later development.}
+In general relativity the first law is the more fundamental one. Free fall is geodesic motion, inertial frames exist only locally, and ``force'' is only what pushes a body off a geodesic.
+
+So you're correct that it is a special case of the second law once the frame is fixed, but the content of the first law is the fixing of the frame.
+\begin{thebibliography}{9}
+
+\bibitem{galley2013}
+C.~R. Galley,
+\emph{The classical mechanics of non-conservative systems},
+Phys.\ Rev.\ Lett.\ \textbf{110}, 174301 (2013),
+\href{https://arxiv.org/abs/1210.2745}{arXiv:1210.2745}.
+
+\bibitem{galley2014}
+C.~R. Galley, D.~Tsang, and L.~C. Stein,
+\emph{The principle of stationary nonconservative action for classical
+mechanics and field theories},
+\href{https://arxiv.org/abs/1412.3082}{arXiv:1412.3082} (2014).
+
+\bibitem{hamiltonian2025}
+\emph{Hamiltonian treatment of non-conservative systems},
+\href{https://arxiv.org/abs/2507.18658}{arXiv:2507.18658} (2025).
+
+\bibitem{landau}
+L.~D. Landau and E.~M. Lifshitz,
+\emph{Mechanics}, Course of Theoretical Physics, Vol.~1.
+
+\end{thebibliography}
+

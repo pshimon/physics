@@ -1,0 +1,36 @@
+% ------------------------------------------------------------------
+% main.tex -- minimal wrapper for compiling the chapter on its own.
+% Merge the packages / macros / theorem environments below into the
+% preamble of the book; then  \input{mechanics}  (or \include).
+% ------------------------------------------------------------------
+\documentclass[11pt,a4paper]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{chapter}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\pb}[2]{\{#1,#2\}}
+
+\begin{document}
+\frontmatter
+\tableofcontents
+\mainmatter
+\input{mechanics}
+\end{document}

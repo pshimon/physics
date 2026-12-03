@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ADM}{\mathrm{ADM}}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\title{Conceptual Problems of ``Isolation'' in Relativity}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Newtonian physics an isolated system is one on which no external influence acts, and the notion is almost free of difficulty. In relativity it splits into several inequivalent notions, each of which fails in a different way. Special relativity forces the fields into the system and removes rigid bodies and a unique centre of mass. General relativity adds that gravity cannot be shielded, that gravitational energy cannot be localized, that the ``background'' is itself dynamical, and that the energy of an isolated system is defined only through boundary conditions at infinity. This note surveys these problems, the standard constructions that address them (asymptotic flatness, quasi-local energy, effacement of internal structure, finite-cavity thermodynamics), and what each construction costs. Throughout, the signature is $(-+++)$ and $c=1$ unless stated; $G$ and $\hbar$ are kept explicit where they matter.
+\end{abstract}
+
+\section{Introduction}
+
+In Newtonian mechanics, calling a system \emph{isolated} does three jobs at once:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item it yields exact conservation laws (energy, momentum, angular momentum) for the system as a whole;
+  \item it singles out inertial frames, in which the isolated body moves uniformly;
+  \item it licenses thermodynamics: an isolated system relaxes to a state of maximum entropy at fixed energy.
+\end{enumerate}
+All three presuppose a fixed background (absolute space and time, or at least a fixed inertial structure) against which the system and its environment are distinguished, and a force law that lets us say what an ``external influence'' is.
+
+Relativity weakens each presupposition. In special relativity (Sec.~\ref{sec:sr}) the background survives but the system can no longer be separated from its fields. In general relativity the background is dynamical, and the three jobs above can no longer be done by one notion. Section~\ref{sec:ep} treats the impossibility of shielding gravity, Sec.~\ref{sec:energy} the non-localizability of gravitational energy, Sec.~\ref{sec:af} the standard definition of an isolated system via asymptotic flatness and its defects, Sec.~\ref{sec:motion} the motion of bodies, Sec.~\ref{sec:mach} the role of boundary conditions as a hidden environment, Sec.~\ref{sec:subsys} the meaning of ``subsystem'' in a diffeomorphism-invariant theory, and Sec.~\ref{sec:thermo} thermodynamics. Section~\ref{sec:summary} collects the results.
+
+\section{Special relativity: the fields must be included}\label{sec:sr}
+
+Let $T^{\mu\nu}$ be the total energy--momentum tensor of a system with $\partial_\mu T^{\mu\nu}=0$ and sufficiently rapid fall-off at spatial infinity. Then
+\begin{equation}
+  P^\mu=\int_\Sigma T^{\mu\nu}\,\dd\Sigma_\nu
+\end{equation}
+is independent of the spacelike hypersurface $\Sigma$ and transforms as a four-vector, and $M^2=-P_\mu P^\mu$ is the invariant mass. This is a clean realization of job (i). The difficulties are of a different kind.
+
+\paragraph{Isolation requires including the field.}
+For a charged body, $\partial_\mu T^{\mu\nu}_{\text{matter}}=F^{\nu}{}_{\lambda}J^\lambda\neq0$; only the sum of matter and field energy--momentum is conserved. An ``isolated charged body'' is therefore the body together with its entire field, which extends to infinity. The classical electron model makes the problem sharp: the naive field momentum of a spherical charge is $\mathbf p_{\text{field}}=\tfrac43\,U_{\text{field}}\,\mathbf v$ rather than $U_{\text{field}}\mathbf v$ (the ``4/3 problem''), so the electromagnetic part alone is not a Lorentz-covariant four-momentum. Covariance is restored only by non-electromagnetic stresses that hold the charge together. Von Laue's theorem expresses this~\cite{laue11}: for a stationary, compactly supported system with $\partial_k T^{ik}=0$,
+\begin{equation}
+  \int T^{ij}\,\dd^3x=\int\partial_k\!\left(T^{ik}x^j\right)\dd^3x=0,
+\end{equation}
+because the integrand is a total divergence, so the \emph{total} stress, including whatever binds the system, must have vanishing integral.
+
+\paragraph{No rigid bodies.}
+A relativistically rigid body in the sense of Born~\cite{born09} can exist only in very restricted motions, and a finite body cannot be set into arbitrary motion rigidly, since signals propagate at most at $c$. ``The body'' is therefore a dynamical extended system with internal degrees of freedom, and its ``state'' depends on a choice of simultaneity.
+
+\paragraph{No unique centre of mass.}
+The centroid of the energy distribution depends on the inertial frame. For a body with rest-frame spin $S$ and mass $M$, the centroids computed in all frames fill a disk of radius $R_M=S/M$ (the M{\o}ller radius~\cite{moller52}). Even a perfectly isolated spinning body therefore has a position only up to $R_M$, and a \emph{spin supplementary condition} must be chosen to pick a worldline.
+
+\paragraph{Mass is not additive.}
+$M$ includes kinetic, binding and field energy. The mass of an isolated composite is not the sum of the masses of its parts, which already hints at the later difficulty that the mass of a body depends on how its self-field is counted.
+
+\section{Gravity cannot be shielded}\label{sec:ep}
+
+Electromagnetic isolation works because charges come in both signs and can be screened. Gravity couples universally to energy--momentum with a single sign, so there is no gravitational insulator. The equivalence principle replaces shielding by a weaker statement: at a point (and, to leading order, in a small region) the gravitational influence of the environment can be removed by going to a freely falling frame. The residual is the tidal field, described by the geodesic deviation equation
+\begin{equation}
+  \frac{D^2\xi^\mu}{d\tau^2}=-R^{\mu}{}_{\nu\rho\sigma}\,u^\nu\xi^\rho u^\sigma .
+\end{equation}
+A laboratory of size $L$ and duration $T$ is effectively isolated from external gravity when tidal accelerations $\sim R\,L$ and gravitomagnetic effects are below the experimental accuracy over the run.
+
+Two conceptual points follow. First, this isolation is a property of the \emph{worldline and frame of the laboratory}, not of the system: the same apparatus is isolated in free fall and not on a table on the Earth's surface. Second, it is an approximation controlled by a ratio of scales, $L$ against the curvature radius set by the environment. It is exact only in the limit $L\to0$, in which the system has no extent and carries no internal structure.
+
+\section{No local energy for the gravitational field}\label{sec:energy}
+
+Matter obeys $\nabla_\mu T^{\mu\nu}=0$ only in the covariant sense. In coordinates,
+\begin{equation}
+  \nabla_\mu T^{\mu\nu}=\partial_\mu T^{\mu\nu}+\Gamma^{\nu}{}_{\mu\lambda}T^{\mu\lambda}+\Gamma^{\mu}{}_{\mu\lambda}T^{\lambda\nu}=0,
+\end{equation}
+so $\partial_\mu T^{\mu\nu}\neq0$ in general; the connection terms represent exchange of energy--momentum with the gravitational field. A genuine conserved current requires a symmetry: if $\xi^\mu$ is a Killing vector,
+\begin{equation}
+  J^\mu=T^{\mu}{}_{\nu}\,\xi^\nu,\qquad
+  \nabla_\mu J^\mu=(\nabla_\mu T^{\mu}{}_{\nu})\xi^\nu+T^{\mu\nu}\nabla_{(\mu}\xi_{\nu)}=0 .
+\end{equation}
+Energy is the charge associated with a \emph{timelike} Killing field. A generic dynamical spacetime (a binary merger, a cosmology) has no Killing field, and there is then no globally conserved energy. Redshifting photons in an expanding universe lose energy without contradiction.
+
+The equivalence principle also forbids a local gravitational energy density. Since $\Gamma^\lambda{}_{\mu\nu}$ can be made to vanish at any point, any quantity that is built from the metric and first derivatives alone and is meant to be the gravitational energy density vanishes at that point in some coordinates. The coordinate-dependent pseudotensors of Einstein and of Landau and Lifshitz~\cite{ll75} (for which $\partial_\mu[(-g)(T^{\mu\nu}+t_{\text{LL}}^{\mu\nu})]=0$) are the price: they are conserved but depend on the coordinate system, and carry no invariant local meaning~\cite{mtw73}.
+
+\paragraph{Energy is a boundary term.}
+The sharpest statement comes from the Hamiltonian formulation~\cite{adm62,rt74}:
+\begin{equation}
+  H=\int_\Sigma\left(N\mathcal H+N^i\mathcal H_i\right)\dd^3x+B_\infty[N,N^i],\qquad \mathcal H\approx0\approx\mathcal H_i .
+\end{equation}
+The bulk term is a combination of constraints and vanishes on the constraint surface, so on shell the numerical value of the energy is the surface term $B_\infty$ alone. For asymptotically flat data and $N\to1$, $N^i\to0$ at infinity, $B_\infty=M_{\ADM}$. This reverses the Newtonian order of logic. There one defines energy locally and then asks when it is conserved. In general relativity one must first specify the boundary conditions that make the surface term well defined, i.e., one must specify the \emph{isolation}, before one has an energy at all.
+
+\paragraph{Quasi-local attempts.}
+Quasi-local constructions assign energy to a finite region bounded by a 2-surface $\mathcal S$, for instance the Brown--York energy~\cite{by93} or the Hawking mass. They give meaningful answers in many cases and several satisfy useful positivity and monotonicity properties, but they depend on the choice of $\mathcal S$ and no single definition is canonical~\cite{szabados09}. In spherical symmetry the Misner--Sharp mass $m(r)$, defined by $1-2Gm/r=g^{\mu\nu}\nabla_\mu r\,\nabla_\nu r$, is unambiguous, which is why the spherically symmetric case is so often the testing ground.
+
+\section{Asymptotic flatness: the standard definition and its defects}\label{sec:af}
+
+The standard definition of an isolated system in general relativity is \emph{asymptotic flatness}~\cite{penrose65,geroch77,wald84}. On a spacelike slice, there are coordinates outside a compact set in which
+\begin{equation}
+  g_{ij}=\delta_{ij}+O(1/r),\qquad K_{ij}=O(1/r^2),
+\end{equation}
+with corresponding fall-off of derivatives, and the matter has compact support or decays fast. The ADM mass,
+\begin{equation}
+  M_{\ADM}=\frac{1}{16\pi G}\lim_{r\to\infty}\oint_{S_r}\left(\partial_j g_{ij}-\partial_i g_{jj}\right)\dd S^i,
+\end{equation}
+together with the ADM momentum (and, with extra parity conditions, angular momentum) then characterizes the system. Under the dominant energy condition, $M_{\ADM}\ge0$ with equality only for Minkowski space (the positive mass theorem~\cite{sy79,witten81}), which is a nontrivial check that this notion of isolation gives a sensible energy.
+
+For radiating systems the relevant structure is null infinity $\mathscr I^\pm$ in Penrose's conformal completion~\cite{penrose65}. The Bondi mass $M_B(u)$~\cite{bondi62,sachs62} decreases monotonically,
+\begin{equation}
+  \frac{\dd M_B}{\dd u}=-\kappa\oint_{S^2}N_{AB}N^{AB}\,\dd\Omega\le0,
+\end{equation}
+where $N_{AB}$ is the news tensor and $\kappa>0$ a convention-dependent constant. An isolated system in this sense \emph{can} lose energy: isolation means ``no incoming radiation from $\mathscr I^-$'', not ``nothing crosses $\mathscr I^+$''. This is a retarded boundary condition and builds a time asymmetry into the definition of isolation (compare the Sommerfeld radiation condition in electrodynamics).
+
+The construction has several conceptual defects.
+
+\paragraph{(a) It is a global assumption about a local object.}
+No real system lives in an asymptotically flat universe. Our universe is approximately FLRW. Isolated-system methods are used in practice (e.g.\ for gravitational waveforms from compact binaries) because the source is much smaller than all cosmological scales, but then the environment re-enters as bookkeeping: observed masses are redshifted, $M_{\text{det}}=(1+z)M_{\text{source}}$. Exact constructions that embed a local object in a cosmological background exist, such as the Einstein--Straus vacuole~\cite{es45} and the McVittie solution~\cite{mcvittie33}, but they are either fine-tuned (the vacuole requires an exact matching sphere) or have a debated interpretation (the physical meaning of the McVittie mass parameter and of its singularity structure).
+
+\paragraph{(b) It fails for $\Lambda\ne0$.}
+For $\Lambda>0$ the asymptotic structure is that of de Sitter space, with spacelike $\mathscr I^\pm$ and cosmological horizons; there is no ADM mass and no positive-mass theorem in the usual form, and the framework of Bondi-type fluxes has to be rebuilt~\cite{abk15}. For $\Lambda<0$ the conformal boundary is timelike, so reflecting boundary conditions must be imposed to prevent energy from flowing through it: the isolation is then the property of the boundary condition, not of the solution.
+
+\paragraph{(c) The asymptotic symmetry group is not Poincar\'e.}
+At null infinity the symmetry group is the BMS group~\cite{bondi62,sachs62}, which contains the Poincar\'e group as a subgroup but also infinitely many \emph{supertranslations} $u\mapsto u+f(\theta,\phi)$. The four translations form a distinguished normal subgroup, so Bondi four-momentum is well defined. However, the Lorentz subgroup is not canonically singled out, so angular momentum and centre of mass are ambiguous under supertranslations. Related is the gravitational memory effect~\cite{christodoulou91}: a burst of radiation leaves a permanent displacement of test masses, which means the ``vacuum'' around an isolated source is not unique and a source can shift the asymptotic vacuum it sits in; this is central to the modern infrared-structure program~\cite{strominger17}.
+
+\section{Motion of bodies: the environment is a decomposition of the field}\label{sec:motion}
+
+In electrodynamics a body moves under a force law that is independent of the field equations. In general relativity the equations of motion of matter follow from the field equations through the Bianchi identity, $\nabla_\mu G^{\mu\nu}=0\Rightarrow\nabla_\mu T^{\mu\nu}=0$~\cite{eih38}. A body cannot be specified independently of its own gravitational field, and separating ``the body'' from ``its environment'' amounts to splitting one nonlinear field into a self-part and an external part.
+
+\paragraph{Point particles.}
+The self-field of a point mass diverges on the worldline. Consistent treatments regularize it by decomposing the metric into a singular part determined by the body and a regular part that acts back on it, and they obtain the self-force and the geodesic equation in the effective external metric~\cite{pound11}. The ``external'' metric in which the body moves is the metric without the body's own singular field: it is defined by the decomposition, not given independently.
+
+\paragraph{Effacement.}
+A positive result is that internal structure decouples. If a small body satisfies the dominant energy condition, its worldline is a geodesic of the background in the limit of vanishing size~\cite{gj75}; at higher order only a few multipole moments (mass, spin, quadrupole, \dots) enter the motion~\cite{dixon70}. This holds even for strongly self-gravitating bodies (neutron stars, black holes), which fall alike to leading order: the \emph{strong equivalence principle}, in the language of Damour the ``effacement'' of internal structure~\cite{damour87}. Some alternative theories violate it (the Nordtvedt effect~\cite{nordtvedt68}). This is the sense in which effective isolation re-emerges in general relativity: not through shielding but through a dynamical decoupling of scales.
+
+\section{Boundary conditions as a hidden environment}\label{sec:mach}
+
+In an asymptotically flat spacetime the inertial frame at infinity is fixed by the boundary condition, and it is relative to this frame that a lone star is said to rotate or not. The boundary condition plays the role of Mach's ``distant stars'' and cannot be dynamically eliminated: Newton's bucket reappears as the question of which asymptotic frame is chosen. General relativity is only partially Machian. A slowly rotating massive shell drags inertial frames inside it~\cite{lt18}, but the dragging is complete only in the limit where the shell approaches its own horizon~\cite{bc66}. Thus even an ``isolated'' body is defined relative to boundary data, which is a form of residual coupling to the environment that cannot be turned off by any local procedure.
+
+\section{Subsystems in a diffeomorphism-invariant theory}\label{sec:subsys}
+
+In a generally covariant theory, spacetime points have no identity independent of the fields (the point of the hole argument~\cite{earman87}). A system's boundary therefore cannot be drawn at a fixed coordinate location: it must be specified relationally, for instance by the matter content or by a dynamical surface, and genuine observables are relational (dressed) rather than local. Because the constraints make charges into boundary integrals (Sec.~\ref{sec:energy}), gluing two regions across a common surface requires extra boundary (``edge'') degrees of freedom, which also affect the entanglement entropy across the surface~\cite{donnelly16}. The division into ``system'' and ``environment'' is thus part of the physical description, not a harmless bookkeeping choice, and the boundary carries physical data.
+
+Horizons are the one kind of boundary that nature supplies. For a uniformly accelerated observer with acceleration $a$, the Minkowski vacuum is a thermal state at
+\begin{equation}
+  T_U=\frac{\hbar a}{2\pi c\,k_B},
+\end{equation}
+the Unruh temperature~\cite{unruh76}. The same state is a pure vacuum (``nothing'') for inertial observers and a thermal bath (``environment'') for the accelerated one. Whether there is an environment can depend on the observer's motion, and black-hole horizons make this physical~\cite{hawking75}.
+
+\section{Thermodynamics of isolated gravitating systems}\label{sec:thermo}
+
+Job (iii) of Sec.~1, relaxation of an isolated system to maximum-entropy equilibrium, fails badly for self-gravitating systems.
+\begin{itemize}[nosep]
+  \item \textbf{Non-extensivity.} The $1/r$ potential is long-ranged, so energy is not additive and the usual thermodynamic limit does not exist. The microcanonical and canonical ensembles can then be inequivalent~\cite{padma90}.
+  \item \textbf{Negative heat capacity.} The virial theorem $2K+U=0$ gives $E=-K$. With $K=\tfrac32Nk_BT$ one finds $C=\dd E/\dd T=-\tfrac32Nk_B<0$.
+  \item \textbf{No maximum-entropy state.} A classical isolated self-gravitating gas has no equilibrium: entropy can be increased without bound by forming an ever tighter core and ejecting energy to the halo, the gravothermal catastrophe~\cite{lbw68,padma90}.
+  \item \textbf{Black holes.} With $T_H=\hbar c^3/(8\pi Gk_BM)$ and $E=Mc^2$ the heat capacity is
+  \begin{equation}
+    C=\frac{\dd E}{\dd T}=-\frac{8\pi G k_B M^2}{\hbar c}<0,
+  \end{equation}
+  so a black hole in infinite asymptotically flat space cannot equilibrate with its own radiation and evaporates. Equilibrium becomes possible only in a finite cavity, and the large black hole is stable when its horizon radius exceeds two thirds of the wall radius~\cite{york86}. The ``isolation'' that makes the thermodynamics well defined is then imposed by the walls of an artificial box.
+  \item \textbf{Position-dependent temperature.} In static equilibrium the Tolman--Ehrenfest relation holds~\cite{tolman30}:
+  \begin{equation}
+    T_{\text{loc}}\sqrt{-g_{00}}=\text{const},
+  \end{equation}
+  so a system in a gravitational field has no single temperature, and thermal contact between regions at different potentials requires care about what ``equal temperatures'' means.
+\end{itemize}
+For the universe as a whole, the second law requires in addition a special initial state of very low gravitational entropy, a point emphasized by Penrose in connection with the Weyl curvature hypothesis~\cite{penrose79}. This echoes the earlier theme: what one calls the entropy of an isolated system depends on how the gravitational degrees of freedom are counted.
+
+\section{Summary}\label{sec:summary}
+
+The notions of isolation used in relativity are listed in Table~\ref{tab:summary}. They are not equivalent, and none gives all three of the Newtonian jobs at once.
+
+\begin{table}[h]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+\textbf{Notion} & \textbf{Definition} & \textbf{What it gives} & \textbf{Principal difficulty} \\
+\midrule
+Special-relativistic closed system & $\partial_\mu T^{\mu\nu}=0$ including fields & Conserved $P^\mu$, invariant mass & Fields extend to infinity; no rigid bodies; centre of mass is frame-dependent \\
+Freely falling local lab & Remove external gravity by choice of frame & Local inertial physics & Only to $O(\text{tidal})$; frame-relative \\
+Asymptotically flat spacetime & Fall-off at $i^0$ and $\mathscr I$ & ADM and Bondi energy; positivity & Global idealization; $\Lambda\neq0$; BMS ambiguities \\
+Quasi-local region & Energy as a surface integral over $\mathcal S$ & Finite-region energy & Many inequivalent definitions \\
+Effacement & Small-body limit & Geodesic motion, structure-independence & Self-field regularization; breaks down in other theories \\
+Finite cavity & Reflecting walls at fixed radius & Well-defined equilibrium & Isolation imposed by hand \\
+\bottomrule
+\end{tabular}
+\caption{Notions of isolation in relativity and their costs.}
+\label{tab:summary}
+\end{table}
+
+Three conclusions stand out.
+
+\begin{enumerate}[nosep]
+  \item In Newtonian physics isolation is a property of a system relative to a fixed background. In general relativity the background is dynamical, and isolation becomes a \emph{specification of boundary data} (asymptotic fall-off, reflecting walls, a choice of frame or worldline), which has physical content, notably the energy itself.
+  \item The Newtonian jobs separate. Local isolation (free fall) gives inertial physics without a conserved energy; asymptotic isolation gives energy and momentum without a local notion of the environment; and effacement gives decoupling of internal structure without either.
+  \item The practical criterion of isolation remains a hierarchy of scales: system size small against the curvature radius of the environment, and observation time short against the time over which the environment changes the relevant variables. In relativity this must be supplemented by explicit bookkeeping of the environment (redshift factors, boundary conditions, choice of asymptotic frame) that Newtonian physics could ignore.
+\end{enumerate}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{born09} M.~Born, Die Theorie des starren Elektrons in der Kinematik des Relativit\"atsprinzips, \emph{Ann.\ Phys.} \textbf{30}, 1 (1909).
+
+\bibitem{laue11} M.~von Laue, Zur Dynamik der Relativit\"atstheorie, \emph{Ann.\ Phys.} \textbf{35}, 524 (1911).
+
+\bibitem{moller52} C.~M{\o}ller, \emph{The Theory of Relativity} (Oxford University Press, 1952).
+
+\bibitem{ll75} L.~D.~Landau and E.~M.~Lifshitz, \emph{The Classical Theory of Fields} (Pergamon).
+
+\bibitem{mtw73} C.~W.~Misner, K.~S.~Thorne, and J.~A.~Wheeler, \emph{Gravitation} (Freeman, 1973).
+
+\bibitem{wald84} R.~M.~Wald, \emph{General Relativity} (University of Chicago Press, 1984).
+
+\bibitem{adm62} R.~Arnowitt, S.~Deser, and C.~W.~Misner, The dynamics of general relativity, in \emph{Gravitation: An Introduction to Current Research}, ed.\ L.~Witten (Wiley, 1962).
+
+\bibitem{rt74} T.~Regge and C.~Teitelboim, Role of surface integrals in the Hamiltonian formulation of general relativity, \emph{Ann.\ Phys.} \textbf{88}, 286 (1974).
+
+\bibitem{bondi62} H.~Bondi, M.~G.~J.~van der Burg, and A.~W.~K.~Metzner, Gravitational waves in general relativity VII, \emph{Proc.\ R.\ Soc.\ A} \textbf{269}, 21 (1962).
+
+\bibitem{sachs62} R.~K.~Sachs, Gravitational waves in general relativity VIII, \emph{Proc.\ R.\ Soc.\ A} \textbf{270}, 103 (1962).
+
+\bibitem{penrose65} R.~Penrose, Zero rest-mass fields including gravitation: asymptotic behaviour, \emph{Proc.\ R.\ Soc.\ A} \textbf{284}, 159 (1965).
+
+\bibitem{geroch77} R.~Geroch, Asymptotic structure of space-time, in \emph{Asymptotic Structure of Space-Time}, eds.\ F.~P.~Esposito and L.~Witten (Plenum, 1977).
+
+\bibitem{sy79} R.~Schoen and S.-T.~Yau, On the proof of the positive mass conjecture in general relativity, \emph{Commun.\ Math.\ Phys.} \textbf{65}, 45 (1979).
+
+\bibitem{witten81} E.~Witten, A new proof of the positive energy theorem, \emph{Commun.\ Math.\ Phys.} \textbf{80}, 381 (1981).
+
+\bibitem{by93} J.~D.~Brown and J.~W.~York, Quasilocal energy and conserved charges derived from the gravitational action, \emph{Phys.\ Rev.\ D} \textbf{47}, 1407 (1993).
+
+\bibitem{szabados09} L.~B.~Szabados, Quasi-local energy-momentum and angular momentum in general relativity, \emph{Living Rev.\ Relativ.} \textbf{12}, 4 (2009).
+
+\bibitem{abk15} A.~Ashtekar, B.~Bonga, and A.~Kesavan, Asymptotics with a positive cosmological constant: I. Basic framework, \emph{Class.\ Quantum Grav.} \textbf{32}, 025004 (2015).
+
+\bibitem{christodoulou91} D.~Christodoulou, Nonlinear nature of gravitation and gravitational-wave experiments, \emph{Phys.\ Rev.\ Lett.} \textbf{67}, 1486 (1991).
+
+\bibitem{strominger17} A.~Strominger, Lectures on the infrared structure of gravity and gauge theory, arXiv:1703.05448.
+
+\bibitem{es45} A.~Einstein and E.~G.~Straus, The influence of the expansion of space on the gravitation fields surrounding the individual stars, \emph{Rev.\ Mod.\ Phys.} \textbf{17}, 120 (1945).
+
+\bibitem{mcvittie33} G.~C.~McVittie, The mass-particle in an expanding universe, \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{93}, 325 (1933).
+
+\bibitem{eih38} A.~Einstein, L.~Infeld, and B.~Hoffmann, The gravitational equations and the problem of motion, \emph{Ann.\ Math.} \textbf{39}, 65 (1938).
+
+\bibitem{pound11} E.~Poisson, A.~Pound, and I.~Vega, The motion of point particles in curved spacetime, \emph{Living Rev.\ Relativ.} \textbf{14}, 7 (2011).
+
+\bibitem{gj75} R.~Geroch and P.~S.~Jang, Motion of a body in general relativity, \emph{J.\ Math.\ Phys.} \textbf{16}, 65 (1975).
+
+\bibitem{dixon70} W.~G.~Dixon, Dynamics of extended bodies in general relativity. I. Momentum and angular momentum, \emph{Proc.\ R.\ Soc.\ A} \textbf{314}, 499 (1970).
+
+\bibitem{damour87} T.~Damour, The problem of motion in Newtonian and Einsteinian gravity, in \emph{300 Years of Gravitation}, eds.\ S.~W.~Hawking and W.~Israel (Cambridge University Press, 1987).
+
+\bibitem{nordtvedt68} K.~Nordtvedt, Equivalence principle for massive bodies. I. Phenomenology, \emph{Phys.\ Rev.} \textbf{169}, 1014 (1968).
+
+\bibitem{lt18} J.~Lense and H.~Thirring, \"Uber den Einfluss der Eigenrotation der Zentralk\"orper auf die Bewegung der Planeten und Monde nach der Einsteinschen Gravitationstheorie, \emph{Phys.\ Z.} \textbf{19}, 156 (1918).
+
+\bibitem{bc66} D.~R.~Brill and J.~M.~Cohen, Rotating masses and their effect on inertial frames, \emph{Phys.\ Rev.} \textbf{143}, 1011 (1966).
+
+\bibitem{earman87} J.~Earman and J.~Norton, What price spacetime substantivalism? The hole story, \emph{Br.\ J.\ Philos.\ Sci.} \textbf{38}, 515 (1987).
+
+\bibitem{donnelly16} W.~Donnelly and L.~Freidel, Local subsystems in gauge theory and gravity, \emph{JHEP} \textbf{09}, 102 (2016).
+
+\bibitem{unruh76} W.~G.~Unruh, Notes on black-hole evaporation, \emph{Phys.\ Rev.\ D} \textbf{14}, 870 (1976).
+
+\bibitem{hawking75} S.~W.~Hawking, Particle creation by black holes, \emph{Commun.\ Math.\ Phys.} \textbf{43}, 199 (1975).
+
+\bibitem{lbw68} D.~Lynden-Bell and R.~Wood, The gravo-thermal catastrophe in isothermal spheres and the onset of red-giant structure for stellar systems, \emph{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{138}, 495 (1968).
+
+\bibitem{padma90} T.~Padmanabhan, Statistical mechanics of gravitating systems, \emph{Phys.\ Rep.} \textbf{188}, 285 (1990).
+
+\bibitem{york86} J.~W.~York, Black-hole thermodynamics and the Euclidean Einstein action, \emph{Phys.\ Rev.\ D} \textbf{33}, 2092 (1986).
+
+\bibitem{tolman30} R.~C.~Tolman, On the weight of heat and thermal equilibrium in general relativity, \emph{Phys.\ Rev.} \textbf{35}, 904 (1930).
+
+\bibitem{penrose79} R.~Penrose, Singularities and time-asymmetry, in \emph{General Relativity: An Einstein Centenary Survey}, eds.\ S.~W.~Hawking and W.~Israel (Cambridge University Press, 1979).
+
+\end{thebibliography}
+
+\end{document}

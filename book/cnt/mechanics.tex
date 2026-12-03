@@ -1,0 +1,1366 @@
+% ==================================================================
+%  Chapter: Basic Mechanics
+%  Needs: amsmath, amssymb, amsthm, mathtools, bm, booktabs, array, tikz
+%         (libraries arrows.meta, calc, decorations.markings);
+%         environments theorem, definition, example, remark;
+%         macros \R, \dif, \pb{.}{.}   (see main.tex)
+% ==================================================================
+\chapter{Basic Mechanics}
+\label{ch:basic-mechanics}
+
+This chapter sets out the basic structure of the classical mechanics of
+point particles and of systems built from them. We follow the order in which
+the tools are actually used. First come the equations of motion themselves
+(Section~\ref{sec:newton}); then the different problems that one poses for
+these equations: initial-value, boundary-value, scattering and stability
+problems (Section~\ref{sec:problems}); then symmetries and integrals of
+motion (Section~\ref{sec:symmetry}); then constraints
+(Section~\ref{sec:constraints}); and only at the end the Lagrangian and
+Hamiltonian reformulations and the principle of stationary action
+(Section~\ref{sec:variational}).
+
+The order is deliberate. Newton's equations, supplemented by a force law and,
+where necessary, by a model of the constraints, are the physical input. The
+formalisms of Section~\ref{sec:variational} are ways of organising and
+exploiting that input. Their status should be judged by what they reproduce
+and what they make easy, and not by what they are declared to be.
+
+\medskip
+\noindent\textbf{Conventions.} Dots denote derivatives with respect to the
+time $t$; vectors in $\R^3$ are set in boldface; electromagnetic formulas are
+written in Gaussian units. A system with $n$ degrees of freedom has
+generalised coordinates $q=(q^1,\dots,q^n)$, velocities $\dot q^i$ and
+momenta $p_i$.
+
+% ------------------------------------------------------------------
+\section{Newton's equations}
+\label{sec:newton}
+
+\subsection{The setting and the three laws}
+
+We consider $N$ point particles with masses $m_a>0$ and positions
+$\mathbf r_a(t)\in\R^3$, $a=1,\dots,N$, in Euclidean space with a universal
+time $t$. A \emph{frame} is a choice of origin, orientation of axes and
+clock. Newton's laws can be formulated as follows.
+
+\begin{description}
+\item[First law (inertia).] There exist frames, called \emph{inertial}, in
+  which a particle far from all others moves uniformly along a straight line.
+\item[Second law.] In an inertial frame
+  \begin{equation}\label{eq:newton2}
+    m_a\,\ddot{\mathbf r}_a
+      = \mathbf F_a\bigl(\mathbf r_1,\dots,\mathbf r_N,\,
+                         \dot{\mathbf r}_1,\dots,\dot{\mathbf r}_N,\,t\bigr),
+    \qquad a=1,\dots,N .
+  \end{equation}
+\item[Third law (action and reaction).] The force on particle $a$ due to
+  particle $b$ satisfies $\mathbf F_{ab}=-\mathbf F_{ba}$. In the
+  \emph{strong} form the two forces additionally lie along the line joining
+  the particles.
+\end{description}
+
+Three remarks on the logical structure are in order. First, the first law is
+not a special case of the second: it asserts the \emph{existence} of the
+frames in which the second law holds in the form~\eqref{eq:newton2}. Second,
+equation~\eqref{eq:newton2} has physical content only when the forces are
+given by an independent law (gravitation, Coulomb, Hooke, \dots); otherwise
+it merely defines~$\mathbf F$. Third, and most importantly, the essential
+statement of the second law concerns the \emph{argument list} of
+$\mathbf F_a$: accelerations are determined by the instantaneous positions
+and velocities (and the time), and not by accelerations, higher derivatives
+or the past history of the motion. This is the principle of determinacy: the
+\emph{state} of the system is $(\mathbf r_a,\dot{\mathbf r}_a)$, and
+all of the future follows from it.
+
+The third law is not universal. It fails for forces between moving charges
+if the momentum carried by the electromagnetic field is ignored.
+
+\paragraph{Galilean relativity.}
+If~\eqref{eq:newton2} holds in one inertial frame, it holds in every frame
+obtained by
+\begin{equation}\label{eq:galilei}
+  t\to t+s,\qquad
+  \mathbf r\to R\,\mathbf r+\mathbf a+\mathbf V t ,
+\end{equation}
+with $R$ a rotation, $\mathbf a$ a translation and $\mathbf V$ a constant
+velocity, provided the forces on an isolated system depend only on relative
+positions and relative velocities. The transformations~\eqref{eq:galilei}
+form the Galilei group, with $1+3+3+3=10$ parameters. It is the group
+behind the ten classical integrals of Section~\ref{sec:symmetry}.
+
+\subsection{Typical force laws}
+
+\begin{itemize}
+\item uniform gravity, $\mathbf F=m\mathbf g$; linear restoring force,
+  $\mathbf F=-k\mathbf r$;
+\item central pair forces, $\mathbf F_{ab}=\alpha_{ab}\,
+  (\mathbf r_a-\mathbf r_b)/|\mathbf r_a-\mathbf r_b|^3$, derived from the
+  pair potential $U_{ab}=\alpha_{ab}/r_{ab}$, with $\alpha_{ab}=q_aq_b$
+  (Coulomb) or $\alpha_{ab}=-Gm_am_b$ (Newtonian gravitation);
+\item the Lorentz force $\mathbf F=q\bigl(\mathbf E+\tfrac{1}{c}\,\mathbf v
+  \times\mathbf B\bigr)$;
+\item friction, $\mathbf F=-\gamma\mathbf v$ or $-\kappa|\mathbf v|\mathbf v$;
+\item external driving, $\mathbf F=\mathbf F(\mathbf r,t)$.
+\end{itemize}
+By their energetics these forces fall into four classes: \emph{potential}
+forces, $\mathbf F=-\nabla U$; \emph{gyroscopic} forces with
+$\mathbf F\cdot\mathbf v=0$ (the magnetic force); \emph{dissipative} forces
+with $\mathbf F\cdot\mathbf v<0$; and \emph{driving} forces depending
+explicitly on time. Multiplying~\eqref{eq:newton2} by $\dot{\mathbf r}_a$ and
+summing gives the energy balance
+\begin{equation}\label{eq:workenergy}
+  \frac{\dif}{\dif t}\sum_a\tfrac12 m_a\dot{\mathbf r}_a^2
+  =\sum_a\mathbf F_a\cdot\dot{\mathbf r}_a .
+\end{equation}
+
+\subsection{Systems of particles; the two-body problem}
+
+Split the force on particle $a$ into an external part and the forces from the
+other particles, $\mathbf F_a=\mathbf F_a^{\rm ext}+\sum_{b\ne a}\mathbf F_{ab}$.
+Summing~\eqref{eq:newton2} over $a$ and using the third law,
+\begin{equation}\label{eq:momentum-balance}
+  \dot{\mathbf P}=\mathbf F^{\rm ext},\qquad
+  \mathbf P=\sum_a m_a\dot{\mathbf r}_a=M\dot{\mathbf R},
+\end{equation}
+where $M=\sum m_a$ and $\mathbf R=M^{-1}\sum m_a\mathbf r_a$ is the centre of
+mass. If the strong form of the third law holds, then also
+$\dot{\mathbf L}=\sum_a\mathbf r_a\times\mathbf F_a^{\rm ext}$ for the total
+angular momentum $\mathbf L=\sum m_a\mathbf r_a\times\dot{\mathbf r}_a$.
+
+For two particles with no external force, $\mathbf R$ moves uniformly, and
+the relative coordinate $\mathbf r=\mathbf r_1-\mathbf r_2$ obeys
+\begin{equation}\label{eq:reduced}
+  \mu\,\ddot{\mathbf r}=\mathbf F(\mathbf r,\dot{\mathbf r}),\qquad
+  \mu=\frac{m_1m_2}{m_1+m_2}.
+\end{equation}
+A problem with six degrees of freedom has thus been reduced to a
+one-particle problem with three, by means of the conservation of total
+momentum; this is the first instance of the reduction by integrals discussed
+in Section~\ref{sec:symmetry}.
+
+\subsection{First-order form and phase flow}
+
+Introducing the velocities $\mathbf v_a=\dot{\mathbf r}_a$ as independent
+unknowns turns~\eqref{eq:newton2} into a first-order system
+\begin{equation}\label{eq:firstorder}
+  \dot{\mathbf x}=\mathbf f(\mathbf x,t),\qquad
+  \mathbf x=(\mathbf r_1,\dots,\mathbf r_N,\mathbf v_1,\dots,\mathbf v_N)
+  \in\R^{6N},
+\end{equation}
+with $\mathbf f=(\mathbf v_1,\dots,\mathbf v_N,\mathbf F_1/m_1,\dots,
+\mathbf F_N/m_N)$. A solution is an integral curve of the vector field
+$\mathbf f$. If $\mathbf f$ does not depend explicitly on time the system is
+\emph{autonomous}, and, when solutions exist for all times, they define a
+\emph{phase flow} $\phi^t$ with $\phi^{t+s}=\phi^t\circ\phi^s$. (A
+time-dependent system becomes autonomous if $t$ is adjoined to the
+coordinates.) The picture of motion as a flow on a state space, and the
+questions one asks about it, are the subject of the next section. We reserve
+the name \emph{phase space} for the space of positions and \emph{momenta}
+used in Section~\ref{sec:variational}; for velocity-independent masses
+$\mathbf p=m\mathbf v$ and the two differ only by scale factors.
+
+% ------------------------------------------------------------------
+\section{Problems for Newton's equations}
+\label{sec:problems}
+
+The same differential equation poses very different problems depending on
+which data are prescribed and which questions are asked. Existence,
+uniqueness and the very meaning of ``solving'' the equations change from one
+problem to the next. We discuss the four most important kinds and summarise
+them in Table~\ref{tab:problems}.
+
+\subsection{The initial-value problem}
+
+\begin{definition}
+The \emph{initial-value problem} (IVP, or Cauchy problem) for~\eqref{eq:firstorder}
+is: given $t_0$ and $\mathbf x_0$, find $\mathbf x(t)$ with
+$\mathbf x(t_0)=\mathbf x_0$.
+\end{definition}
+
+The IVP is the mathematical form of causality in mechanics: the present
+state determines the future (and, for these equations, the past).
+
+\begin{theorem}[Picard--Lindel\"of]\label{thm:picard}
+If $\mathbf f$ is continuous and locally Lipschitz in $\mathbf x$, then
+through every $(t_0,\mathbf x_0)$ there passes exactly one solution, defined
+on some interval around $t_0$. It depends continuously on $(t_0,\mathbf x_0)$,
+and is $C^k$ in them if $\mathbf f$ is $C^k$.
+\end{theorem}
+
+For the forces of Section~\ref{sec:newton} away from singular points the
+hypotheses hold, so Newtonian mechanics is \emph{locally} deterministic.
+Three things can nevertheless go wrong, and each is instructive.
+
+\paragraph{(a) Non-uniqueness.}
+If $\mathbf f$ is not Lipschitz, uniqueness may fail. Take
+\begin{equation}\label{eq:norton}
+  \ddot r=\sqrt{r},\qquad r(0)=\dot r(0)=0,\quad r\ge0 .
+\end{equation}
+Besides $r\equiv0$ there are the solutions $r(t)=(t-T)^4/144$ for $t\ge T$
+(and $r=0$ for $t\le T$), for every $T\ge0$: indeed $\ddot r=(t-T)^2/12=\sqrt r$.
+(A particle at rest at the apex of a dome whose profile is proportional to
+$r^{3/2}$ obeys such an equation; this is Norton's dome.) Smoothing the force
+at a small scale $\varepsilon$ restores uniqueness, but different smoothings
+select different members of the family as $\varepsilon\to0$: replacing
+$\sqrt r$ by $\sqrt{r+\varepsilon}$ selects $T=0$, whereas replacing it by
+$r/\sqrt{r+\varepsilon}$ selects $r\equiv0$. The indeterminacy resides in the
+idealisation, not in the equations of the smoothed problem.
+
+\paragraph{(b) Finite-time blow-up and collisions.}
+Local existence does not give global existence. For $\ddot x=x^3$ the
+solution with $E=\tfrac12\dot x^2-\tfrac14x^4=0$ is
+\begin{equation}
+  x(t)=\frac{\sqrt2}{T-t},
+\end{equation}
+which reaches infinity at the finite time $T$. For the Newtonian singular
+potentials, solutions end at collisions, where $r\to0$ and the force
+diverges. Singularities need not even be collisions: for $N=5$ bodies Xia
+(1992) constructed solutions in which a particle escapes to infinity in finite
+time.
+
+\paragraph{(c) Sensitive dependence.}
+The continuity in Theorem~\ref{thm:picard} is quantified by Gronwall's lemma.
+If $L$ is a Lipschitz constant of $\mathbf f$ on the region visited, two
+solutions satisfy
+\begin{equation}\label{eq:gronwall}
+  |\mathbf x(t)-\mathbf x'(t)|\le|\mathbf x_0-\mathbf x_0'|\,e^{L|t-t_0|}.
+\end{equation}
+The bound is attained, in order of magnitude, in chaotic systems, where $L$
+is replaced by a Lyapunov exponent $\lambda>0$. A prediction accurate to
+within $\Delta$ from data known to within $\delta_0$ is then possible only up
+to times of order $\lambda^{-1}\ln(\Delta/\delta_0)$. The horizon grows only
+logarithmically with the precision of the data: double-precision arithmetic
+($\delta_0\sim10^{-16}$) buys about $37/\lambda$, no matter how fast the
+computer is. This is the practical meaning of ``well-posed'' for the IVP: the
+problem is well posed on each finite interval, but not uniformly in the length
+of the interval.
+
+\paragraph{Time reversal.}
+If $\mathbf F$ depends on velocities only through even functions (in
+particular, if it is velocity-independent), the substitution $t\to-t$ maps
+solutions to solutions, and the IVP can be solved toward the past as well as
+the future. With friction or a magnetic field this symmetry is lost or
+requires additional operations (reversing~$\mathbf B$).
+
+\subsection{Boundary-value problems}
+
+\begin{definition}
+The (two-point) \emph{boundary-value problem} (BVP) for a system with
+coordinates $q$ is: given $t_1<t_2$ and two points $q_1,q_2$, find a solution
+with $q(t_1)=q_1$ and $q(t_2)=q_2$.
+\end{definition}
+
+No general theorem of the Picard type exists for the BVP. Whether a solution
+exists, and whether it is unique, depends on the system and on the data.
+
+\begin{example}[Harmonic oscillator]
+The general solution of $\ddot x+\omega^2x=0$ is $x=A\cos\omega t+B\sin\omega t$.
+The conditions $x(0)=x_1$, $x(T)=x_2$ give $A=x_1$ and
+$B\sin\omega T=x_2-x_1\cos\omega T$. If $\sin\omega T\ne0$ there is exactly one
+solution. If $\omega T=n\pi$, there is a solution only when $x_2=(-1)^nx_1$,
+and then there is a one-parameter family of them ($B$ arbitrary).
+\end{example}
+
+\begin{example}[Projectile]
+In uniform gravity, a particle must pass from the origin to the point
+$(X,Z)$ ($X>0$). If the \emph{time of flight} $T$ is prescribed, the solution
+is unique for every $T>0$. If instead the \emph{launching speed} $v_0$ is
+prescribed, the elevation angle $\alpha$ obeys
+\begin{equation}
+  \frac{gX^2}{2v_0^2}\tan^2\alpha-X\tan\alpha+Z+\frac{gX^2}{2v_0^2}=0 .
+\end{equation}
+There are two trajectories (``high'' and ``low'') if
+$Z<v_0^2/2g-gX^2/2v_0^2$, one on the boundary parabola of that inequality (the
+parabola of safety), and none beyond it. The same type of problem, with
+different data, is solved uniquely, doubly or not at all.
+\end{example}
+
+\paragraph{Shooting.}
+Every BVP can be reduced to the IVP. Let $q(t;q_1,\dot q_1)$ denote the
+solution with initial data $(q_1,\dot q_1)$ at time $t_1$ and define
+\begin{equation}\label{eq:shooting}
+  \Phi:\ \dot q_1\longmapsto q(t_2;q_1,\dot q_1).
+\end{equation}
+The BVP is solvable iff $q_2$ lies in the range of $\Phi$, and a solution is
+locally unique if $\det\partial\Phi/\partial\dot q_1\ne0$. The vanishing of
+this determinant means that a nontrivial solution of the linearised equation
+vanishes at both $t_1$ and $t_2$: the points $t_1$ and $t_2$ are
+\emph{conjugate}. We shall meet the same condition again in
+Section~\ref{sec:variational} as the limit of validity of the minimum
+property of the action. In the oscillator example, $t_2-t_1=n\pi/\omega$ are
+the conjugate times.
+
+Other boundary-value problems include periodic orbits ($\mathbf x(T)=\mathbf x(0)$
+with unknown period $T$), eigenvalue problems for linear oscillating systems
+(boundary conditions on a string or rod), and problems with mixed data (the
+position given at $t_1$ and the velocity at $t_2$).
+
+\subsection{One degree of freedom and the phase portrait}
+
+For $m\ddot x=-U'(x)$ the energy $E=\tfrac12m\dot x^2+U(x)$ is constant, and
+the motion is obtained by one quadrature:
+\begin{equation}\label{eq:quadrature}
+  t-t_0=\pm\int_{x_0}^{x}\frac{\dif x'}{\sqrt{2\bigl(E-U(x')\bigr)/m}} .
+\end{equation}
+Motion is confined to $\{U\le E\}$. A simple zero of $E-U$ is a turning
+point, reached in finite time; at an equilibrium that is a maximum of $U$,
+the time integral diverges (logarithmically) and the equilibrium is
+approached only asymptotically. If $x_\pm$ are two adjacent turning points
+the motion is periodic with period
+\begin{equation}
+  T(E)=\sqrt{2m}\int_{x_-}^{x_+}\frac{\dif x}{\sqrt{E-U(x)}} .
+\end{equation}
+
+The phase portrait, i.e.\ the family of level curves of $E$ in the
+$(x,\dot x)$ plane, gives a global picture. For the pendulum,
+$\ddot\theta=-\omega_0^2\sin\theta$, the level curves of
+$h=\tfrac12\dot\theta^2-\omega_0^2\cos\theta$ are shown in
+Figure~\ref{fig:pendulum}. Oscillations (libration) take place for
+$|h|<\omega_0^2$ with period $T=4K(k)/\omega_0$, $k=\sin(\theta_{\max}/2)$;
+it increases from $2\pi/\omega_0$ at small amplitude and diverges
+logarithmically as the amplitude tends to $\pi$. For $h>\omega_0^2$ the
+pendulum rotates. The curves $\dot\theta=\pm2\omega_0\cos(\theta/2)$, with
+$h=\omega_0^2$, are the \emph{separatrices}: they separate the two kinds of
+motion and pass through the unstable equilibrium $\theta=\pm\pi$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.78cm,y=1.0cm,>=Stealth,
+  arr/.style={postaction={decorate,decoration={markings,
+     mark=at position 0.5 with {\arrow{Stealth[length=2.4mm]}}}}}]
+  % axes
+  \draw[->] (-6.9,0) -- (7.1,0) node[right] {$\theta$};
+  \draw[->] (0,-2.7) -- (0,2.8) node[above] {$\dot\theta/\omega_0$};
+  \foreach \x/\l in {-6.283/{-2\pi},-3.1416/{-\pi},3.1416/{\pi},6.283/{2\pi}}
+    \draw (\x,0.06) -- (\x,-0.06) node[below,font=\small] {$\l$};
+  % rotation
+  \foreach \h in {1.5,3}{
+    \draw[arr,domain=-360:360,samples=120,variable=\x]
+      plot ({rad(\x)},{ sqrt(2*(\h+cos(\x)))});
+    \draw[arr,domain=360:-360,samples=120,variable=\x]
+      plot ({rad(\x)},{-sqrt(2*(\h+cos(\x)))});
+  }
+  % libration  (h = -0.5, 0, 0.5; theta_max = 60, 90, 120 degrees)
+  \foreach \m/\h in {60/-0.5,90/0,120/0.5}{
+    \draw[arr,domain=-90:90,samples=60,variable=\s]
+      plot ({rad(\m*sin(\s))},{ sqrt(max(0,2*(\h+cos(\m*sin(\s)))))});
+    \draw[arr,domain=90:-90,samples=60,variable=\s]
+      plot ({rad(\m*sin(\s))},{-sqrt(max(0,2*(\h+cos(\m*sin(\s)))))});
+  }
+  % separatrices
+  \draw[very thick,domain=-360:360,samples=120,variable=\x]
+    plot ({rad(\x)},{ 2*cos(\x/2)});
+  \draw[very thick,domain=-360:360,samples=120,variable=\x]
+    plot ({rad(\x)},{-2*cos(\x/2)});
+  % equilibria
+  \fill (0,0) circle (1.6pt);
+  \foreach \x in {-3.1416,3.1416} \draw[fill=white] (\x,0) circle (1.6pt);
+\end{tikzpicture}
+\caption{Phase portrait of the pendulum. Thin curves: libration (around
+$\theta=0$) and rotation (above and below); thick curves: the separatrices
+through the unstable equilibria $\theta=\pm\pi$ (open circles). The filled
+circle is the stable equilibrium. The portrait is $2\pi$-periodic in
+$\theta$.}\label{fig:pendulum}
+\end{figure}
+
+A system with one degree of freedom and time-independent forces is therefore
+always integrable by quadrature. For $n\ge2$ this is the exception rather
+than the rule (Section~\ref{sec:symmetry}).
+
+\subsection{Scattering}
+
+In a scattering problem the data are given not at a finite time but
+\emph{asymptotically}: the motion is free in the distant past, the particle
+is incident with prescribed velocity and impact parameter, and the question
+concerns its state in the distant future. Consider the relative motion of two
+particles with reduced mass $\mu$ in a central potential $U(r)$ that decays
+faster than $1/r$, so that the motion is asymptotically free. Let the incident
+speed (relative velocity at infinity) be $v_\infty$, so that
+$E=\tfrac12\mu v_\infty^2$, and let $b$ be the impact parameter, so that the
+angular momentum is $L=\mu v_\infty b$.
+
+Using the integrals $E$ and $L$ (Section~\ref{sec:symmetry}), the polar angle
+along the orbit satisfies
+$\dif\varphi=L\,\dif r\big/\bigl(r^2\sqrt{2\mu(E-U)-L^2/r^2}\bigr)$. If
+$r_{\min}$ is the distance of closest approach, the angle swept between the
+incoming asymptote and the point of closest approach is
+\begin{equation}\label{eq:varphi0}
+  \varphi_0=\int_{r_{\min}}^{\infty}
+     \frac{b\,\dif r/r^2}{\sqrt{1-b^2/r^2-U(r)/E}},
+\end{equation}
+and the \emph{scattering angle} is
+\begin{equation}\label{eq:deflection}
+  \Theta(b)=\bigl|\pi-2\varphi_0(b)\bigr| .
+\end{equation}
+The function $\Theta(b)$ is the \emph{deflection function}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=Stealth]
+  % orbit r = 1/(2cos(phi)-1), symmetric about the 60-degree axis
+  \begin{scope}[rotate=60]
+    \draw[thick,domain=-52:52,samples=80,variable=\f]
+      plot ({cos(\f)/(2*cos(\f)-1)},{sin(\f)/(2*cos(\f)-1)});
+  \end{scope}
+  % asymptotes (incoming along y=b, b=1/sqrt3; outgoing at 120 degrees)
+  \draw[dashed] (0.333,0.577) -- (5.2,0.577);
+  \draw[dashed] (0.333,0.577) -- ++(120:4.2);
+  \draw[dotted] (0.333,0.577) -- ++(-1.8,0);
+  \draw[dotted] (-1.5,0) -- (5.2,0);
+  % incoming and outgoing arrows
+  \draw[->,thick] (5.2,0.577) -- (4.2,0.577);
+  \draw[->,thick] ($(0.333,0.577)+(120:3.4)$) -- ++(120:0.8);
+  % center
+  \fill (0,0) circle (2pt) node[below left] {$O$};
+  % impact parameter
+  \draw[<->] (3.3,0) -- (3.3,0.577) node[midway,right] {$b$};
+  % angle
+  \draw[->] ($(0.333,0.577)+(-1.2,0)$) arc (180:120:1.2);
+  \node at ($(0.333,0.577)+(150:1.55)$) {$\Theta$};
+\end{tikzpicture}
+\caption{Scattering by a repulsive centre $O$ (Coulomb orbit shown). The
+particle arrives with impact parameter $b$ and leaves deflected by the angle
+$\Theta$.}\label{fig:scattering}
+\end{figure}
+
+The differential cross section is defined through the fraction of a uniform
+beam scattered into a given solid angle. Particles with impact parameters in
+$[b,b+\dif b]$ cross an area $2\pi b\,|\dif b|$ and are scattered into the
+angles $[\Theta,\Theta+\dif\Theta]$, i.e.\ into the solid angle
+$2\pi\sin\Theta\,\dif\Theta$; hence
+\begin{equation}\label{eq:crosssection}
+  \frac{\dif\sigma}{\dif\Omega}=\frac{b}{\sin\Theta}\left|\frac{\dif b}{\dif\Theta}\right| ,
+\end{equation}
+summed over all branches $b_j(\Theta)$ if $\Theta(b)$ is not monotonic.
+
+\begin{example}[Hard sphere of radius $a$]
+The reflection law gives $b=a\cos(\Theta/2)$, so that
+$\dif\sigma/\dif\Omega=a^2/4$, independent of angle, and the total cross
+section is $\sigma=\pi a^2$.
+\end{example}
+
+\begin{example}[Rutherford scattering]
+For $U=\alpha/r$ with $\alpha>0$ (Coulomb repulsion, $\alpha=Z_1Z_2e^2$)
+the integral~\eqref{eq:varphi0} gives
+$b=\dfrac{\alpha}{\mu v_\infty^2}\cot\dfrac{\Theta}{2}$, and
+\eqref{eq:crosssection} yields
+\begin{equation}
+  \frac{\dif\sigma}{\dif\Omega}
+  =\left(\frac{\alpha}{2\mu v_\infty^2}\right)^{2}\frac{1}{\sin^4(\Theta/2)} .
+\end{equation}
+The cross section diverges as $\Theta\to0$ so strongly that the total cross
+section is infinite: this is the signature of the long range of the $1/r$
+potential, which violates the assumption of asymptotic freedom.
+\end{example}
+
+Two phenomena are visible directly in~\eqref{eq:crosssection}. When
+$\dif\Theta/\dif b=0$ at some $b$ (an extremum of the deflection function)
+the cross section diverges; this is classical \emph{rainbow} scattering, the
+same mechanism as in the optical rainbow. And for potentials that are
+sufficiently attractive at short range ($\sim -r^{-n}$, $n\ge2$) there are
+impact parameters for which the particle spirals into the centre or is
+captured; their cross section is finite and often has a simple dependence on
+velocity.
+
+\paragraph{Scattering as a mapping.}
+The scattering problem defines a map from the asymptotic incoming data
+(direction, impact parameter, speed) to the outgoing data; it is the
+classical counterpart of the $S$-matrix. Unlike the IVP it is posed at
+infinite times and, as the Rutherford case shows, even its definition requires
+that the interaction be of short range.
+
+\subsection{Stability}
+
+\begin{definition}
+An equilibrium $\mathbf x_*$ of $\dot{\mathbf x}=\mathbf f(\mathbf x)$ is
+\emph{(Lyapunov) stable} if for every $\varepsilon>0$ there is $\delta>0$
+such that $|\mathbf x(0)-\mathbf x_*|<\delta$ implies
+$|\mathbf x(t)-\mathbf x_*|<\varepsilon$ for all $t\ge0$. It is
+\emph{asymptotically stable} if in addition $\mathbf x(t)\to\mathbf x_*$.
+Otherwise it is \emph{unstable}.
+\end{definition}
+
+\paragraph{Linearisation.}
+Write $\mathbf x=\mathbf x_*+\bm\xi$. To first order $\dot{\bm\xi}=A\bm\xi$ with
+$A=D\mathbf f(\mathbf x_*)$. If all eigenvalues of $A$ have negative real
+parts the equilibrium is asymptotically stable; if one has a positive real
+part it is unstable; if there are eigenvalues on the imaginary axis (and none
+to the right) the linear approximation is inconclusive, and the nonlinear
+terms decide.
+
+\paragraph{Potential forces.}
+For $m\ddot{\mathbf r}=-\nabla U$ an equilibrium is a critical point of $U$.
+The linearised equation is $m\ddot{\bm\xi}=-K\bm\xi$, with $K_{ij}=
+\partial_i\partial_jU(\mathbf r_*)$ the Hessian, so that the eigenvalues of
+$A$ are $\lambda=\pm\sqrt{-\kappa_j/m}$, where $\kappa_j$ are the eigenvalues
+of $K$. A positive $\kappa_j$ gives a pair $\pm i\sqrt{\kappa_j/m}$
+(oscillation), a negative one a pair of real eigenvalues $\pm\lambda$, one of
+which is positive. Eigenvalues come in pairs $\pm\lambda$: potential systems
+\emph{cannot} have asymptotically stable equilibria. (The same follows from
+Liouville's theorem, Section~\ref{sec:variational}.)
+
+\begin{theorem}[Lagrange--Dirichlet]\label{thm:dirichlet}
+A strict local minimum of $U$ is a stable equilibrium.
+\end{theorem}
+\begin{proof}[Sketch]
+The energy $E=\tfrac12m\dot{\mathbf r}^2+U(\mathbf r)$ is constant. Near a
+strict minimum the sets $\{E<U(\mathbf r_*)+\eta\}$ form a family of
+neighbourhoods of $(\mathbf r_*,\mathbf 0)$ that shrink to the point as
+$\eta\to0$; a trajectory that starts in one of them stays in it.
+\end{proof}
+
+The converse holds in a weak form: if the Hessian has a negative eigenvalue,
+the equilibrium is unstable (Lyapunov). When the Hessian is degenerate,
+higher-order terms decide: $U=x^4$ has a stable, and $U=x^3$ an unstable,
+equilibrium at the origin. For potentials that are merely smooth (not
+analytic), classical counterexamples show that the absence of a minimum does
+not by itself imply instability.
+
+\paragraph{Stability without a minimum of the potential.}
+A minimum of $U$ is sufficient for stability, not necessary. Three standard
+mechanisms stabilise an equilibrium where $U$ has no minimum.
+
+\emph{Gyroscopic stabilisation.} In a Penning trap the electrostatic
+potential $U=\tfrac{m\omega_z^2}{4}(2z^2-x^2-y^2)$ is a saddle: the motion is
+confined along $z$ and repelled radially. A magnetic field along $z$, with
+cyclotron frequency $\omega_c=eB/mc$, adds a force that does no work. In the
+plane, with $\zeta=x+iy$, one has $\ddot\zeta=\tfrac12\omega_z^2\zeta
+-i\omega_c\dot\zeta$; the substitution $\zeta\propto e^{i\Omega t}$ gives
+$\Omega^2+\omega_c\Omega+\tfrac12\omega_z^2=0$, whose roots are real, so the
+motion stays bounded, iff $\omega_c^2>2\omega_z^2$. The same mechanism, with
+the Coriolis force in the rotating frame, makes the triangular Lagrange
+points of the restricted three-body problem stable if the smaller mass
+fraction is below $\tfrac12(1-\sqrt{23/27})\approx0.0385$, although the
+effective potential has a maximum there.
+
+\emph{Stabilisation by rapid oscillations (Kapitza).} Let the pivot of a
+pendulum of length $l$ oscillate vertically, $a\cos\gamma t$, with $a\ll l$
+and $\gamma\gg\sqrt{g/l}$. Averaging over the fast motion leads to the
+effective potential
+\begin{equation}\label{eq:kapitza}
+  U_{\rm eff}(\phi)=-mgl\cos\phi+\frac{ma^2\gamma^2}{4}\sin^2\phi ,
+\end{equation}
+where $\phi$ is measured from the downward vertical. The inverted position
+$\phi=\pi$ becomes a minimum, hence stable, if $a^2\gamma^2>2gl$.
+
+\emph{Stability of orbits.} A circular orbit of radius $r_0$ in a central
+field is a one-dimensional equilibrium of the effective potential
+$U_{\rm eff}=U(r)+L^2/2\mu r^2$ and is stable if $U_{\rm eff}''(r_0)>0$,
+i.e.\ if $U''(r_0)+3U'(r_0)/r_0>0$. For a power law $U=\kappa r^s$ this reads
+$\kappa s(s+2)>0$; for attractive potentials ($\kappa<0$) this means $-2<s<0$,
+so that stable circular orbits exist for a force falling off more slowly than
+$r^{-3}$. For periodic (rather than equilibrium) motion the corresponding
+test is the Floquet analysis: the orbit is linearly stable when the
+eigenvalues (multipliers) of the monodromy matrix lie on the unit circle.
+Parametric resonance occurs where they leave it.
+
+\begin{table}[t]
+\centering\small
+\caption{Problems posed for Newton's equations.}\label{tab:problems}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Problem & Data & Typical question & Existence and uniqueness\\
+\midrule
+Initial value & $\mathbf x(t_0)$ & trajectory for $t\ne t_0$ &
+  local and unique if $\mathbf f$ is Lipschitz; may blow up\\[2pt]
+Two-point boundary & $q(t_1)$, $q(t_2)$ & paths joining two configurations &
+  none, one or many; conjugate points\\[2pt]
+Periodic & $\mathbf x(T)=\mathbf x(0)$ & periodic orbits and periods &
+  isolated or in families\\[2pt]
+Scattering & incoming speed and impact parameter & outgoing direction, cross section &
+  needs asymptotic freedom\\[2pt]
+Stability & an equilibrium or orbit & fate of nearby motions &
+  linearisation, Lyapunov functions\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+\section{Symmetry and integrals of motion}
+\label{sec:symmetry}
+
+\subsection{Integrals of motion}
+
+\begin{definition}
+An \emph{integral of motion} of $\dot{\mathbf x}=\mathbf f(\mathbf x,t)$ is a
+function $I(\mathbf x,t)$ that is constant along every solution:
+\begin{equation}
+  \frac{\dif I}{\dif t}=\frac{\partial I}{\partial t}
+  +\nabla_{\mathbf x}I\cdot\mathbf f=0 .
+\end{equation}
+\end{definition}
+
+Each integral confines the motion to a level surface of $I$ in the extended
+state space and thus lowers the dimension of the problem by one. Two
+cautions are needed.
+
+First, \emph{local} integrals are always available and carry no information:
+near any point where $\mathbf f\ne0$ there are $2n-1$ independent integrals of
+an autonomous system (the flow-box theorem) --- for instance the initial data
+expressed through the current state, $\mathbf x_0=\phi^{t_0-t}(\mathbf x)$.
+Useful integrals are those that are \emph{globally} defined, single-valued
+and of simple (algebraic or analytic) form. Second, such integrals are rare.
+Bruns proved that the three-body problem has no algebraic integrals
+independent of the ten classical ones, and Poincaré showed that
+perturbations of integrable Hamiltonian systems generically have no analytic
+integrals other than the energy. That the physically most important integrals
+can be traced to symmetries is therefore a remarkable fact, to which we now
+turn.
+
+\subsection{Symmetries and the classical integrals}
+
+A \emph{symmetry} of the equations of motion is a transformation of space
+and time that maps solutions to solutions. For an isolated system of
+particles with potential forces,
+\begin{equation}\label{eq:Ugal}
+  m_a\ddot{\mathbf r}_a=-\nabla_aU(\mathbf r_1,\dots,\mathbf r_N),
+\end{equation}
+the following symmetries of~\eqref{eq:Ugal} each lead to an integral.
+
+\begin{description}
+\item[Homogeneity of time] ($t\to t+s$) $\Rightarrow$ \emph{energy}.
+  Multiply~\eqref{eq:Ugal} by $\dot{\mathbf r}_a$ and sum: the left side is
+  $\dif T/\dif t$ and the right side is $-\dif U/\dif t$, so
+  $E=T+U=\sum\tfrac12m_a\dot{\mathbf r}_a^2+U$ is constant.
+\item[Homogeneity of space] ($\mathbf r_a\to\mathbf r_a+\mathbf s$) $\Rightarrow$
+  \emph{momentum}. If $U$ is invariant under a common translation then
+  $\sum_a\nabla_aU=0$, hence $\dot{\mathbf P}=0$.
+\item[Isotropy of space] ($\delta\mathbf r_a=\bm\varepsilon\times\mathbf r_a$)
+  $\Rightarrow$ \emph{angular momentum}. Invariance gives
+  $0=\delta U=\bm\varepsilon\cdot\sum_a\mathbf r_a\times\nabla_aU$, so
+  $\dot{\mathbf L}=-\sum_a\mathbf r_a\times\nabla_aU=0$.
+\item[Galilean boost] ($\mathbf r_a\to\mathbf r_a+\mathbf Vt$) $\Rightarrow$
+  \emph{centre-of-mass integral} $\mathbf K=M\mathbf R-\mathbf Pt$, which
+  states that $\mathbf R$ moves uniformly.
+\end{description}
+An isolated system with Galilei-invariant interaction thus has $1+3+3+3=10$
+classical integrals. They are used to reduce the problem to the relative
+motion: $\mathbf K$ and $\mathbf P$ merely fix the motion of the centre of
+mass, as in~\eqref{eq:reduced}, while $E$ and $\mathbf L$ cut down the
+relative motion further.
+
+The correspondence between symmetries and integrals will be made precise in
+Section~\ref{sec:variational} (Noether's theorem). Here we stress what it is
+\emph{not}. A symmetry of the \emph{equations} need not yield an integral.
+
+\begin{example}[Scaling]\label{ex:scaling}
+Let $U$ be homogeneous of degree $s$, $U(\lambda\mathbf r)=\lambda^sU(\mathbf r)$.
+Then~\eqref{eq:Ugal} is invariant under
+\begin{equation}\label{eq:scaling}
+  \mathbf r\to\lambda\mathbf r,\qquad t\to\lambda^{1-s/2}\,t,
+\end{equation}
+since both sides scale as $\lambda^{s-1}$. Without any integration this gives
+the dependence of the periods of similar orbits on their size:
+$T\propto a^{1-s/2}$. For the Kepler potential ($s=-1$) it is the third law,
+$T^2\propto a^3$; for the oscillator ($s=2$) the period does not depend on the
+amplitude. The scaling symmetry does not, in general, give an integral. A
+virial relation follows instead: $\frac{\dif}{\dif t}\sum_a\mathbf p_a\cdot
+\mathbf r_a=2T-\sum_a\mathbf r_a\cdot\nabla_aU=2T-sU$ by Euler's theorem, and for
+bounded motion the time average of the left side vanishes, so
+\begin{equation}\label{eq:virial}
+  2\langle T\rangle=s\,\langle U\rangle .
+\end{equation}
+Only for $s=-2$ is the right-hand side of the first relation the constant
+$2E$, so that $D=\sum_a\mathbf p_a\cdot\mathbf r_a-2Et$ is conserved: in that
+case alone the scaling symmetry is also a symmetry of the action.
+\end{example}
+
+\subsection{Central forces and the Kepler problem}
+
+For a central field $U(r)$ (reduced two-body problem, mass $\mu$), the angular
+momentum $\mathbf L=\mu\,\mathbf r\times\dot{\mathbf r}$ is constant. Hence
+the motion lies in the plane perpendicular to $\mathbf L$, and in polar
+coordinates $(r,\varphi)$ in this plane
+\begin{equation}\label{eq:centralreduction}
+  L=\mu r^2\dot\varphi,\qquad
+  E=\tfrac12\mu\dot r^2+U_{\rm eff}(r),\qquad
+  U_{\rm eff}(r)=U(r)+\frac{L^2}{2\mu r^2}.
+\end{equation}
+The first relation is Kepler's second law (equal areas in equal times:
+$\dot A=L/2\mu$). The problem has been reduced from three degrees of
+freedom to one, with the integrals $E$ and $L$ as parameters: the radial
+motion is that of a particle in the effective potential $U_{\rm eff}$,
+treated in Section~\ref{sec:problems}, and the angle follows by one more
+quadrature. Between consecutive turning points $r_{\min},r_{\max}$ the radius
+vector turns through
+\begin{equation}
+  \Delta\varphi=2\int_{r_{\min}}^{r_{\max}}
+    \frac{L\,\dif r/r^2}{\sqrt{2\mu\bigl(E-U\bigr)-L^2/r^2}} ,
+\end{equation}
+and the orbit is closed iff $\Delta\varphi/2\pi$ is rational.
+
+\begin{theorem}[Bertrand]
+Among central potentials, only $U\propto-1/r$ and $U\propto r^2$ have the
+property that every bounded orbit is closed.
+\end{theorem}
+
+For $U=-k/r$ ($k>0$) the closure is explained by an additional integral, the
+Laplace--Runge--Lenz vector
+\begin{equation}\label{eq:LRL}
+  \mathbf A=\mathbf p\times\mathbf L-\mu k\,\frac{\mathbf r}{r},
+  \qquad \mathbf p=\mu\dot{\mathbf r}.
+\end{equation}
+Using $\dot{\mathbf p}=-k\mathbf r/r^3$ one checks directly that
+$\dot{\mathbf A}=0$. The vector lies in the orbital plane and satisfies
+\begin{equation}
+  \mathbf A\cdot\mathbf L=0,\qquad A^2=\mu^2k^2+2\mu EL^2 .
+\end{equation}
+The orbit follows from $\mathbf A\cdot\mathbf r=L^2-\mu kr$, i.e.
+\begin{equation}
+  r=\frac{L^2/\mu k}{1+e\cos\varphi},\qquad e=\frac{A}{\mu k},
+\end{equation}
+a conic section with eccentricity $e$ and perihelion in the direction of
+$\mathbf A$. The seven functions $E,\mathbf L,\mathbf A$ satisfy two
+relations, so five are independent, which is $2\cdot3-1$ for three degrees of
+freedom: the system is \emph{maximally superintegrable}, and all bounded
+orbits are closed. The integral $\mathbf A$ does not come from a symmetry of
+space-time; it corresponds to a more general symmetry, depending on the
+velocities, and reflects a hidden symmetry of the Kepler problem (rotations in
+four dimensions for $E<0$).
+
+\subsection{Integrability}
+
+The number of independent integrals, relative to the number of degrees of
+freedom, is the measure of how completely a system can be solved. A system with
+$n$ degrees of freedom is called \emph{(Liouville) integrable} if it has $n$
+independent integrals in involution (Section~\ref{sec:variational}). Then the
+motion can be found by quadratures, bounded motion takes place on invariant
+tori and is quasi-periodic. The central-force problem is integrable with
+$E$ and $L$ (in the plane, $n=2$). The Kepler problem, the oscillator and
+a few more cases are exceptional. For generic systems the integrals other
+than the energy are absent, and the generic motion is more complicated than
+quasi-periodic; we return to this in Section~\ref{sec:variational}.
+
+% ------------------------------------------------------------------
+\section{Constraints}
+\label{sec:constraints}
+
+Real mechanical systems are rarely collections of free particles: beads slide
+on wires, rods keep distances fixed, wheels roll without slipping. Such
+restrictions on the admissible motions are \emph{constraints}. They are
+realised by forces (reactions) whose magnitudes are not known in advance but
+are whatever is required for the restriction to be maintained. The whole
+art of treating constraints is to eliminate these unknown forces.
+
+\subsection{Classification}
+
+\begin{definition}
+A \emph{holonomic} constraint is a relation among the positions (and
+possibly the time),
+\begin{equation}\label{eq:holonomic}
+  f_\alpha(\mathbf r_1,\dots,\mathbf r_N,t)=0,\qquad\alpha=1,\dots,k,
+\end{equation}
+with linearly independent gradients. It is \emph{scleronomic} if $t$ does not
+appear explicitly and \emph{rheonomic} otherwise. A \emph{nonholonomic}
+constraint restricts the velocities,
+\begin{equation}\label{eq:nonholonomic}
+  \sum_{i=1}^n a_{\alpha i}(q,t)\,\dot q^i+a_{\alpha0}(q,t)=0,
+  \qquad\alpha=1,\dots,k,
+\end{equation}
+in a way that cannot be integrated to a relation of the type~\eqref{eq:holonomic}.
+Constraints given by inequalities ($f\ge0$) are \emph{unilateral}.
+\end{definition}
+
+Holonomic constraints restrict the system to a submanifold
+$Q\subset\R^{3N}$ of dimension $n=3N-k$ (moving with time if the constraint is
+rheonomic). Local coordinates $q^1,\dots,q^n$ on $Q$ are called
+\emph{generalised coordinates}, and $n$ is the number of degrees of freedom.
+Examples are the planar pendulum, $x^2+y^2-l^2=0$, and a rigid body,
+$|\mathbf r_a-\mathbf r_b|=c_{ab}$, which has $n=6$ degrees of freedom.
+
+A nonholonomic constraint restricts velocities without restricting
+configurations: the velocities lie in a subspace of dimension $n-k$ of the
+$n$-dimensional tangent space, but the configuration space still has
+dimension $n$. A homogeneous constraint $\omega=\sum a_i\,\dif q^i$ (a single
+equation, $a_{0}=0$) is integrable, i.e.\ holonomic, iff $\omega\wedge\dif\omega=0$
+(Frobenius).
+
+\begin{example}[The skate]\label{ex:skate}
+A blade moving in a plane has configuration $(x,y,\theta)$ ($\theta$ is the
+orientation of the blade) and cannot move sideways:
+\begin{equation}\label{eq:skate}
+  \dot x\sin\theta-\dot y\cos\theta=0,\qquad
+  \omega=\sin\theta\,\dif x-\cos\theta\,\dif y .
+\end{equation}
+Here $\omega\wedge\dif\omega=\dif x\wedge\dif\theta\wedge\dif y\ne0$: the
+constraint is not integrable. Accordingly no relation among $x$, $y$ and
+$\theta$ follows, and any configuration can be reached from any other (parking
+a car), although the admissible velocities form a two-dimensional subspace of
+the three-dimensional tangent space.
+\end{example}
+
+\subsection{Ideal constraints and d'Alembert's principle}
+
+Let $\mathbf R_a$ be the constraint force on particle $a$, so that
+\begin{equation}\label{eq:withreactions}
+  m_a\ddot{\mathbf r}_a=\mathbf F_a+\mathbf R_a .
+\end{equation}
+A \emph{virtual displacement} $\delta\mathbf r_a$ is a displacement compatible
+with the constraints at a frozen instant of time:
+$\sum_a\nabla_af_\alpha\cdot\delta\mathbf r_a=0$ for holonomic
+constraints, and in the case of~\eqref{eq:nonholonomic},
+$\sum_ia_{\alpha i}\,\delta q^i=0$.
+
+The key assumption is that the constraint is \emph{ideal}:
+\begin{equation}\label{eq:ideal}
+  \sum_a\mathbf R_a\cdot\delta\mathbf r_a=0\quad
+  \text{for all virtual displacements.}
+\end{equation}
+It holds for frictionless surfaces and wires, for rigid rods and for rolling
+without slipping; it fails for sliding with dry friction. It is a statement
+about the material realising the constraint, not a theorem. Combined
+with~\eqref{eq:withreactions} it gives \emph{d'Alembert's principle},
+\begin{equation}\label{eq:dalembert}
+  \sum_a\bigl(\mathbf F_a-m_a\ddot{\mathbf r}_a\bigr)\cdot\delta\mathbf r_a=0 ,
+\end{equation}
+in which the unknown reactions no longer appear.
+
+\paragraph{Lagrange multipliers (equations of the first kind).}
+For holonomic constraints the virtual displacements are exactly the vectors
+orthogonal to all $\nabla f_\alpha$, and by~\eqref{eq:ideal} $\mathbf R$ is
+orthogonal to all of them; so it lies in the span of the gradients:
+$\mathbf R_a=\sum_\alpha\lambda_\alpha\nabla_af_\alpha$. The equations of
+motion are
+\begin{equation}\label{eq:multipliers}
+  m_a\ddot{\mathbf r}_a=\mathbf F_a+\sum_{\alpha=1}^k\lambda_\alpha\,
+  \nabla_af_\alpha,\qquad f_\alpha=0,
+\end{equation}
+$3N+k$ equations for the $3N$ coordinates and the $k$ multipliers
+$\lambda_\alpha(t)$, which are found by differentiating the constraints twice.
+The multipliers give the reaction forces.
+
+\begin{example}[Pendulum tension]
+For $f=\tfrac12(\mathbf r^2-l^2)$, \eqref{eq:multipliers} reads
+$m\ddot{\mathbf r}=m\mathbf g+\lambda\mathbf r$. Taking the scalar product with
+$\mathbf r$ and using $\mathbf r\cdot\ddot{\mathbf r}=-\dot{\mathbf r}^2$
+(from differentiating $\mathbf r^2=l^2$ twice) gives
+$\lambda=-m(\dot{\mathbf r}^2+\mathbf g\cdot\mathbf r)/l^2$. With the
+angle $\theta$ from the downward vertical the tension is
+$|\lambda|\,l=m\dot{\mathbf r}^2/l+mg\cos\theta$.
+\end{example}
+
+\subsection{Lagrange's equations (second kind)}
+
+If the constraints are holonomic, one chooses independent coordinates
+$q^i$ with $\mathbf r_a=\mathbf r_a(q,t)$ so that the virtual displacements
+$\delta\mathbf r_a=\sum_i\frac{\partial\mathbf r_a}{\partial q^i}\delta q^i$ have
+arbitrary, independent $\delta q^i$. Then~\eqref{eq:dalembert} implies the
+vanishing of the coefficient of each $\delta q^i$. The kinetic energy
+$T=\sum\tfrac12m_a\dot{\mathbf r}_a^2$ is regarded as a function of $(q,\dot q,t)$, and
+three identities,
+\begin{equation}
+  \frac{\partial\dot{\mathbf r}_a}{\partial\dot q^i}
+    =\frac{\partial\mathbf r_a}{\partial q^i},\qquad
+  \frac{\dif}{\dif t}\frac{\partial\mathbf r_a}{\partial q^i}
+    =\frac{\partial\dot{\mathbf r}_a}{\partial q^i},
+\end{equation}
+give
+$\sum_am_a\ddot{\mathbf r}_a\cdot\partial\mathbf r_a/\partial q^i
+=\frac{\dif}{\dif t}\frac{\partial T}{\partial\dot q^i}-\frac{\partial T}{\partial q^i}$.
+Hence
+\begin{equation}\label{eq:lagrange-general}
+  \frac{\dif}{\dif t}\frac{\partial T}{\partial\dot q^i}
+  -\frac{\partial T}{\partial q^i}=Q_i,\qquad
+  Q_i=\sum_a\mathbf F_a\cdot\frac{\partial\mathbf r_a}{\partial q^i}.
+\end{equation}
+These are $n$ second-order equations without reactions, and they are
+covariant under change of the coordinates $q^i$. The kinetic energy is
+$T=\tfrac12g_{ij}(q,t)\dot q^i\dot q^j+(\text{terms of lower degree in }\dot q)$,
+and for scleronomic constraints $g_{ij}$ is a Riemannian metric on the
+configuration space; free motion is geodesic motion.
+
+\begin{example}[Bead on a rotating hoop]\label{ex:hoop}
+A bead of mass $m$ slides on a circular hoop of radius $R$ rotating with
+constant angular velocity $\Omega$ about a vertical diameter. With $\theta$
+measured from the downward vertical, 
+$T=\tfrac12mR^2(\dot\theta^2+\Omega^2\sin^2\theta)$, $U=-mgR\cos\theta$, and
+\eqref{eq:lagrange-general} gives
+\begin{equation}
+  \ddot\theta=\sin\theta\,\Bigl(\Omega^2\cos\theta-\frac gR\Bigr).
+\end{equation}
+The bottom equilibrium $\theta=0$ is stable iff $\Omega^2<g/R$. For
+$\Omega^2>g/R$ it becomes unstable, and two new stable equilibria appear at
+$\cos\theta=g/(R\Omega^2)$ (a pitchfork bifurcation). The hoop does work on the
+bead, because the constraint is rheonomic; the energy $T+U$ is therefore not
+conserved. The conserved quantity is
+$h=\tfrac12mR^2\dot\theta^2-\tfrac12mR^2\Omega^2\sin^2\theta-mgR\cos\theta$,
+discussed in Section~\ref{sec:variational}.
+\end{example}
+
+\subsection{Nonholonomic constraints}
+
+For constraints of the form~\eqref{eq:nonholonomic} with a homogeneous
+right-hand side, the ideal-constraint assumption
+(\ref{eq:ideal}) applied to the displacements $\sum a_{\alpha i}\delta q^i=0$ gives
+the \emph{Lagrange--d'Alembert equations}
+\begin{equation}\label{eq:dalembert-lagrange}
+  \frac{\dif}{\dif t}\frac{\partial L}{\partial\dot q^i}-\frac{\partial L}{\partial q^i}
+  =\sum_{\alpha=1}^k\lambda_\alpha\,a_{\alpha i},\qquad
+  \sum_ia_{\alpha i}\dot q^i=0,
+\end{equation}
+with $L=T-U$ for potential forces. They are $n+k$ equations for the $n$
+coordinates and $k$ multipliers.
+
+\begin{example}[Skate, continued]
+For a blade of mass $m$ and moment of inertia $I$ with its centre of mass at
+the contact point, \eqref{eq:dalembert-lagrange} with the
+constraint~\eqref{eq:skate} gives $m\ddot x=\lambda\sin\theta$,
+$m\ddot y=-\lambda\cos\theta$, $I\ddot\theta=0$. The blade rotates uniformly
+and moves with constant speed on a circle (or a straight line); the
+multiplier $\lambda$ is the centripetal reaction. With the centre of mass
+displaced from the blade, the motion is no longer so simple; such systems
+(the Chaplygin sleigh, the rattleback) conserve energy but do not conserve
+phase volume, and can display behaviour characteristic of dissipative systems,
+e.g.\ approach to a steady motion.
+\end{example}
+
+\paragraph{Variational versus d'Alembert--Lagrange equations.}
+It is tempting to obtain the equations for nonholonomic systems by
+minimising the action subject to the constraint, which is how holonomic
+problems are treated with multipliers. Let us do it. Make $\int(L+\sum_\alpha
+\lambda_\alpha a_{\alpha j}\dot q^j)\,\dif t$ stationary with respect to
+$q^i$ and to $\lambda_\alpha$ (the latter gives back the constraint). The
+equations for $q^i$ are, after rearrangement,
+\begin{equation}\label{eq:vakonomic}
+  \frac{\dif}{\dif t}\frac{\partial L}{\partial\dot q^i}-\frac{\partial L}{\partial q^i}
+  =-\dot\lambda_\alpha a_{\alpha i}
+   -\lambda_\alpha\Bigl(\frac{\partial a_{\alpha i}}{\partial q^j}
+   -\frac{\partial a_{\alpha j}}{\partial q^i}\Bigr)\dot q^j .
+\end{equation}
+(summation over $\alpha$ and $j$). Compare~\eqref{eq:dalembert-lagrange}: the
+first term on the right is of the same form with multiplier $-\dot\lambda_\alpha$.
+The second term is new. It is built from the exterior derivative of the
+constraint forms $\omega_\alpha=a_{\alpha i}\dif q^i$. If the constraints are
+integrable (holonomic), it is a combination of the $a_{\alpha i}$ and can be
+absorbed into the multiplier, so that the variational
+equations~\eqref{eq:vakonomic} and~\eqref{eq:dalembert-lagrange} agree. For
+a nonintegrable constraint it has in general a component outside the span
+of the $a_{\alpha i}$, and the two sets of equations differ. The experimentally
+correct equations for bodies that roll without slipping
+are~\eqref{eq:dalembert-lagrange}; the variational
+equations~\eqref{eq:vakonomic} describe a different physical situation, in
+which the velocity constraint is maintained by an external agency (a
+servo-constraint, as in control theory). Constraining the action is
+therefore not a general method of deriving equations of motion. This is the
+first place where the variational formulation, as opposed to d'Alembert's
+principle, fails to reproduce the Newtonian equations, and we shall come back to
+it in Section~\ref{sec:variational}.
+
+\subsection{Constraints as idealisations}
+
+An ideal holonomic constraint is the limit of a very stiff force. Replace
+$f=0$ by the potential $U_\kappa=\tfrac12\kappa f^2$ and let
+$\kappa\to\infty$. Motion transverse to the constraint surface becomes
+an oscillation with frequency $\omega_\perp\propto\sqrt\kappa$, which is fast
+compared with the slow motion along the surface. In the limit the slow motion
+is constrained motion, but \emph{not} always the ideal-constraint motion
+of~\eqref{eq:lagrange-general}: the transverse oscillation has an adiabatic
+invariant $I_\perp=E_\perp/\omega_\perp$ that is conserved along the motion, and the
+slow motion acquires an extra effective potential $\omega_\perp(q)\,I_\perp$,
+which depends on the energy stored in the transverse oscillation. The
+ideal-constraint equations are recovered when $I_\perp=0$. In real
+constraints, transverse vibrations are damped by internal friction, which is
+why the ideal-constraint model works so well in practice; but it is an
+additional physical input rather than a mathematical consequence of the stiff-force model.
+
+Unilateral constraints ($f\ge0$) lead to motion consisting of free segments
+joined by impacts. The impact rule (elastic, restitution coefficient, \dots)
+is an independent law, not derivable from~\eqref{eq:newton2}, and with friction
+it can even fail to give a unique outcome (Painlev\'e's paradoxes).
+
+% ------------------------------------------------------------------
+\section[Lagrangian and Hamiltonian mechanics]{Lagrangian, Hamiltonian and variational approaches}
+\label{sec:variational}
+
+\subsection{The Lagrangian}
+
+Suppose the generalised forces in~\eqref{eq:lagrange-general} derive from a
+potential, $Q_i=-\partial U/\partial q^i$ with $U=U(q,t)$. Then
+\eqref{eq:lagrange-general} takes the form of \emph{Lagrange's equations}
+\begin{equation}\label{eq:EL}
+  \frac{\dif}{\dif t}\frac{\partial L}{\partial\dot q^i}-\frac{\partial L}{\partial q^i}=0,
+  \qquad L(q,\dot q,t)=T-U .
+\end{equation}
+In Cartesian coordinates they coincide with Newton's equations. The
+advantage of~\eqref{eq:EL} is that its \emph{form} does not depend on the
+choice of $q$: under a change $q\to Q(q,t)$ the equations keep the same form
+with the Lagrangian expressed in the new variables. All the information on
+the system, including the constraints when they are holonomic, sits in one
+scalar function. Some remarks on the scope.
+
+\begin{itemize}
+\item \emph{Ambiguity.} $L$ and $cL+\dif\Lambda(q,t)/\dif t$ (with constant
+  $c\ne0$) give the same equations. The numerical value of the action
+  is not an observable property of the motion.
+\item \emph{Generalised potentials.} If
+  $Q_i=-\partial\mathcal U/\partial q^i+\frac{\dif}{\dif t}\partial\mathcal U/\partial\dot q^i$
+  for some $\mathcal U(q,\dot q,t)$, then $L=T-\mathcal U$ again leads
+  to~\eqref{eq:EL}. The important example is a charged particle,
+  \begin{equation}\label{eq:Llorentz}
+    L=\tfrac12m\mathbf v^2+\frac ec\,\mathbf A(\mathbf r,t)\cdot\mathbf v-e\varphi(\mathbf r,t).
+  \end{equation}
+  The equations~\eqref{eq:EL} give $\frac{\dif}{\dif t}(m\mathbf v+\frac ec\mathbf A)
+  =\frac ec\nabla(\mathbf A\cdot\mathbf v)-e\nabla\varphi$, and with
+  $\frac{\dif\mathbf A}{\dif t}=\partial_t\mathbf A+(\mathbf v\cdot\nabla)\mathbf A$
+  and the identity $\nabla(\mathbf A\cdot\mathbf v)-(\mathbf v\cdot\nabla)\mathbf A
+  =\mathbf v\times(\nabla\times\mathbf A)$ this is the Lorentz equation
+  $m\dot{\mathbf v}=e\mathbf E+\frac ec\mathbf v\times\mathbf B$, with
+  $\mathbf E=-\nabla\varphi-c^{-1}\partial_t\mathbf A$, $\mathbf B=\nabla\times\mathbf A$.
+  A gauge transformation $\mathbf A\to\mathbf A+\nabla\chi$,
+  $\varphi\to\varphi-c^{-1}\partial_t\chi$ changes $L$ by the total derivative
+  $\frac ec\dif\chi/\dif t$ and leaves the motion unchanged.
+\item \emph{Limits.} Not every Newtonian system has a Lagrangian in the given
+  variables. For $n\ge2$ the existence is a nontrivial condition on the forces
+  (the inverse problem of the calculus of variations, with its Helmholtz
+  conditions). Dissipative forces can be accommodated in special cases only,
+  and with explicit time dependence: for example
+  $L=e^{\gamma t/m}\bigl(\tfrac12m\dot x^2-\tfrac12kx^2\bigr)$ yields
+  $m\ddot x+\gamma\dot x+kx=0$.
+\end{itemize}
+
+\subsection{Hamilton's principle}
+
+For a path $q(t)$ with $q(t_1)=q_1$ and $q(t_2)=q_2$ define the action
+\begin{equation}\label{eq:action}
+  S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,\dif t .
+\end{equation}
+
+\begin{theorem}[Hamilton's principle]
+A path $q(t)$ is a solution of~\eqref{eq:EL} iff it is a stationary point of $S$
+among all paths with the same end points: $\delta S=0$.
+\end{theorem}
+\begin{proof}
+Let $q\to q+\varepsilon\eta$ with $\eta(t_1)=\eta(t_2)=0$. Then
+$\frac{\dif S}{\dif\varepsilon}\big|_0=\int_{t_1}^{t_2}\bigl(\frac{\partial L}{\partial q^i}\eta^i
++\frac{\partial L}{\partial\dot q^i}\dot\eta^i\bigr)\dif t=\int_{t_1}^{t_2}\bigl(\frac{\partial L}{\partial q^i}
+-\frac{\dif}{\dif t}\frac{\partial L}{\partial\dot q^i}\bigr)\eta^i\,\dif t$ after one integration by
+parts (the boundary terms vanish). Since $\eta$ is arbitrary, the vanishing
+of the integral is equivalent to~\eqref{eq:EL}.
+\end{proof}
+
+The principle is often called the \emph{principle of least action}, and the
+name is misleading: it asserts that the action is \emph{stationary}.
+
+\paragraph{Stationary is not minimal.}
+For the oscillator $L=\tfrac12m\dot x^2-\tfrac12m\omega^2x^2$ let $x_0(t)$ be
+a solution and $\eta$ a variation vanishing at $t=0$ and $t=T$. Since $S$ is
+quadratic and the term linear in $\eta$ vanishes,
+\begin{equation}
+  S[x_0+\eta]-S[x_0]=\tfrac12m\int_0^T\bigl(\dot\eta^2-\omega^2\eta^2\bigr)\dif t
+  =\frac{mT}{4}\sum_{n\ge1}a_n^2\Bigl[\Bigl(\frac{n\pi}{T}\Bigr)^2-\omega^2\Bigr],
+\end{equation}
+where $\eta=\sum a_n\sin(n\pi t/T)$. This is positive for every $\eta\ne0$
+iff $\omega T<\pi$: the action is a (local) minimum on short intervals, and
+for $\omega T>\pi$ a saddle. The general statement is Jacobi's: for a
+Lagrangian with positive-definite $\partial^2L/\partial\dot q^i\partial\dot q^j$,
+a solution is a local minimum of $S$ iff there is no point conjugate to $t_1$ in
+$(t_1,t_2)$ (the conjugate points are those of Section~\ref{sec:problems}).
+
+\paragraph{The principle and the two problems.}
+Hamilton's principle is a statement about the \emph{boundary-value problem}:
+the positions at both $t_1$ and $t_2$ are prescribed. Mechanics, however,
+uses the \emph{initial-value problem}, in which the position and velocity at
+one time are given. The two are linked through the shooting
+map~\eqref{eq:shooting}, but only locally and only as long as no conjugate
+point is passed; for longer intervals the BVP can have no solutions, or
+many, and stationary paths need not be minima. The teleological flavour
+sometimes attached to the principle (that the particle ``knows'' its
+destination) comes from reading a BVP as a law of causation. The equations
+of motion are local in time, while the action is a functional of a whole
+path.
+
+\paragraph{Status.}
+Taken together with Section~\ref{sec:constraints}, these observations suggest
+a modest interpretation, adopted here. Hamilton's principle is an
+exceptionally efficient \emph{device} for generating and organising
+equations of motion for systems that have a Lagrangian, and not an
+independent law of nature from which Newton's equations are deduced. Four
+facts support this reading. (i) The principle yields only a stationary point,
+not an extremum, and the extremum property fails beyond the first conjugate
+point. (ii) Lagrangians are not unique, and the value of the action is not
+an observable. (iii) Not every Newtonian system has a Lagrangian in the given
+variables. (iv) For nonholonomic constraints the naive variational
+recipe gives equations~\eqref{eq:vakonomic} that differ from the correct ones,
+\eqref{eq:dalembert-lagrange}. What the principle does very well is to make
+covariance obvious, to link symmetries and integrals (next
+subsection), to lead to the canonical formalism, and to supply the starting
+point for field theory. Whether the action acquires a more fundamental
+status in quantum theory is a separate question, which we do not address
+here.
+
+\subsection{Noether's theorem}
+
+\begin{theorem}[Noether]\label{thm:noether}
+Let $q^i\to q^i+\varepsilon\,\xi^i(q,\dot q,t)$ be an infinitesimal
+transformation such that
+$\delta L=\varepsilon\,\dif F/\dif t$ for some function $F(q,\dot q,t)$. Then
+\begin{equation}\label{eq:noether}
+  I=\sum_i\frac{\partial L}{\partial\dot q^i}\,\xi^i-F
+\end{equation}
+is constant along every solution of~\eqref{eq:EL}.
+\end{theorem}
+\begin{proof}
+By the chain rule $\varepsilon^{-1}\delta L=\sum_i\bigl(\frac{\partial L}{\partial q^i}\xi^i
++\frac{\partial L}{\partial\dot q^i}\dot\xi^i\bigr)$. On solutions
+$\partial L/\partial q^i=\frac{\dif}{\dif t}\partial L/\partial\dot q^i$, so the
+right-hand side equals $\frac{\dif}{\dif t}\sum_i(\partial L/\partial\dot q^i)\xi^i$.
+Comparing with $\dif F/\dif t$ gives $\dif I/\dif t=0$.
+\end{proof}
+
+The time translation is treated separately. For the \emph{energy function}
+$h=\sum_i\dot q^i\,\partial L/\partial\dot q^i-L$ one finds, using~\eqref{eq:EL},
+\begin{equation}\label{eq:dhdt}
+  \frac{\dif h}{\dif t}=-\frac{\partial L}{\partial t}.
+\end{equation}
+So $h$ is conserved if $L$ does not depend explicitly on time. If the
+constraints are scleronomic, $T$ is homogeneous of degree two in $\dot q$ and
+$h=T+U$ is the energy. If they are rheonomic and $T=T_2+T_1+T_0$ (degrees $2,1,0$ in
+$\dot q$), then $h=T_2-T_0+U$, which can differ from $T+U$; the bead on the rotating hoop
+(Example~\ref{ex:hoop}) is a case in point.
+
+\paragraph{The classical integrals again.}
+For the isolated system~\eqref{eq:Ugal} with Lagrangian
+$L=\sum\tfrac12m_a\dot{\mathbf r}_a^2-U$:
+\begin{itemize}
+\item a common translation $\delta\mathbf r_a=\varepsilon\mathbf n$ leaves $L$
+  invariant, $F=0$, and gives $I=\mathbf n\cdot\mathbf P$;
+\item a rotation $\delta\mathbf r_a=\varepsilon\,\mathbf n\times\mathbf r_a$
+  gives $I=\mathbf n\cdot\mathbf L$;
+\item a boost $\delta\mathbf r_a=\varepsilon\,\mathbf n\,t$ changes $L$ by
+  $\varepsilon\,\mathbf n\cdot\mathbf P=\varepsilon\,\dif(M\mathbf R\cdot\mathbf n)/\dif t$,
+  so $F=M\mathbf R\cdot\mathbf n$ and $I=\mathbf n\cdot(\mathbf Pt-M\mathbf R)=-\mathbf n\cdot\mathbf K$.
+\end{itemize}
+Thus the conservation laws of Section~\ref{sec:symmetry} appear as instances
+of one theorem, and the boost, whose $L$ is not invariant but changes by a
+total derivative, shows why $F$ is needed.
+
+\paragraph{What the theorem does and does not say.}
+Every Noether transformation is a symmetry of the equations~\eqref{eq:EL}, but not
+conversely: the scaling~\eqref{eq:scaling} maps solutions into solutions
+and does not, except for $s=-2$, give an integral. Symmetries whose
+generator $\xi$ depends on velocities are allowed in Theorem~\ref{thm:noether}
+and account for integrals like the Laplace--Runge--Lenz vector. The Hamiltonian
+form of the correspondence, below, is two-sided.
+
+\subsection{The Hamiltonian formulation}
+
+Define the canonical momenta $p_i=\partial L/\partial\dot q^i$. If the Lagrangian
+is \emph{regular}, $\det\bigl(\partial^2L/\partial\dot q^i\partial\dot q^j\bigr)\ne0$
+(as it is when $T$ is a positive-definite quadratic form in $\dot q$), the
+relation can be inverted to $\dot q=\dot q(q,p,t)$, and the Legendre transform
+\begin{equation}\label{eq:legendre}
+  H(q,p,t)=\sum_ip_i\dot q^i-L
+\end{equation}
+is a function of $(q,p,t)$. Its differential, together with~\eqref{eq:EL}
+in the form $\dot p_i=\partial L/\partial q^i$, gives \emph{Hamilton's equations}
+\begin{equation}\label{eq:hamilton}
+  \dot q^i=\frac{\partial H}{\partial p_i},\qquad
+  \dot p_i=-\frac{\partial H}{\partial q^i},\qquad
+  \frac{\partial H}{\partial t}=-\frac{\partial L}{\partial t}.
+\end{equation}
+For scleronomic constraints and a potential $U$, $H=T+U$ expressed through
+$p$. For a charged particle, from~\eqref{eq:Llorentz},
+$\mathbf p=m\mathbf v+\frac ec\mathbf A$ and
+\begin{equation}
+  H=\frac{1}{2m}\Bigl(\mathbf p-\frac ec\mathbf A\Bigr)^2+e\varphi,
+\end{equation}
+so that the canonical momentum is not $m\mathbf v$, and depends on the gauge.
+The equations~\eqref{eq:hamilton} form a first-order system on the
+$2n$-dimensional \emph{phase space} with coordinates $(q,p)$; the Newtonian
+state space is thus put into a form with additional structure.
+
+\paragraph{Poisson brackets.}
+With
+$\pb fg=\sum_i\bigl(\frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i}
+-\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i}\bigr)$
+the evolution of any function $f(q,p,t)$ is
+\begin{equation}
+  \dot f=\pb fH+\frac{\partial f}{\partial t},
+\end{equation}
+so that $I$ is an integral iff $\pb IH+\partial_tI=0$, and $\pb{q^i}{p_j}=\delta^i_j$.
+The bracket is bilinear, antisymmetric and satisfies the Jacobi identity;
+consequently the bracket of two integrals is again an integral (Poisson's
+theorem), possibly a trivial one. The set of integrals is closed under the
+bracket, but it need not be commutative: for the angular momentum,
+$\pb{L_i}{L_j}=\varepsilon_{ijk}L_k$.
+
+\paragraph{Symmetries and integrals, both ways.}
+Any function $I(q,p)$ generates a flow $\dot f=\pb fI$, which is a family of
+canonical transformations. If $\pb IH=0$ this flow commutes with the flow of $H$:
+it maps solutions to solutions, so it is a symmetry; conversely a symmetry
+generated in this way gives an integral. The angular momentum generates
+rotations, the momentum translations, $H$ the time evolution itself. The
+correspondence is thus two-sided in the Hamiltonian formalism, in contrast to
+the one-sided Lagrangian statement of the previous subsection.
+
+\paragraph{Liouville's theorem and its consequences.}
+The flow of~\eqref{eq:hamilton} preserves the phase-space volume
+$\dif q^1\cdots\dif q^n\,\dif p_1\cdots\dif p_n$ (and, more strongly, the
+symplectic form $\sum\dif p_i\wedge\dif q^i$). Hence a Hamiltonian system
+cannot have asymptotically stable equilibria or attractors, and, if the motion
+is confined to a region of finite volume, almost every trajectory returns
+arbitrarily close to its initial point (Poincar\'e recurrence).
+
+\paragraph{The action as a function of the end point.}
+Let $S(q,t)$ be the action along the solution joining a fixed initial
+point to $(q,t)$. Then $p_i=\partial S/\partial q^i$ and
+\begin{equation}\label{eq:HJ}
+  \frac{\partial S}{\partial t}+H\Bigl(q,\frac{\partial S}{\partial q},t\Bigr)=0 .
+\end{equation}
+This is the Hamilton--Jacobi equation; the trajectories are its
+characteristics. $S$ is the solution of a family of BVPs, and, as discussed
+in Section~\ref{sec:problems}, it is single-valued only up to the first
+conjugate points; beyond them (caustics) it becomes multi-valued, and
+rays of different trajectories cross. This is the mechanical counterpart of the eikonal equation of geometrical
+optics.
+
+\paragraph{Integrable systems and beyond.}
+A system with $n$ degrees of freedom and $n$ independent integrals
+$I_1,\dots,I_n$ in involution, $\pb{I_j}{I_k}=0$, is integrable. By the
+Liouville--Arnold theorem, if the common level sets are compact and connected,
+they are $n$-dimensional tori, and there are canonical \emph{action--angle}
+variables $(I,\vartheta)$ in which
+\begin{equation}
+  H=H(I),\qquad \dot I=0,\qquad\dot\vartheta=\frac{\partial H}{\partial I}=\omega(I) :
+\end{equation}
+the actions are constants and the angles grow linearly in time. For a
+small generic perturbation of such a system, the Kolmogorov--Arnold--Moser
+theorem states that most invariant tori survive, but near resonant tori,
+$\mathbf k\cdot\omega=0$, they are destroyed and thin chaotic layers appear. In
+generic Hamiltonian systems regular and chaotic motion coexist.
+
+\paragraph{Numerical integration.}
+Since the flow of~\eqref{eq:hamilton} preserves the symplectic form,
+numerical methods that do the same are preferred for long integrations.
+The simplest is the St\"ormer--Verlet (leapfrog) scheme for
+$H=p^2/2m+U(q)$ with step $h$:
+\begin{align}
+  p_{n+1/2}&=p_n-\tfrac h2\,U'(q_n),\nonumber\\
+  q_{n+1}&=q_n+h\,p_{n+1/2}/m,\\
+  p_{n+1}&=p_{n+1/2}-\tfrac h2\,U'(q_{n+1}).\nonumber
+\end{align}
+It is symplectic and time-reversible, and has the second order of accuracy. It
+does not conserve $H$ exactly, but, for sufficiently small $h$, it conserves a
+nearby ``modified'' Hamiltonian, so that the energy error oscillates and does not drift
+over very long times; a general-purpose Runge--Kutta method of the same order
+shows secular energy drift. Of course, this does not defeat the sensitive
+dependence~\eqref{eq:gronwall}: the individual trajectory is still lost
+after the Lyapunov time, but the qualitative structure of phase space is
+retained.
+
+\paragraph{Degenerate Lagrangians.}
+If the Hessian of $L$ with respect to the velocities is singular, the momenta
+are not independent functions of the velocities, and~\eqref{eq:legendre}
+does not define $H$ on the whole of $(q,p)$-space. Such Lagrangians occur for
+gauge-invariant and reparametrisation-invariant systems; the Hamiltonian
+formalism then needs additional constraints (Dirac's theory of constrained
+systems), which we do not treat.
+
+\subsection{Comparison of the three descriptions}
+
+\begin{table}[t]
+\centering\small
+\caption{Newtonian, Lagrangian and Hamiltonian formulations.}\label{tab:three}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+ & Newton & Lagrange & Hamilton\\
+\midrule
+Objects & positions and velocities; forces
+  & coordinates $q$, one function $L(q,\dot q,t)$
+  & phase space $(q,p)$, one function $H(q,p,t)$\\[2pt]
+Equations & $3N$ second-order equations
+  & $n$ second-order equations
+  & $2n$ first-order equations\\[2pt]
+Constraints & reactions as additional unknowns
+  & eliminated by the choice of $q$; multipliers if nonholonomic
+  & holonomic ones eliminated as in Lagrange\\[2pt]
+Symmetry and integrals & case by case
+  & Noether: symmetry of $L$ gives an integral
+  & $\pb IH=0$: integrals and symmetries correspond two-sidedly\\[2pt]
+Forces covered & all
+  & potential and generalised-potential forces
+  & as for $L$, if $L$ is regular\\[2pt]
+Natural problem & initial value
+  & initial value; boundary value via $S$
+  & initial value; boundary value via $S(q,t)$, generating functions\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three formulations describe the same motions where they overlap. Newton's
+formulation is the most general: it needs no Lagrangian, accommodates
+dissipation, and, with~\eqref{eq:dalembert-lagrange}, nonholonomic
+constraints. Lagrange's formulation gives the equations in arbitrary
+coordinates with the least effort and the clearest link between symmetries and
+integrals; Hamilton's formulation gives the geometric structure of phase space,
+which governs integrability, stability and the qualitative theory.
+
+\subsection*{Summary}
+
+\begin{itemize}
+\item Newton's equations~\eqref{eq:newton2} express determinacy: the
+  state $(\mathbf r,\dot{\mathbf r})$ fixes the motion, locally and, for
+  Lipschitz forces, uniquely.
+\item The IVP, BVP, scattering and stability problems differ in the data they
+  prescribe; only the IVP is well posed in general, and then only on finite
+  time intervals.
+\item Symmetries of the equations are not all integrals; those arising from
+  invariance of the action are (Noether), and in Hamiltonian form the
+  correspondence is two-sided.
+\item Ideal constraints eliminate reactions via d'Alembert's principle;
+  nonholonomic constraints cannot be treated by constrained variation of the action.
+\item The action principle is a powerful organising device whose scope is the
+  scope of the Lagrangian formalism, not a deeper law from which Newton's
+  equations follow.
+\end{itemize}
+
+\subsection*{Problems}
+
+\begin{enumerate}
+\item Multiply~\eqref{eq:norton} by $\dot r$ and integrate once. Find all
+  solutions with $r(0)=\dot r(0)=0$ and explain at which step uniqueness is lost.
+\item Starting from~\eqref{eq:quadrature}, show that the period of the pendulum
+  with amplitude $\theta_0$ is $T=\frac{2\pi}{\omega_0}\bigl(1+\tfrac1{16}\theta_0^2
+  +O(\theta_0^4)\bigr)$.
+\item For the damped oscillator $\ddot x+2\gamma\dot x+\omega^2x=0$,
+  $\omega>\gamma$, find the values of $T$ for which the problem
+  $x(0)=0$, $x(T)=x_2$ is not uniquely solvable.
+\item For $U=\alpha/r^2$, $\alpha>0$, show that the deflection function is
+  $\Theta(b)=\pi\bigl[1-(1+\alpha/Eb^2)^{-1/2}\bigr]$ and find
+  $\dif\sigma/\dif\Omega$.
+\item In Kapitza's pendulum~\eqref{eq:kapitza} find the frequency of small
+  oscillations about $\phi=\pi$ when $a^2\gamma^2>2gl$.
+\item Verify that $\dot{\mathbf A}=0$ for~\eqref{eq:LRL}, and show that
+  $\mathbf A\cdot\mathbf L=0$ and $A^2=\mu^2k^2+2\mu EL^2$.
+\item For the skate constraint~\eqref{eq:skate} write out the extra term in
+  the variational equations~\eqref{eq:vakonomic} and show that it is not
+  proportional to $a_i=(\sin\theta,-\cos\theta,0)$ for general velocities.
+\item For $L=e^{\gamma t/m}(\tfrac12m\dot x^2-\tfrac12kx^2)$ compute $p$, $h$
+  and $H$, and show that $h=e^{\gamma t/m}\bigl(\tfrac12m\dot x^2+\tfrac12kx^2\bigr)$.
+  What is $\dif h/\dif t$?
+\item Show that the non-trivial equilibria of Example~\ref{ex:hoop} are stable
+  for $\Omega^2>g/R$ and that small oscillations about them have
+  $\omega^2=\Omega^2\bigl(1-g^2/R^2\Omega^4\bigr)$.
+\item Show that each of the three sub-steps of the St\"ormer--Verlet scheme
+  is a shear in the $(q,p)$-plane with unit Jacobian, and hence that the
+  scheme preserves the area.
+\end{enumerate}
+
+\subsection*{Further reading}
+
+\begin{itemize}
+\item L.~D.~Landau and E.~M.~Lifshitz, \emph{Mechanics} (Course of Theoretical
+  Physics, vol.~1): concise treatment, including scattering, small
+  oscillations and the Kapitza pendulum.
+\item V.~I.~Arnold, \emph{Mathematical Methods of Classical Mechanics}:
+  the geometric point of view, determinacy, Hamiltonian and integrable systems.
+\item V.~I.~Arnold, V.~V.~Kozlov and A.~I.~Neishtadt, \emph{Mathematical Aspects of
+  Classical and Celestial Mechanics}: constraints, nonholonomic systems,
+  adiabatic invariants, perturbation theory and KAM.
+\item Yu.~I.~Neimark and N.~A.~Fufaev, \emph{Dynamics of Nonholonomic Systems}.
+\item H.~Goldstein, C.~Poole and J.~Safko, \emph{Classical Mechanics}.
+\item E.~Hairer, C.~Lubich and G.~Wanner, \emph{Geometric Numerical
+  Integration}: symplectic integrators and backward error analysis.
+\end{itemize}
