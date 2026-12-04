@@ -121,16 +121,16 @@ make easy, and not by what they are declared to be.
 \label{sec:bm-is}
 
 Studying physics we  draw a boundary around part of the world, call the inside
-the system and everything else the environment, and then specify what may cross
-the boundary. The names differ between fields, but the logic is the same. In
-mechanics an isolated body feels no net external force. Internal interactions
-can be arbitrarily complicated, yet the global quantities don't change. That is
-why isolation is so useful: it turns an intractable many-body problem into a
-few exact constraints. Isolation is an idealization, no real subsystem is
-perfectly isolated. In particular: gravity can't be shielded, thermal radiation
-always crosses any boundary. Even in deep space there is the cosmic microwave
-background. To observe a system, something must interact with it, so a
-perfectly isolated system is by definition unobservable.
+the \emph{system} and everything else the \emph{environment}, and then specify
+what may cross the boundary. The names differ between fields, but the logic is
+the same. In mechanics an isolated body feels no net external force. Internal
+interactions can be arbitrarily complicated, yet the global quantities don't
+change. That is why isolation is so useful: it turns an intractable many-body
+problem into a few exact constraints. Isolation is an idealization, no real
+subsystem is perfectly isolated. In particular: gravity can't be shielded,
+thermal radiation always crosses any boundary. Even in deep space there is the
+cosmic microwave background. To observe a system, something must interact with
+it, so a perfectly isolated system is by definition unobservable.
 
 So "isolated" really means effectively isolated: the coupling is negligible on
 the timescale and at the precision that matters. The criterion is a comparison
@@ -168,13 +168,11 @@ Let us consider $N$ point particles with masses $m_a>0$ and positions
 $\bm r_a(t)\in\R^3$, $ t \in \T $, $a=1,\dots,N$ in  some frame.  
  Newton's laws can be formulated as follows.
 
- \subsection{Newton's First law (inertia)}
+\subsection{Newton's First law (inertia)}
 
-    There exist frames, called \emph{inertial}, in which isolated particle
-    moves uniformly along a straight line.
-
-First law asserts the \emph{existence} of the inertial frames
-it does not chose any specific one.
+There exist frames, called \emph{inertial}, in which isolated particle moves
+uniformly along a straight line. First law asserts the \emph{existence} of the
+inertial frames it does not chose any specific one.
 
 \paragraph{Galilean relativity.}
 Any inertial frame defines the class of inertial frames
@@ -190,13 +188,13 @@ form the Galilei group, with $1+3+3+3=10$ parameters. It is the group
 behind the ten classical integrals.
 
 \subsection{Second law}
- In an inertial frame
-  \begin{equation}
-      \label{newton-eq}
- m_a\ddot{\bm r}_a
+In an inertial frame
+\begin{equation}
+  \label{newton-eq}
+  m_a\ddot{\bm r}_a
   = {\bm F}_a({\bm r}_1,\dots,{\bm r}_N,\dot{\bm r}_1,\dots,\dot{\bm r}_N,t),
-    \qquad a=1,\dots,N .
-  \end{equation}
+  \qquad a=1,\dots,N .
+\end{equation}
 
 Three remarks on the logical structure are in order. First, the first law is
 not a special case of the second: it defines a frame in which the second law
@@ -207,8 +205,9 @@ Third, and most importantly, the essential statement of the second law concerns
 the \emph{argument list} of $\mathbf F_a$: accelerations are determined by the
 instantaneous positions and velocities (and the time), and not by
 accelerations, higher derivatives or the past history of the motion. This is
-the principle of determinacy: the \emph{state} of the system is $(\mathbf
-r_a,\dot{\mathbf r}_a)$, and all of the future follows from it.
+the principle of determinacy: the \emph{state} of the system is 
+\[({\bm r}_1,\dots,{\bm r}_N,\dot{\bm r}_1,\dots,\dot{\bm r}_N), \]
+ and all of the future follows from it.
 
 Generally forces fall into four classes:
 \begin{description}
@@ -231,7 +230,7 @@ on forces.
 Namely 
 \begin{equation*}
      m_a \ddot {\bm r}_a=
-    {\bm F}_a({\bm r}_a-{\bm r}_b,\dot {\bm r}_a-\dot {\bm r}_b)\quad a,b=1\ldots n .
+    {\bm F}_a({\bm r}_a-{\bm r}_b,\dot {\bm r}_a-\dot {\bm r}_b)\quad a,b=1\ldots N .
 \end{equation*}
 
 \subsection{Third law (action and reaction)}
@@ -244,7 +243,8 @@ The third law is not universal. It fails for forces between moving charges
 if the momentum carried by the electromagnetic field is ignored.
 
 Split the force on particle $a$ into an external part and the forces from the
-other particles, $\mathbf F_a=\mathbf F_a^{\rm ext}+\sum_{b\ne a}\mathbf F_{ab}$.
+other particles, 
+\[\mathbf F_a=\mathbf F_a^{\rm ext}+\sum_{b\ne a}\mathbf F_{ab}.\]
 Summing~\eqref{newton-eq} over $a$ and using the third law,
 \begin{equation}
     \label{momentum-balance}
@@ -267,6 +267,70 @@ A problem with six degrees of freedom has thus been reduced to a
 one-particle problem with three, by means of the conservation of total
 momentum; this is the first instance of the reduction by integrals discussed below.
 
+\subsection{Constraints}
+
+Some forces can not be set explicitly they appear as a result of constraints
+imposed on the system and should be figured out form the prescribed movement.
+\begin{equation}
+  \label {newton-eq-const}
+    m_a \ddot {\bm r}_a=
+    {\bm F}_a({\bm r}_1,\dots,{\bm r}_N,\dot{\bm r}_1,\dots,\dot{\bm r}_N,t) 
+    +{\bm R}_a \quad a,b=1\ldots n 
+\end{equation}
+These constraint forces ${\bm R}_a$ are result of collective action of 
+\emph{all constraints}. If a system consists of mass points connected by 
+rods, hinges, etc., then the need may arise to talk about the constraint force 
+of some particular constraint. However the concept of a constraint force for an 
+individual constraint is generally \emph{impossible to define}.
+
+In the language of this book, a constraint is an \emph{ideal-world} object: the
+rigid rod is an idealization of a very stiff real rod etc.
+A holonomic constraint is the  equation of type
+\begin{equation}
+   \label {hol-const}
+    f({\bm r}_1,\dots,{\bm r}_N)=0, 
+\end{equation}
+which should be satisfied for all $t\in \T$\footnote{ Surely
+$k>1$ such constraints may be applied. So admissible positions
+comprise $3N-k$-dimensional manifold embedded in $\R^{3N}$.}. 
+
+One can try to obtain  holonomic constraint \eqref{hol-const} as the limit
+$\kappa\to\infty$ of a stiff potential $V_\kappa=\tfrac12\kappa f^2$, but the 
+limit is delicate (see chapter \ref{ch:rm}).
+
+If the initial position lies on the surface and the initial velocity is tangent
+to it, the motion converges to the  motion on the surface. If the
+initial velocity has a normal component, the normal motion is a fast
+oscillation with a conserved action, and the limiting motion on the surface is
+governed by the original Hamiltonian \emph{plus an extra potential} that
+depends on that action. Rubin and Ungar \cite{RubinUngar1957}proved this for
+codimension one; Takens \cite{Takens1980} treated the general case, under a
+non-resonance condition on the frequencies of the normal oscillations. When
+that condition fails (frequencies crossing along the surface), there may be no
+differential equation on the surface governing the limiting motion at all.
+Similarly, a nonholonomic constraint (not discussed here)  is the limit of a
+large viscous friction $-\mu\,(a_i\dot q^i)\,a^i$ as $\mu\to\infty$. 
+
+This is a clean illustration of the thesis that a theory is not a limit of
+another but a chart on it: the same rod, with the same symbol $f=0$, belongs to
+different physical charts depending on whether it is the limit of a stiff
+spring or the limit of a viscous friction. An ideal holonomic constraint is the
+limit of a very stiff force. Replace $f=0$ by the potential
+$U_\kappa=\tfrac12\kappa f^2$ and let $\kappa\to\infty$. Motion transverse to
+the constraint surface becomes an oscillation with frequency
+$\omega_\perp\propto\sqrt\kappa$, which is fast compared with the slow motion
+along the surface. In the limit the slow motion is constrained motion, but
+\emph{not} always the ideal-constraint motion: the transverse oscillation has
+an adiabatic invariant $I_\perp=E_\perp/\omega_\perp$ that is conserved along
+the motion, and the slow motion acquires an extra effective potential
+$\omega_\perp(q)\,I_\perp$, which depends on the energy stored in the
+transverse oscillation. van Kampen and Lodder \cite{KampenLodder1984} gave 
+clear physical picture. The ideal-constraint equations are recovered when
+$I_\perp=0$. In real constraints, transverse vibrations are damped by internal
+friction, which is why the ideal-constraint model works so well in practice;
+but it is an additional physical input rather than a mathematical consequence
+of the stiff-force model.
+We return to constraints in subsequent chapters.
 \subsection{Configuration Space}
 
 The configuration space of a mechanical system comprising $N$ particles is 
@@ -282,7 +346,13 @@ which is naturally isomorphic (as vector space, topological space, and smooth ma
 
 However this isomorphism hides the important difference ---
 the \(3N\) coordinates are not just arbitrary coordinates. They come in \(N\)
-distinguished groups of three. Rotations illustrate the difference:
+distinguished groups of three\footnote{This distinction becomes particularly important in configuration-space
+formulations of  quantum mechanics. For identical particles one should identify
+configurations related by a permutation,
+so the physical configuration space is more properly
+\[ Q_{\rm identical} = (\mathbb R^3)^N/S_N. \]}.
+
+Rotations illustrate the difference:
 Suppose we rotate physical space by
 \[ R\in SO(3). \]
 For \(N\) particles, the same physical rotation acts on every particle:
@@ -304,31 +374,18 @@ a general element of \(SO(3N)\) can mix coordinates belonging to different
 particles, such a transformation is generally not a rotation of physical
 three-dimensional space.
 
-This distinction becomes particularly important in configuration-space
-formulations of  quantum mechanics, because it is closely related
-to the question of whether the \(3k\)-dimensional configuration space should be
-regarded as a merely mathematical construction or as having some independent
-physical reality.
-\footnote{In quantum mechanics  $ 1,2,\ldots,3N $,
-are not physically meaningful for identical particles. One should then identify
-configurations related by a permutation,
-so the physical configuration space is more properly
-\[ Q_{\rm identical} = (\mathbb R^3)^N/S_N. \]}
 
 Flat configuration space  come with a price. Let us look at simple example.
 The two-dimensional isotropic harmonic oscillator and two identical, spatially
 distant, non-interacting one-dimensional oscillators have exactly the same
 configuration space, $\mathbb{R}^2$, and, once the two one-dimensional
-coordinates are laid side by side, exactly the same Hamiltonian. This
+coordinates are laid side by side, exactly the same EOM. This
 coincidence might seem to threaten the idea that configuration space carries
-direct physical meaning: if the bare pair $(Q,H)$ cannot distinguish ``one
+direct physical meaning: if we cannot distinguish ``one
 particle moving in a plane'' from ``two particles moving on separate, distant
 lines,'' in what sense does configuration space represent physical positions at
 all? 
 
-This coincidence  persists at every
-level of structure computable from $(Q,H)$ alone --- classical trajectories,
-the symplectic structure, the quantum spectrum and its degeneracies.
 Additional data is needed to tell the two systems
 apart: 
 \begin{enumerate}
@@ -346,21 +403,19 @@ representation-dependent bookkeeping device rather than a self-standing arena
 of physical positions: its physical reading requires further data as an
 independent postulate, not something read off the space itself.
 
-\subsection{The state of a mechanical system}
-So collecting all positions of $N$ unconstrained particles in three-dimensional
-space into a configuration vector we get
+That said we shell describe the collection all positions of $N$  unconstrained particles in
+three-dimensional space as a point in configuration space 
 \begin{equation*}
-  q=(\mathbf r_1,\ldots,\mathbf r_N)\in Q,
-  \qquad Q\simeq\mathbb R^{3N},
+    q=(q_1,\ldots,q_n)\in Q=\R^{3N},\qquad n=3N,
 \end{equation*}
 and write the equations~\eqref{newton-eq} schematically as
 \begin{equation}
   M\ddot q=F(q,\dot q,t),
-  \label{general-newton}
+  \label{newton-q}
 \end{equation}
-where $M$ is the mass matrix.  For constant positive particle masses it is a
-positive diagonal matrix in Cartesian coordinates. 
-
+where $M$ is the constant (positive diagonal) mass matrix
+\footnote{ Since we do not consider constraints in this chapter,
+this is merely simplification of notation.}.
 A mechanical state at a given time is not specified by position alone: in
 general it consists of position and velocity,
 \begin{equation*}
@@ -389,7 +444,7 @@ mechanical state: the same configuration can be traversed with different
 velocities and can therefore have different futures.
 
 Forces may depend on the state in ways that make the equations more complicated
-than \eqref{general-newton}.  There may be constraints, discontinuities,
+than \eqref{newton-q}.  There may be constraints, discontinuities,
 impacts, changing particle numbers, or internal degrees of freedom.  The simple
 form above describes smooth motion on a fixed-dimensional configuration space.
 It is a fundamental starting point, but not a universal model of every process
@@ -427,13 +482,13 @@ classical mechanics.  The qualifications matter: a solution can cease to exist
 after a finite time, become unbounded, reach a singularity of the force law, or
 encounter an event such as a collision at which the original smooth equations
 no longer specify what happens next. Smoothness may be violated in physically
-important cases, anyway functions $\bm r_a(t)$ should be continuous, $\bm
-v_a(t)$  may have finite jumps as a results of strong force acting for very
+important cases, anyway functions $q_j(t)$ should be continuous, $v_j(t)$  may 
+have finite jumps as a results of strong force acting for very
 short time (e.g. elastic collision).
 
 Note that initial conditions have nothing to do with causality. Causality makes
 sense in Real world only, in Ideal world we are free to set final conditions or
-fix $\bm r_a(t_1)$ and $\bm v_a(t_1)$ for some intermediate time $t_1$. 
+fix $(q,v)(t_1)$ for some intermediate time $t_1$. 
 
 If the solution exists uniquely for a time interval, the initial state
 determines the subsequent state.  For an autonomous system, this defines a flow
@@ -497,19 +552,10 @@ solution with $E=\tfrac12\dot x^2-\tfrac14x^4=0$ is
 \end{equation}
 which reaches infinity at the finite time $T$. For the Newtonian singular
 potentials, solutions end at collisions, where $r\to0$ and the force
-diverges. Singularities need not even be collisions: for $N=5$ bodies Xia
-(1992) constructed solutions in which a particle escapes to infinity in finite
-time.
+diverges. 
 
 \paragraph{(c) Sensitive dependence.}
-The continuity in Theorem~\ref{thm:picard} is quantified by Gronwall's lemma.
-If $L$ is a Lipschitz constant of $\mathbf f$ on the region visited, two
-solutions satisfy
-\begin{equation}\label{eq:gronwall}
-  |\mathbf x(t)-\mathbf x'(t)|\le|\mathbf x_0-\mathbf x_0'|\,e^{L|t-t_0|}.
-\end{equation}
-The bound is attained, in order of magnitude, in chaotic systems, where $L$
-is replaced by a Lyapunov exponent $\lambda>0$. A prediction accurate to
+In chaotic systems a prediction accurate to
 within $\Delta$ from data known to within $\delta_0$ is then possible only up
 to times of order $\lambda^{-1}\ln(\Delta/\delta_0)$. The horizon grows only
 logarithmically with the precision of the data: double-precision arithmetic
@@ -870,7 +916,7 @@ several.
 The number of independent integrals, relative to the number of degrees of
 freedom, is the measure of how completely a system can be solved. A system with
 $n$ degrees of freedom is called \emph{(Liouville) integrable} if it has $n$
-independent integrals in involution (Section~\ref{sec:variational}). Then the
+independent integrals in involution. Then the
 motion can be found by quadratures, bounded motion takes place on invariant
 tori and is quasi-periodic. The central-force problem is integrable with
 $E$ and $L$ (in the plane, $n=2$). The Kepler problem, the oscillator and
@@ -878,122 +924,70 @@ a few more cases are exceptional. For generic systems the integrals other
 than the energy are absent, and the generic motion is more complicated than
 quasi-periodic.
 
-\section{Constraints}
-\label{sec:bm-cons}
-Some forces can not be set explicitly they appear as a result of constraints
-imposed on the system and should be figured out form the prescribed movement.
-\begin{equation}
-  \label {newton-eq-const}
-    m_a \ddot {\bm r}_a={\bm F}_a({\bm r}_b,\dot {\bm r}_b,t) 
-    +{\bm R}_a \quad a,b=1\ldots n 
-\end{equation}
-These constraint forces ${\bm R}_a$ are result of collective action of 
-\emph{all constraints}. If a system consists of mass points connected by 
-rods, hinges, etc., then the need may arise to talk about the constraint force 
-of some particular constraint. However the concept of a constraint force for an 
-individual constraint is generally \emph{impossible to define}.
-
-\subsection{Constraints as idealisations}
-
-Physically constraints are  the idealization build from the 
-family of smooth models. A holonomic constraint $f=0$ is the limit
-$\kappa\to\infty$ of a stiff potential $V_\kappa=\tfrac12\kappa f^2$. The limit
-is delicate (see chapter \ref{ch:rm}).
-
-If the initial position lies on the surface and the initial velocity is tangent
-to it, the motion converges to the d'Alembert motion on the surface. If the
-initial velocity has a normal component, the normal motion is a fast
-oscillation with a conserved action, and the limiting motion on the surface is
-governed by the original Hamiltonian \emph{plus an extra potential} that
-depends on that action. Rubin and Ungar \cite{RubinUngar1957}proved this for
-codimension one; Takens \cite{Takens1980} treated the general case, under a
-non-resonance condition on the frequencies of the normal oscillations. When
-that condition fails (frequencies crossing along the surface), there may be no
-differential equation on the surface governing the limiting motion at all.
-Similarly, a nonholonomic constraint (not discussed here)  is the limit of a
-large viscous friction $-\mu\,(a_i\dot q^i)\,a^i$ as $\mu\to\infty$. 
-
-This is a clean illustration of the thesis that a theory is not a limit of
-another but a chart on it: the same rod, with the same symbol $f=0$, belongs to
-different physical charts depending on whether it is the limit of a stiff
-spring or the limit of a viscous friction. An ideal holonomic constraint is the
-limit of a very stiff force. Replace $f=0$ by the potential
-$U_\kappa=\tfrac12\kappa f^2$ and let $\kappa\to\infty$. Motion transverse to
-the constraint surface becomes an oscillation with frequency
-$\omega_\perp\propto\sqrt\kappa$, which is fast compared with the slow motion
-along the surface. In the limit the slow motion is constrained motion, but
-\emph{not} always the ideal-constraint motion: the transverse oscillation has
-an adiabatic invariant $I_\perp=E_\perp/\omega_\perp$ that is conserved along
-the motion, and the slow motion acquires an extra effective potential
-$\omega_\perp(q)\,I_\perp$, which depends on the energy stored in the
-transverse oscillation. The ideal-constraint equations are recovered when
-$I_\perp=0$. In real constraints, transverse vibrations are damped by internal
-friction, which is why the ideal-constraint model works so well in practice;
-but it is an additional physical input rather than a mathematical consequence
-of the stiff-force model.
-
-Unilateral constraints ($f\ge0$) lead to motion consisting of free segments
-joined by impacts. The impact rule (elastic, restitution coefficient, \dots)
-is an independent law, not derivable from~\eqref{newton-eq}, and with friction
-it can even fail to give a unique outcome (Painlev\'e's paradoxes).
 
 \section{Lagrangian Mechanics}
 \label{sec:bm-lag}
+
 If we allow only potential forces i.e. 
 \begin{equation}
   \label {pot-force}
-        \bm F_a =-\frac{\partial U(\bm r_1,\dots,\bm r_N,t)}{\partial \bm r_a} \quad a=1\ldots N
+        F_j =-\frac{\partial U(q,t)}{\partial q_j} \quad j=1\ldots n
 \end{equation}
-we shall see that equations of motion (\ref{newton-eq}) can be written as 
+Newton's equations \eqref{newton-q} take the form
+\begin{equation}
+   \label {nep}
+    M \ddot q=-\pd U q
+\end{equation}
+These equations of motion \eqref{nep}) can be written as 
 \begin{equation}
    \label {lagr-eq}
-    \frac{d}{dt} \frac{\partial L({\bm r}_b,{\bm v}_b,t)}{\partial {\bm v}_a}= 
-    \frac{\partial L({\bm r}_b,{\bm v}_b,t)}{\partial {\bm r}_a}\quad a,b=1\ldots n 
+    \frac{d}{dt} \frac{\partial L(q,\dot q,t)}{\partial \dot q_j}= 
+    \frac{\partial L(q,\dot q,t)}{\partial q_j} \quad j=1,\dots,n
 \end{equation} 
 where 
 \begin{equation}
   \label{lagr-nat}
-        L({\bm r}_b,{\bm v}_b,t)=\Sigma_1^n \frac{m_b}{2} {\bm v}_b \cdot {\bm v}_b-U({\bm r}_b,t) 
+        L(q,\dot q,t)=\Sigma_1^n \frac{m_j}{2} {\dot q_j}^2-U(q,t) 
 \end{equation}
-Function $L({\bm r}_b,{\bm v}_b,t)$ is called Lagrangian, vectors 
-\[{\bm p}_a= \frac{\partial L({\bm r}_b,{\bm v}_b,t)}{\partial {\bm v}_a}
-=m_a \bm v_a \] 
+Function $L(q,\dot q,t)$ is called Lagrangian, quantities 
+\[ p_j= \frac{\partial L(q,\dot q,t)}{\partial \dot q_j}
+=m_j \dot q_j \] 
 are called momenta. 
 We can write the equations \eqref{lagr-eq} in more symmetrical way:
 \begin{equation}
    \label {ham-eq}
    \begin{split}
-       \dot {\bm r}_a&=\frac{\partial H(\bm r_b,\bm p_b,t)}{\partial \bm p_a}  \\ 
-        \dot {\bm p}_a&= -\frac{\partial H(\bm r_b,\bm p_b,t)}{\partial \bm r_a}\quad a,b=1\ldots n    
+       \dot q_j &=\frac{\partial H(q,p,t)}{\partial p_j}  \\ 
+        \dot p_j&= -\frac{\partial H(q,p,t)}{\partial  q_j}\quad j=1\ldots n    
    \end{split}
 \end{equation}
 where 
 \begin{equation}
-        H(\bm r_b,\bm p_b,t)=\Sigma_1^n \frac{1}{2 m_b} \bm p_b \cdot \bm p_b+U(\bm r_b,t) \label{ham-nat}
+    \label{ham-nat}
+    H(q,p,t)=\Sigma_1^n \frac{1}{2 m_j} {p_j}^2 +U(q,t) 
 \end{equation}
 Note that functions $L$ (Lagrangian) and $H$ (Hamiltonian) are connected by Legendre transform:
 \begin{equation}
-        L(\bm r_b,\bm v_b,t)=\Sigma_1^n  \bm p_b \cdot \bm v_b -H(\bm r_b,\bm p_b,t)|_{\bm p_b=m_b\bm v_b}
-\quad b=1\ldots n \label {lagr-ham}
+        \label {lagr-ham}
+        L(q,v,t)=\Sigma_1^n  p_j v_j -H(q,p,t)|_{p_j=m_j v_j}\quad j=1\ldots n 
 \end{equation}
-
 
 \begin{definition}
         The equation
-        \[\frac{d}{d t}(\frac{\partial L}{\partial \dot {\bm r}})-\frac{\partial L}{\partial  {\bm r}}=0 \]
+        \[\frac{d}{d t}(\frac{\partial L}{\partial \dot q_j})-\frac{\partial L}{\partial  q_j}=0 \]
         is called the Euler-Lagrange equation for the functional
-        \[S=\int_{t_1}^{t_2} L(\bm r,\dot {\bm r},t) dt \]
+        \[S=\int_{t_1}^{t_2} L(q,\dot q,t) dt \]
 \end{definition}
 Let \( \gamma= \bm r(t) \quad t_1 \le t \le t_2 \) be a curve  in  $\mathbb{R} \times \mathbb{R}^n$ and 
 $L: \mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}\rightarrow \mathbb{R}$ a function of $2 n +1$
 variables, then
 \begin{theorem}
-    The curve $\gamma$ is an ertremal of the functional \[S=\int_{t_1}^{t_2} L(\bm r,\dot {\bm r},t) dt \]
-        on the space of curves aoining $(t_1, \bm r_1)$ and $(t_2,\bm r_2)$, if and only if the Euler-
+    The curve $\gamma$ is an extremal of the functional \[S=\int_{t_1}^{t_2} L( r,\dot  r,t) dt \]
+        on the space of curves joining $(t_1, r_1)$ and $(t_2, r_2)$, if and only if the Euler-
 Lagrange equation is satisfied along $\gamma$.
 \end{theorem}
 This is a system of n second-order equations, and the solution depends on
-$2 n$ arbitrary constants. The $2 n$ conditions $\bm r(t_1) = \bm r_0$ and $\bm r(t_2) = \bm r_2$ are used
+$2 n$ arbitrary constants. The $2 n$ conditions $r(t_1) =  r_1$ and $r(t_2) = r_2$ are used
 for finding them.
 Two important remarks:
 \begin{enumerate}
