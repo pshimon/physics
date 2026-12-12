@@ -9,4 +9,4 @@ $(NAME).bbl: $(NAME).bcf
 	biber --output-directory=$(BLD_DIR)  $(NAME)
 
 clean:
-	rm -f $(NAME).pdf *.bbl *.bcf *.blg *.aux *.toc *.run.xml *.log *.nav *.out *.snm
+	cd $(BLD_DIR);rm -f $(NAME).pdf *.bbl *.bcf *.blg *.aux *.toc *.run.xml *.log *.nav *.out *.snm

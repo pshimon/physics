@@ -1,0 +1,473 @@
+% =====================================================================
+% Section: Non-inertial reference frames
+% For the chapter on basic mechanics:   \input{noninertial_frames}
+% Packages needed: amsmath, amssymb only (no custom macros).
+% Notation: K = inertial frame, K' = moving frame; bold = vectors.
+% Gaussian units are used where electromagnetism appears (Larmor).
+% =====================================================================
+
+\section{Non-inertial reference frames}
+\label{sec:noninertial}
+
+Newton's equation $m\ddot{\mathbf r}=\mathbf F$ is postulated in an
+\emph{inertial} frame, that is, in a frame in which a free body moves
+uniformly along a straight line. By Galilean relativity every frame that
+moves with respect to an inertial one with constant velocity and fixed
+orientation is again inertial, and the equations keep their form. A frame
+that accelerates or rotates is \emph{non-inertial}, and the equation of
+motion written in it acquires additional terms.
+
+There are two good reasons to study these terms. First, many frames in
+which we actually work are non-inertial: a laboratory on the Earth, a
+vehicle, a rotating platform, the frame co-rotating with a binary star.
+Second, even when an inertial frame is available, the problem may be much
+simpler in a suitable moving frame: a time-dependent problem becomes
+autonomous, a rotating motion becomes an equilibrium, and a new integral
+of motion appears.
+
+%---------------------------------------------------------------------
+\subsection{Kinematics of a moving frame}
+\label{sec:ni-kinematics}
+
+Let $K$ be an inertial frame and let $K'$ be a frame with origin $O'$ and
+orthonormal axes $\mathbf e'_1(t),\mathbf e'_2(t),\mathbf e'_3(t)$ that
+move in an arbitrary prescribed way with respect to $K$. Denote by
+$\mathbf R(t)$ the position of $O'$ in $K$. Differentiating
+$\mathbf e'_i\cdot\mathbf e'_j=\delta_{ij}$ shows that the matrix
+$\mathbf e'_j\cdot\dot{\mathbf e}'_i$ is antisymmetric, so there is a
+vector $\boldsymbol\Omega(t)$, the \emph{angular velocity} of the frame,
+such that
+\begin{equation}
+  \dot{\mathbf e}'_i=\boldsymbol\Omega\times\mathbf e'_i ,\qquad i=1,2,3 .
+  \label{eq:ni-edot}
+\end{equation}
+Let $\mathbf a=\sum_i a'_i\,\mathbf e'_i$ be any vector. Its rate of change
+as seen from $K$ is
+\begin{equation}
+  \Bigl(\frac{d\mathbf a}{dt}\Bigr)_{K}
+  =\sum_i\dot a'_i\,\mathbf e'_i+\sum_i a'_i\,\dot{\mathbf e}'_i
+  =\Bigl(\frac{d\mathbf a}{dt}\Bigr)_{K'}+\boldsymbol\Omega\times\mathbf a ,
+  \label{eq:ni-rotop}
+\end{equation}
+where the first term, the rate of change of the components, is what an
+observer at rest in $K'$ measures. Applied to $\mathbf a=\boldsymbol\Omega$
+this gives $(d\boldsymbol\Omega/dt)_K=(d\boldsymbol\Omega/dt)_{K'}\equiv
+\dot{\boldsymbol\Omega}$, since $\boldsymbol\Omega\times\boldsymbol\Omega=0$.
+
+A point has position $\mathbf r=\mathbf R+\mathbf r'$, where $\mathbf r'$
+are its coordinates in $K'$. Define the velocity and acceleration
+\emph{relative to $K'$},
+\begin{equation}
+  \mathbf v'=\Bigl(\frac{d\mathbf r'}{dt}\Bigr)_{K'},\qquad
+  \mathbf a'=\Bigl(\frac{d\mathbf v'}{dt}\Bigr)_{K'},
+\end{equation}
+and put $\mathbf V=\dot{\mathbf R}$, $\mathbf A=\ddot{\mathbf R}$. Applying
+\eqref{eq:ni-rotop} once to $\mathbf r'$,
+\begin{equation}
+  \mathbf v=\mathbf V+\mathbf v'+\boldsymbol\Omega\times\mathbf r' ,
+  \label{eq:ni-velocity}
+\end{equation}
+and once more to $\mathbf v'+\boldsymbol\Omega\times\mathbf r'$,
+\begin{equation}
+  \mathbf a=\mathbf A+\mathbf a'+2\,\boldsymbol\Omega\times\mathbf v'
+  +\dot{\boldsymbol\Omega}\times\mathbf r'
+  +\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r') .
+  \label{eq:ni-acceleration}
+\end{equation}
+Indeed,
+$(d/dt)_K(\mathbf v'+\boldsymbol\Omega\times\mathbf r')=
+\mathbf a'+\boldsymbol\Omega\times\mathbf v'+\dot{\boldsymbol\Omega}\times\mathbf r'
++\boldsymbol\Omega\times(\mathbf v'+\boldsymbol\Omega\times\mathbf r')$,
+and the two terms $\boldsymbol\Omega\times\mathbf v'$ add up to the factor
+$2$.
+
+\paragraph{Matrix form (for computation).}
+If $\mathbf r=\mathbf R+Q(t)\,\boldsymbol\xi$, where $\boldsymbol\xi$ is the
+column of $K'$-components of $\mathbf r'$ and $Q(t)$ is an orthogonal matrix
+whose columns are the axes $\mathbf e'_i$ in $K$, then
+$Q^{T}\dot Q$ is antisymmetric and $Q^{T}\dot Q\,\boldsymbol\xi=
+\boldsymbol\omega\times\boldsymbol\xi$, where $\boldsymbol\omega=Q^{T}
+\boldsymbol\Omega$ are the components of the angular velocity \emph{in}
+$K'$. This is the form in which a prescribed frame motion enters a program.
+
+%---------------------------------------------------------------------
+\subsection{Newton's equation in a non-inertial frame}
+\label{sec:ni-newton}
+
+In the inertial frame $K$ we have $m\mathbf a=\mathbf F$, where $\mathbf F$
+is the sum of the interaction forces. Substituting
+\eqref{eq:ni-acceleration} and moving everything except $m\mathbf a'$ to
+the right-hand side we obtain
+\begin{equation}
+  m\mathbf a'=\mathbf F
+  \underbrace{-\,m\mathbf A}_{\text{translational}}
+  \underbrace{-\,2m\,\boldsymbol\Omega\times\mathbf v'}_{\text{Coriolis}}
+  \underbrace{-\,m\,\dot{\boldsymbol\Omega}\times\mathbf r'}_{\text{Euler}}
+  \underbrace{-\,m\,\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r')}_{\text{centrifugal}} .
+  \label{eq:ni-newton}
+\end{equation}
+The four extra terms are called \emph{inertial} or \emph{fictitious}
+forces. Using $\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r')=
+\boldsymbol\Omega(\boldsymbol\Omega\cdot\mathbf r')-\Omega^{2}\mathbf r'$,
+the centrifugal term equals $m\Omega^{2}\mathbf r'_{\perp}$, where
+$\mathbf r'_\perp$ is the component of $\mathbf r'$ perpendicular to
+$\boldsymbol\Omega$: it points away from the rotation axis and its
+magnitude is $m\Omega^{2}\rho$, with $\rho$ the distance to the axis.
+
+The interaction forces $\mathbf F$ that depend only on the relative
+positions and velocities of the bodies of the system (gravitation,
+Coulomb force, springs, friction between bodies) are the same vectors in
+$K$ and $K'$; only their components differ. A force that depends on the
+velocity with respect to an external medium (for instance air drag) must
+be written with the velocity relative to that medium.
+
+The inertial forces have properties that distinguish them from
+interactions:
+\begin{enumerate}
+  \item They are proportional to the mass, so that they produce the same
+    acceleration for all bodies. This is the reason why a uniformly
+    accelerated frame is locally indistinguishable from a homogeneous
+    gravitational field (the equivalence principle).
+  \item They have no source: no body exerts them and nothing experiences
+    the reaction, so the third law does not apply. They vanish if $K'$ is
+    inertial.
+  \item The Coriolis force is perpendicular to $\mathbf v'$. It does no
+    work in $K'$, vanishes for a body at rest in $K'$, and depends on the
+    velocity but not on the position (a \emph{gyroscopic} force).
+  \item For constant $\boldsymbol\Omega$ the centrifugal force is
+    potential, with potential energy $-\tfrac12 m\,|\boldsymbol\Omega\times
+    \mathbf r'|^{2}$. The Euler force exists only when the angular
+    velocity changes.
+\end{enumerate}
+
+\paragraph{Remark (what ``fictitious'' means).}
+The word does not mean that the effects are imaginary: a passenger in a
+braking train is really pressed against the seat belt. It means that the
+terms are not caused by interactions but by the acceleration of the frame
+with respect to the ideal inertial frame of the theory. Whether a given
+laboratory frame is inertial is a question for experiment (do free bodies
+move uniformly? does a Foucault pendulum keep its plane? does a gyroscope
+keep its axis?), and every real frame is inertial only to a finite
+accuracy that depends on the duration and the precision of the
+measurement. The inertial forces are the bookkeeping that corrects for
+the difference between a real frame and the ideal one.
+
+%---------------------------------------------------------------------
+\subsection{Simple examples}
+\label{sec:ni-examples}
+
+\paragraph{Example 1: uniformly accelerated frame.}
+Let $\boldsymbol\Omega=0$ and $\mathbf A=\text{const}$. Then
+\eqref{eq:ni-newton} gives $m\mathbf a'=\mathbf F-m\mathbf A$: the
+observer in $K'$ finds an extra homogeneous ``gravitational field''
+$-\mathbf A$. In a freely falling cabin, $\mathbf A=\mathbf g$ and a
+body subject only to gravity $m\mathbf g$ has $\mathbf a'=0$, so inside the
+cabin the gravity is removed. The removal is only local: for a
+non-homogeneous field the residual, tidal terms
+$\propto\partial_i\partial_j U$ cannot be removed by any choice of frame.
+
+\paragraph{Example 2: free particle seen from a rotating platform.}
+Let $\mathbf R=0$ and $\boldsymbol\Omega=\Omega\,\mathbf e_z$ with
+$\Omega=\text{const}$, and let $\mathbf F=0$. In $K$ the motion is
+$z(t)=z_0+w t$, where $z=x+iy$ and $w=\dot z$ are complex numbers. The
+frame $K'$ is rotated by the angle $\Omega t$, so
+\begin{equation}
+  z'(t)=(z_0+w t)\,e^{-i\Omega t}.
+\end{equation}
+For $z_0=0$ this is an Archimedean spiral $\rho'=|w|\,t$,
+$\varphi'=\arg w-\Omega t$. A direct check with \eqref{eq:ni-newton}: in
+complex notation $\boldsymbol\Omega\times\mathbf v'\to i\Omega\dot z'$ and
+the centrifugal force gives $+\Omega^{2}z'$, so
+$\ddot z'=-2i\Omega\dot z'+\Omega^{2}z'$, which the above $z'(t)$
+satisfies. A straight uniform motion looks curved for the rotating
+observer, who explains the curvature by the Coriolis and centrifugal
+forces.
+
+\paragraph{Example 3: bead on a rotating rod (a time-dependent constraint).}
+A bead of mass $m$ slides without friction on a horizontal rod that rotates
+with constant angular velocity $\omega$ about a vertical axis through one
+of its points. In $K'$ attached to the rod the constraint is
+time-independent. With $\rho$ the distance from the axis, the radial
+equation contains only the centrifugal force,
+\begin{equation}
+  m\ddot\rho=m\omega^{2}\rho ,\qquad \rho(t)=A e^{\omega t}+B e^{-\omega t},
+\end{equation}
+so the equilibrium $\rho=0$ is unstable. The transverse component of the
+constraint reaction is not given by the rod; it follows from the
+equation of motion: the transverse component of \eqref{eq:ni-newton}
+reads $0=N-2m\omega\dot\rho$, so $N=2m\omega\dot\rho$ and the reaction
+exactly balances the Coriolis force. Its power in $K$ is
+$N\cdot\omega\rho=2m\omega^{2}\rho\dot\rho$, which equals
+$d/dt\,\bigl[\tfrac m2(\dot\rho^{2}+\omega^{2}\rho^{2})\bigr]$: the kinetic
+energy in $K$ is not conserved because the constraint does work, whereas
+the combination $\tfrac m2(\dot\rho^{2}-\omega^{2}\rho^{2})$ is conserved
+(see below).
+
+%---------------------------------------------------------------------
+\subsection{Lagrangian and Hamiltonian description}
+\label{sec:ni-lagrange}
+
+The Lagrangian formalism does not need inertial forces as an input: it is
+enough to write the Lagrangian of an inertial observer in coordinates
+$\mathbf r'$ of the moving frame. With
+$\mathbf v=\mathbf V+\mathbf v'+\boldsymbol\Omega\times\mathbf r'$ from
+\eqref{eq:ni-velocity},
+\begin{equation}
+  L=\frac m2\,\bigl(\dot{\mathbf R}+\mathbf v'+\boldsymbol\Omega\times\mathbf r'\bigr)^{2}-U(\mathbf r',t).
+\end{equation}
+The term $m\dot{\mathbf R}\cdot(\mathbf v'+\boldsymbol\Omega\times\mathbf r')$
+equals $m\dot{\mathbf R}\cdot(d\mathbf r'/dt)_K=\tfrac{d}{dt}(m\dot{\mathbf R}\cdot
+\mathbf r')-m\mathbf A\cdot\mathbf r'$, and $\tfrac m2\dot{\mathbf R}^{2}$ is a
+function of time only. Dropping the total derivative and that term does not change the
+equations of motion (it only shifts the canonical momentum by
+$m\dot{\mathbf R}$), and we obtain
+\begin{equation}
+  L=\frac m2\,\mathbf v'^{2}+m\,\mathbf v'\cdot(\boldsymbol\Omega\times\mathbf r')
+  +\frac m2\,\bigl|\boldsymbol\Omega\times\mathbf r'\bigr|^{2}-m\mathbf A\cdot\mathbf r'-U .
+  \label{eq:ni-L}
+\end{equation}
+Here $\mathbf r'$ (its $K'$-components) are the generalized coordinates, and
+$\mathbf v'$ are their time derivatives. Let us verify that the Euler--Lagrange
+equations reproduce \eqref{eq:ni-newton}. The canonical momentum is
+$\mathbf p=\partial L/\partial\mathbf v'=m(\mathbf v'+\boldsymbol\Omega\times\mathbf r')$.
+The derivative with respect to the coordinates is
+\begin{equation}
+  \frac{\partial L}{\partial\mathbf r'}
+  = m\,\mathbf v'\times\boldsymbol\Omega
+    -m\,\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r')
+    -m\mathbf A-\nabla U ,
+\end{equation}
+while $\tfrac{d}{dt}\mathbf p=m\mathbf a'+m\dot{\boldsymbol\Omega}\times\mathbf r'
++m\,\boldsymbol\Omega\times\mathbf v'$. Equating the two and using
+$\mathbf v'\times\boldsymbol\Omega=-\boldsymbol\Omega\times\mathbf v'$ gives
+exactly \eqref{eq:ni-newton} with $\mathbf F=-\nabla U$.
+
+The Lagrangian shows the structure of the inertial forces. The translational
+acceleration enters as a potential $m\mathbf A\cdot\mathbf r'$; the
+centrifugal force as the potential $-\tfrac m2|\boldsymbol\Omega\times\mathbf r'|^{2}$;
+and the Coriolis force comes from the term \emph{linear} in the velocity,
+$m\,\boldsymbol\Omega\cdot(\mathbf r'\times\mathbf v')$, which has the same
+form as the coupling $\tfrac ec\,\mathbf A\cdot\mathbf v$ of a charge to a
+vector potential. This is why the Coriolis force does no work and why it
+has the structure of a magnetic force (see Section~\ref{sec:ni-larmor}).
+
+\paragraph{Hamiltonian and the Jacobi integral.}
+From \eqref{eq:ni-L},
+\begin{equation}
+  H=\mathbf p\cdot\mathbf v'-L
+   =\frac{\mathbf p^{2}}{2m}-\boldsymbol\Omega\cdot(\mathbf r'\times\mathbf p)
+   +m\mathbf A\cdot\mathbf r'+U .
+  \label{eq:ni-H}
+\end{equation}
+For $\mathbf A=0$ this is $H=H_{\rm in}-\boldsymbol\Omega\cdot\mathbf J$,
+where $H_{\rm in}=\mathbf p^{2}/2m+U$ is the Hamiltonian of the inertial
+observer and $\mathbf J=\mathbf r'\times\mathbf p$ the angular momentum.
+In terms of the velocities relative to $K'$,
+\begin{equation}
+  H=\frac m2\,\mathbf v'^{2}-\frac m2\,\bigl|\boldsymbol\Omega\times\mathbf r'\bigr|^{2}+U
+  \quad(\mathbf A=0),
+\end{equation}
+that is, the kinetic energy relative to $K'$ plus the potential energy
+\emph{including} the centrifugal potential. The Coriolis force does not
+appear in it.
+
+If $\boldsymbol\Omega$ is constant and $U$ does not depend on time in $K'$
+(it is stationary in the rotating frame, which need not be stationary in
+$K$), then $\partial H/\partial t=0$ and $H$ is conserved. This is the
+\emph{Jacobi integral}. The energy of the inertial observer,
+$H_{\rm in}=H+\boldsymbol\Omega\cdot\mathbf J$, is in general \emph{not}
+conserved,
+\begin{equation}
+  \frac{d H_{\rm in}}{dt}=\boldsymbol\Omega\cdot\frac{d\mathbf J}{dt}
+  =\boldsymbol\Omega\cdot(\mathbf r'\times\mathbf F),
+\end{equation}
+namely the power delivered by the torque of the force about the rotation
+axis. Only if $U$ is also axially symmetric about $\boldsymbol\Omega$ do
+$H_{\rm in}$ and $J_{\parallel}=\boldsymbol\Omega\cdot\mathbf J/\Omega$
+separately survive. This is an instance of the correspondence between symmetries and
+integrals of motion: what is conserved is the integral of the
+\emph{combination} of the time translation and the rotation about
+$\boldsymbol\Omega$, namely $H_{\rm in}-\boldsymbol\Omega\cdot\mathbf J$.
+
+For Example~3 the Lagrangian in $K'$ is
+$L=\tfrac m2(\dot\rho^{2}+\omega^{2}\rho^{2})$. It does not depend on time
+explicitly, so $h=\dot\rho\,\partial L/\partial\dot\rho-L=\tfrac m2(\dot\rho^{2}-\omega^{2}\rho^{2})$
+is conserved, in agreement with the direct calculation above, although
+the energy $\tfrac m2(\dot\rho^{2}+\omega^{2}\rho^{2})$ is not.
+
+%---------------------------------------------------------------------
+\subsection{Larmor's theorem}
+\label{sec:ni-larmor}
+
+The structure just found is used in the following classical result. In
+Gaussian units, a particle of charge $e$ in a uniform magnetic field
+$\mathbf B$ (vector potential $\mathbf A_{\rm em}=\tfrac12\mathbf B\times\mathbf r$)
+and a potential $U$ has the Lagrangian
+\begin{equation}
+  L_B=\frac m2\,\mathbf v^{2}+\frac{e}{2c}\,\mathbf B\cdot(\mathbf r\times\mathbf v)-U .
+\end{equation}
+Compare it with \eqref{eq:ni-L} for $\mathbf A=0$ and a constant
+$\boldsymbol\Omega$,
+\begin{equation}
+  L_{\rm rot}=\frac m2\,\mathbf v'^{2}+m\,\boldsymbol\Omega\cdot(\mathbf r'\times\mathbf v')
+  +\frac m2\,|\boldsymbol\Omega\times\mathbf r'|^{2}-U .
+\end{equation}
+For $\boldsymbol\Omega=\dfrac{e\mathbf B}{2mc}$ the two coincide up to the
+term quadratic in $\boldsymbol\Omega$, hence quadratic in $B$. Suppose
+$U$ is invariant under rotations about $\mathbf B$ (for instance, a central
+field). Then, \emph{to first order in $B$}, the equation of motion for
+$\mathbf r(t)$ in the field $\mathbf B$ coincides with the equation of a
+field-free particle referred to a frame rotating with
+$\boldsymbol\Omega=e\mathbf B/(2mc)$. Since that frame rotates with
+respect to the inertial one, the motion in a weak field is the field-free
+motion on which a uniform rotation with the Larmor angular velocity
+\begin{equation}
+  \boldsymbol\omega_L=-\frac{e\mathbf B}{2mc}
+\end{equation}
+is superimposed. The same factor appears in the Hamiltonian: in
+$H=\mathbf p^{2}/2m-\boldsymbol\Omega\cdot\mathbf J+U$ the term
+$-\boldsymbol\Omega\cdot\mathbf J=-\dfrac{e}{2mc}\,\mathbf B\cdot\mathbf J$ is
+the familiar paramagnetic coupling of the magnetic field to the angular
+momentum.
+
+%---------------------------------------------------------------------
+\subsection{The Earth as a non-inertial frame}
+\label{sec:ni-earth}
+
+Take $K'$ attached to the Earth with the origin at its centre. The angular
+velocity is constant to a very good accuracy,
+$\Omega=2\pi/T_{\rm sid}=7.292\times10^{-5}\ \mathrm{s^{-1}}$ with
+$T_{\rm sid}\approx 23.93$ h the sidereal day, so the Euler force can be
+dropped. The acceleration of the centre of the Earth in the field of the
+Sun and the Moon is compensated by their attraction acting on the body,
+up to the tidal terms of order $10^{-7}\ \mathrm{m/s^{2}}$, which we
+neglect. Equation~\eqref{eq:ni-newton} becomes
+\begin{equation}
+  m\mathbf a'=m\mathbf g_{0}+\mathbf F_{\rm other}-2m\,\boldsymbol\Omega\times\mathbf v'
+  -m\,\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r') ,
+\end{equation}
+where $\mathbf g_0$ is the gravitational acceleration.
+
+\paragraph{Effective gravity.}
+The centrifugal term is combined with gravity,
+$\mathbf g=\mathbf g_{0}+\Omega^{2}\mathbf r'_\perp$; this is what is
+measured by a plumb line and a spring balance. At the equator it reduces
+$g$ by $\Omega^{2}R_{E}\approx3.4\times10^{-2}\ \mathrm{m/s^{2}}$, about
+$0.35\%$ of $g$. At latitude $\lambda$ it tilts the plumb line away
+from the direction to the centre of the Earth by the angle
+$\approx\Omega^{2}R_E\sin\lambda\cos\lambda/g$, at most about $0.1^{\circ}$.
+The same effect is responsible for the equatorial bulge of the Earth: the
+sea level is an equipotential surface of $\mathbf g$, not of $\mathbf g_0$.
+
+\paragraph{Coriolis force near the surface.}
+Choose local axes $x$ to the east, $y$ to the north, $z$ up. Then
+$\boldsymbol\Omega=\Omega(0,\cos\lambda,\sin\lambda)$ and the Coriolis
+acceleration $-2\boldsymbol\Omega\times\mathbf v'$ has the components
+\begin{equation}
+  \bigl(\,2\Omega(v_y\sin\lambda-v_z\cos\lambda),\;
+  -2\Omega\,v_x\sin\lambda,\;
+  2\Omega\,v_x\cos\lambda\,\bigr).
+\end{equation}
+For horizontal motion it is directed to the right of the velocity in the
+northern hemisphere and to the left in the southern one, with magnitude
+$2\Omega v\sin\lambda$.
+
+\emph{Falling body.} A body dropped from rest has, to the first order in
+$\Omega$, $v_z=-gt$, hence $\ddot x=2\Omega g\,t\cos\lambda$ and
+\begin{equation}
+  x(t)=\tfrac13\,\Omega g\,t^{3}\cos\lambda ,\qquad
+  x(h)=\frac{2\sqrt2}{3}\,\Omega\cos\lambda\,\sqrt{\frac{h^{3}}{g}}\ ,
+\end{equation}
+an eastward deflection (about $1.6$ cm for $h=100$ m at $\lambda=45^\circ$).
+
+\emph{Foucault pendulum.} For small oscillations with frequency $\omega_0$
+and neglecting the vertical component of the Coriolis force, with
+$\zeta=x+iy$ and $\Omega_z=\Omega\sin\lambda$,
+\begin{equation}
+  \ddot\zeta=-2i\Omega_z\,\dot\zeta-\omega_0^{2}\zeta ,\qquad
+  \zeta(t)=e^{-i\Omega_z t}\bigl(a\,e^{i\nu t}+b\,e^{-i\nu t}\bigr),\quad
+  \nu=\sqrt{\omega_0^{2}+\Omega_z^{2}}\approx\omega_0 .
+\end{equation}
+The oscillation proceeds at the frequency $\nu$ in a plane that rotates with
+the angular velocity $-\Omega\sin\lambda$ (clockwise in the northern
+hemisphere), completing a turn in $T_{\rm sid}/\sin\lambda$: one sidereal day
+at the pole, infinitely long at the equator. It is a laboratory measurement
+of the rotation of the Earth with respect to an inertial frame.
+
+\emph{Large-scale flows.} Winds around a low-pressure region settle, to a
+good approximation, in a state in which the pressure-gradient force is
+balanced by the Coriolis force (geostrophic balance); the air then
+circulates along the isobars, counterclockwise around a cyclone in the
+northern hemisphere. For small objects such as a bathtub the Coriolis force
+is negligible compared with other effects.
+
+%---------------------------------------------------------------------
+\subsection{Application: the restricted three-body problem}
+\label{sec:ni-cr3bp}
+
+Two bodies of masses $1-\mu$ and $\mu$ move on circular orbits about their
+centre of mass; a third body of negligible mass moves in their field in
+the same plane. In inertial coordinates the problem is time dependent
+since the attracting centres move. Pass to the frame rotating with the
+primaries: $\mathbf R=0$, $\boldsymbol\Omega=\mathbf e_z$ (units are
+chosen so that the distance between the primaries, the gravitational
+constant times the total mass and the angular velocity are all $1$), and
+the primaries rest at $(-\mu,0)$ and $(1-\mu,0)$. By \eqref{eq:ni-newton},
+\begin{equation}
+  \ddot x-2\dot y=\frac{\partial W}{\partial x},\qquad
+  \ddot y+2\dot x=\frac{\partial W}{\partial y},\qquad
+  W=\frac{x^{2}+y^{2}}2+\frac{1-\mu}{r_1}+\frac{\mu}{r_2},
+\end{equation}
+with $r_1=\sqrt{(x+\mu)^2+y^2}$, $r_2=\sqrt{(x-1+\mu)^2+y^2}$. The
+problem is now autonomous and has the Jacobi integral
+\begin{equation}
+  C=2W-\dot x^{2}-\dot y^{2}=\text{const}
+\end{equation}
+(per unit mass, $-C/2$ is the $H$ of \eqref{eq:ni-H}). Its level sets bound
+the regions that the body cannot leave or enter. The system has no further integral and its motion is in general
+chaotic.
+
+The equilibria in $K'$ are the critical points of $W$, the five
+\emph{Lagrange points}: three collinear points $L_{1,2,3}$ on the line
+joining the primaries, which are saddle points of $-W$ and unstable, and
+the points $L_{4,5}$ forming equilateral triangles with the primaries.
+The points $L_{4,5}$ are \emph{maxima} of the effective potential energy
+$-W$, so without rotation they would be unstable. Nevertheless they are
+linearly stable for
+\begin{equation}
+  \mu<\tfrac12\Bigl(1-\sqrt{23/27}\Bigr)\approx0.0385 ,
+\end{equation}
+since the Coriolis force, which does not change the location of an
+equilibrium, can stabilize it: this is \emph{gyroscopic stabilization}.
+The Trojan asteroids of Jupiter move near $L_4$ and $L_5$ of the
+Sun--Jupiter system.
+
+For numerical work this is a typical gain from the rotating frame: the
+equations become autonomous with a constant of motion that is a convenient
+monitor of the integration error. The price is that the equations have the
+velocity-dependent terms $\mp2\dot y$, $\pm2\dot x$ and the singularities
+at both primaries.
+
+%---------------------------------------------------------------------
+\subsection{Remarks on the status of inertial frames}
+\label{sec:ni-remarks}
+
+The inertial forces can be detected without looking at any other body: a
+Foucault pendulum, a gyrocompass, or the concave surface of the water in a
+rotating bucket (Newton's bucket) reveal the rotation of the laboratory
+with respect to the inertial frames of Newtonian mechanics. This is why
+Newton introduced absolute space, and why the question of what in the world
+determines the inertial frames has been debated since (Berkeley, Mach,
+Einstein). In practice the frame of the distant stars is an excellent
+realization of an inertial frame, and the heliocentric frame is good
+for most purposes in the Solar System.
+
+In general relativity the situation is different: the role of
+inertial frames is played by locally freely falling frames, and the
+translational inertial force of Example~1 is part of the gravitational
+field. In classical mechanics, however, the distinction stands. The rule
+of this section is simple: Newton's equation holds in the inertial frame;
+in any other frame either add the four inertial forces
+\eqref{eq:ni-newton}, or, better, write the Lagrangian of the
+inertial observer in the coordinates of the moving frame
+\eqref{eq:ni-L} and let the formalism produce the equations.

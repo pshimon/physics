@@ -25,30 +25,6 @@ Situation has changed,  other physical models exist, e.g. quantum mechanics so
 the central part of theoretical physics. All main physical concepts emerged from
 it.
 
-Classical mechanics is based on three principles:
-\begin{description}
-  \item[ Absolute Time] 
-    Time is universal and global in classical mechanics. State of the system is
-    determined by positions and velocities at fixed time. Every particle
-    has its own coordinates however time is common. We can always measure
-    time  exactly and instantly without any influence on mechanical
-    systems. Time is continuous, discrete time would lead to finite
-    difference equations instead of differential ones. So dynamics would be
-    undefined, since one always can add periodical function to solution.
-\item [Instant Interaction] All interactions are instant i.e. depend on system
-    state at one fixed moment of time. It can be seen as action on a distance
-        or infinite velocity of signal propagation. In particular it means that
-        all accelerations and hence evolution is determined by one state (not
-        necessary initial one). It is possible to think that any interaction
-        takes small but finite period of time. This supposition will lead to
-        functional equations instead of differential ones.
-  \item [ Absolute Measurability]
-    We can find out and set up exact value of any variable at any time
-    instantly without disturbing the system in any way. In particular we
-    can set exactly positions and velocities which means among other things
-    that space is continuous.
-\end{description}
-
 Classical mechanics occupies a peculiar position among physical theories. It is,
 first, a complete and self-contained subject: a body of concepts, equations, and
 results describing the motion of bodies under forces, valid and useful on its own
@@ -67,48 +43,10 @@ at the scale of $\hbar$. In both cases, the classical theory is treated as a kno
 well-understood limit --- the solid ground from which the generalization departs
 and to which it must reduce.
 
-Classical mechanics is usually presented in one of two logical orders:
-\begin{description} 
-    \item[Newton first.] The postulates are equations of motion (together with
-        a catalogue of force laws and a statement about constraint reactions).
-        Lagrange's equations, the principle of least action and the Hamiltonian
-        formalism are \emph{derived}. This is the order of Goldstein
-        \cite{GoldsteinPooleSafko2000}, Arnold's \cite{Arnold1989} first
-        chapters, and most introductory courses. The strength of this approach
-        is that    every step has a physical referent. Students see where the
-        action comes from and, crucially, \emph{when it does not exist}.
-        Constraint reactions are computed, not suppressed. The nonholonomic and
-        dissipative cases are included without a change of philosophy. 
-    \item[Action first.] The postulate is Hamilton's principle, $\delta S=0$ with
-    $S=\int L\,dt$. Newton's equations are \emph{derived}, and conservation
-        laws follow from symmetries of $L$ via Noether's theorem. This is the
-        order of Landau and Lifshitz \cite{LandauLifshitz-1}, Lanczos
-        \cite{Lanczos1970} and many others. Symmetry becomes the organizing
-        principle: Noether's theorem explains energy, momentum and angular
-        momentum at once. Coordinate independence is manifest: $\delta S=0$
-        does not know what coordinates are. The road to field theory and
-        quantization is short. However the phrase ``least action'' invites
-        teleology. The student learns that dissipative systems are ``not
-        mechanics'' and that constraint reactions are an afterthought. Most
-        damagingly, the nonholonomic case produces a \emph{wrong answer} that
-        is indistinguishable, in form, from the right one.
-\end{description} 
-
-Both orders lead to the same equations for simple systems of point particles,
-so it is tempting to regard the choice as a matter of taste. It is not. The two
-roads are \emph{not} mutually inverse once we leave the simplest class of
-systems: the road from Newton to the action requires hypotheses (potential
-forces, ideal constraints) that the road back silently assumes. 
-
-In the language of chapter \ref{ch:rm}, the Newtonian laws are statements anchored
-in the real world: forces are measured, constraints are realized by hinges,
-rails and blades. The action is a construction of the ideal world: a functional
-whose extremals are, by design, trajectories. Both routes have their strengths
-and weaknesses.
 
 This chapter sets out the basic structure of the classical mechanics of point
 particles and of systems built from them. First come the equations of motion
-themselves ; then the different problems that one poses for these equations:
+themselves; then the different problems that one poses for these equations:
 initial-value, boundary-value, scattering and stability problems;  and only at
 the end the Lagrangian and Hamiltonian reformulations and the principle of
 stationary action. The order is deliberate. Newton's equations, supplemented by
@@ -117,36 +55,8 @@ physical input. The other formalisms  are ways of organising and exploiting
 that input. Their status should be judged by what they reproduce and what they
 make easy, and not by what they are declared to be.
 
-\section{Isolated Systems}
-\label{sec:bm-is}
-
-Studying physics we  draw a boundary around part of the world, call the inside
-the \emph{system} and everything else the \emph{environment}, and then specify
-what may cross the boundary. The names differ between fields, but the logic is
-the same. In mechanics an isolated body feels no net external force. Internal
-interactions can be arbitrarily complicated, yet the global quantities don't
-change. That is why isolation is so useful: it turns an intractable many-body
-problem into a few exact constraints. Isolation is an idealization, no real
-subsystem is perfectly isolated. In particular: gravity can't be shielded,
-thermal radiation always crosses any boundary. Even in deep space there is the
-cosmic microwave background. To observe a system, something must interact with
-it, so a perfectly isolated system is by definition unobservable.
-
-So "isolated" really means effectively isolated: the coupling is negligible on
-the timescale and at the precision that matters. The criterion is a comparison
-of timescales. If the observation time is much shorter than the time over which
-the environment changes the system's relevant variables, treating the system as
-isolated is a good approximation. If it is much longer, the system relaxes
-toward equilibrium with the environment, and the right description is a closed
-or open one. A coffee cup is isolated for a second and open for an hour.
-
-At the extreme, the only candidate for a truly isolated system is the universe
-as a whole, and even that is debatable. In general relativity, for instance,
-"isolated body" is defined through asymptotic flatness, which is itself an
-idealization.
-
-\section{Newtonian Mechanics:Equations of Motion}
-\label{sec:bm-eom}
+\section{Newtonian Equations}
+\label{sec:bm-neq}
 
 In Ideal world of classical mechanics space is three-dimensional  and euclidean
 $\mathbb{R}^3$ and time is one-dimensional $\mathbb{T}$. So universe of
@@ -154,7 +64,7 @@ classical mechanics is $\mathbb{T} \times \mathbb{R}^3$. To describe the
 evolution we need a (reference) \emph{frame} which is a choice of origin,
 orientation of axes and clock. 
 
-The main  question is comparatively simple : given a physical system and its
+The main  question is comparatively simple: given a physical system and its
 present condition, how does the system move?  The answer is expressed in terms
 of equations of motion. In Newtonian mechanics these equations relate the
 acceleration of a body to the forces acting on it.  Their apparent simplicity
@@ -162,10 +72,15 @@ should not obscure the structure of the subject.  An equation of motion is not,
 by itself, a complete mechanical problem.  One must also specify the system,
 the forces, the admissible motions, and the data that select a particular
 motion from the family of possible motions.  Much of mechanics consists in
-understanding these additional structures.
+understanding these additional structures. 
 
-Let us consider $N$ point particles with masses $m_a>0$ and positions
-$\bm r_a(t)\in\R^3$, $ t \in \T $, $a=1,\dots,N$ in  some frame.  
+In this chapter we explore the most basic mechanical problems in order
+to understand how the mathematical structures comprising the model emerge.
+Let us consider a system consisting of $N$ interacting point particles 
+with masses $m_a>0$ positions $\bm r_a(t)\in\R^3$ $t \in \T $ and velocities 
+$\bm v_a(t)=\dot{\bm r}_a(t)$ , $a=1,\dots,N$ in  some frame. 
+Let $ \bm r $ stand for $({\bm r}_1,\dots,{\bm r}_N)$ and
+$\bm v$ for $(\bm v_1,\dots,\bm v_N )$.
  Newton's laws can be formulated as follows.
 
 \subsection{Newton's First law (inertia)}
@@ -178,60 +93,91 @@ inertial frames it does not chose any specific one.
 Any inertial frame defines the class of inertial frames
 obtained by transformation:
 \begin{equation}
-    \label{galilei-trans}
+    \label{GT}
   t\to t+s,\qquad
-  \mathbf r\to R\,\mathbf r+\mathbf a+\mathbf V t ,
+  \mathbf r\to O \mathbf r+\mathbf r_0+\mathbf V t ,
 \end{equation}
-with $R$ a rotation, $\mathbf a$ a translation and $\mathbf V$ a constant
-velocity. The transformations~\eqref{galilei-trans}
+with $O$ a rotation, $\mathbf r_0$ a translation and $\mathbf V$ a constant
+velocity. The transformations~\eqref{GT}
 form the Galilei group, with $1+3+3+3=10$ parameters. It is the group
 behind the ten classical integrals.
 
 \subsection{Second law}
-In an inertial frame
+In an inertial frame 
 \begin{equation}
-  \label{newton-eq}
+  \label{NE}
   m_a\ddot{\bm r}_a
-  = {\bm F}_a({\bm r}_1,\dots,{\bm r}_N,\dot{\bm r}_1,\dots,\dot{\bm r}_N,t),
+    = {\bm F}_a(\bm r,\bm v,t,env),
   \qquad a=1,\dots,N .
+\end{equation}
+An argument $env$ in $\bm F_a$ describes the environment.
+It may include e.g. friction coefficient, external field intensities,\dots  
+ and will be omitted below.
+
+It is convenient to introduce momentum of the particle
+\begin{equation}
+   \label {P}
+   \bm p_a  =m_a\bm v_a \qquad a=1,\dots,N,
+\end{equation}
+so equations \eqref{NE} become
+\begin{equation}
+   \label {NE1}
+   \dot{\bm p}_a  = {\bm F}_a(\bm r,\bm v,t),
+  \qquad a=1,\dots,N. 
+\end{equation}
+Equation \eqref{NE1} presents Newton's second law in another form: momentum
+changes  due to action of force
+\footnote{ It is still second-order equation system}.
+Introducing momenta (or velocities) as an independent variable converts the
+second-order  Newton's equations  into a first-order system:
+\begin{equation}
+   \label {NE2}
+   \begin{split}
+       \dot{\bm r}_a &=\frac{1}{m_a} {\bm p}_a ,\\ 
+       \dot{\bm p}_a  &= {\bm F}_a(\bm r,\bm v,t)\qquad a=1,\dots,N.
+   \end{split}
 \end{equation}
 
 Three remarks on the logical structure are in order. First, the first law is
 not a special case of the second: it defines a frame in which the second law
-holds in the form~\eqref{newton-eq}. Second, equation~\eqref{newton-eq} has
+holds in the form~\eqref{NE}. Second, equation~\eqref{NE} has
 physical content only when the forces are given by an independent law
 (gravitation, Coulomb, Hooke, \dots); otherwise it merely defines~$\mathbf F$.
 Third, and most importantly, the essential statement of the second law concerns
 the \emph{argument list} of $\mathbf F_a$: accelerations are determined by the
 instantaneous positions and velocities (and the time), and not by
 accelerations, higher derivatives or the past history of the motion. This is
-the principle of determinacy: the \emph{state} of the system is 
-\[({\bm r}_1,\dots,{\bm r}_N,\dot{\bm r}_1,\dots,\dot{\bm r}_N), \]
+the principle of determinacy: the \emph{state} of the system at the moment 
+of time $t$ is 
+\begin{equation}
+   \label {ST}
+    z(t)=(\bm r(t),\bm v(t))
+\end{equation}
  and all of the future follows from it.
 
-Generally forces fall into four classes:
-\begin{description}
-    \item [potential forces] $\mathbf F=-\nabla U$;
-    \item [gyroscopic forces] $\mathbf F\cdot\mathbf v=0$ (e.g. the magnetic
-        force); 
-    \item [dissipative forces] $\mathbf F\cdot\mathbf v<0$;
-    \item [driving forces] depending explicitly on time.
-\end{description}
-Multiplying~\eqref{newton-eq} by $\dot{\mathbf r}_a$ and
-summing gives the energy balance
+The force acting upon a particle may be split  into an external part and the forces from the
+other particles, 
 \begin{equation}
-    \label{energy-balance}
+   \label {F}
+    \bm F_a(\bm r,\bm v,t)=\bm F_a^{\rm ext}(\bm r_a,\bm v_a,t)
+    +\sum_{b\ne a}\bm F_{ab}({\bm r}_a-{\bm r}_b,\bm v_a-\bm v_b)
+    \quad a,b=1\ldots N.
+\end{equation}
+$\bm F_{ab}$ depends only on differences due to galilean invariance.
+
+Multiplying~\eqref{NE} by $\dot{\mathbf r}_a$ and
+summing gives the energy balance
+\begin{equation*}
   \frac{d}{d t}\sum_a\tfrac12 m_a\dot{\mathbf r}_a^2
   =\sum_a\mathbf F_a\cdot\dot{\mathbf r}_a .
-\end{equation}
-If our system is isolated i.e. includes explicitly all 
-interacting particles, then galilean invariance puts some restrictions 
-on forces.
-Namely 
-\begin{equation*}
-     m_a \ddot {\bm r}_a=
-    {\bm F}_a({\bm r}_a-{\bm r}_b,\dot {\bm r}_a-\dot {\bm r}_b)\quad a,b=1\ldots N .
 \end{equation*}
+
+An important class of forces is potential  (or conservative) ones:
+\begin{equation}
+   \label {PF}
+    \bm F_a=-\pd {U(\bm r,t)} {\bm r_a}
+\end{equation}
+function $U$ in \eqref{PF} is called potential (or potential energy).
 
 \subsection{Third law (action and reaction)}
 The force on particle $a$ due to
@@ -242,15 +188,11 @@ The force on particle $a$ due to
 The third law is not universal. It fails for forces between moving charges
 if the momentum carried by the electromagnetic field is ignored.
 
-Split the force on particle $a$ into an external part and the forces from the
-other particles, 
-\[\mathbf F_a=\mathbf F_a^{\rm ext}+\sum_{b\ne a}\mathbf F_{ab}.\]
-Summing~\eqref{newton-eq} over $a$ and using the third law,
-\begin{equation}
-    \label{momentum-balance}
+Summing~\eqref{NE} over $a$ and using the third law,
+\begin{equation*}
   \dot{\mathbf P}=\mathbf F^{\rm ext},\qquad
-  \mathbf P=\sum_a m_a\dot{\mathbf r}_a=M\dot{\mathbf R},
-\end{equation}
+  \mathbf P=\sum_a m_a \bm v_a=M\dot{\mathbf R},
+\end{equation*}
 where $M=\sum m_a$ and $\mathbf R=M^{-1}\sum m_a\mathbf r_a$ is the centre of
 mass. If the strong form of the third law holds, then also
 $\dot{\mathbf L}=\sum_a\mathbf r_a\times\mathbf F_a^{\rm ext}$ for the total
@@ -258,197 +200,121 @@ angular momentum $\mathbf L=\sum m_a\mathbf r_a\times\dot{\mathbf r}_a$.
 
 For two particles with no external force, $\mathbf R$ moves uniformly, and
 the relative coordinate $\mathbf r=\mathbf r_1-\mathbf r_2$ obeys
-\begin{equation}
-    \label{reduced}
+\begin{equation*}
   \mu\,\ddot{\mathbf r}=\mathbf F(\mathbf r,\dot{\mathbf r}),\qquad
   \mu=\frac{m_1m_2}{m_1+m_2}.
-\end{equation}
+\end{equation*}
 A problem with six degrees of freedom has thus been reduced to a
 one-particle problem with three, by means of the conservation of total
 momentum; this is the first instance of the reduction by integrals discussed below.
 
-\subsection{Constraints}
+\section{Symmetry and integrals of motion}
+\label{sec:bm-sym}
 
-Some forces can not be set explicitly they appear as a result of constraints
-imposed on the system and should be figured out form the prescribed movement.
-\begin{equation}
-  \label {newton-eq-const}
-    m_a \ddot {\bm r}_a=
-    {\bm F}_a({\bm r}_1,\dots,{\bm r}_N,\dot{\bm r}_1,\dots,\dot{\bm r}_N,t) 
-    +{\bm R}_a \quad a,b=1\ldots n 
-\end{equation}
-These constraint forces ${\bm R}_a$ are result of collective action of 
-\emph{all constraints}. If a system consists of mass points connected by 
-rods, hinges, etc., then the need may arise to talk about the constraint force 
-of some particular constraint. However the concept of a constraint force for an 
-individual constraint is generally \emph{impossible to define}.
+The equations of motion often possess transformations that relate one solution
+to another.  Such transformations express regularities in the physical
+description.  They can simplify the equations, classify solutions, and lead to
+quantities that remain constant during motion.  It is useful, however, to
+distinguish a symmetry of the dynamics from an integral of motion: they are
+closely related, but they are not identical concepts.
 
-In the language of this book, a constraint is an \emph{ideal-world} object: the
-rigid rod is an idealization of a very stiff real rod etc.
-A holonomic constraint is the  equation of type
-\begin{equation}
-   \label {hol-const}
-    f({\bm r}_1,\dots,{\bm r}_N)=0, 
-\end{equation}
-which should be satisfied for all $t\in \T$\footnote{ Surely
-$k>1$ such constraints may be applied. So admissible positions
-comprise $3N-k$-dimensional manifold embedded in $\R^{3N}$.}. 
+\subsection{Integrals of motion}
 
-One can try to obtain  holonomic constraint \eqref{hol-const} as the limit
-$\kappa\to\infty$ of a stiff potential $V_\kappa=\tfrac12\kappa f^2$, but the 
-limit is delicate (see chapter \ref{ch:rm}).
+An \emph{integral of motion} (or first integral) is a function of the state and
+possibly time, that is constant along every solution of Newton equations
+\eqref{NE} in the region under consideration but is not identity for arbitrary 
+values of $\bm r$, $\dot {\bm r}$, and $\ddot {\bm r}$.
 
-If the initial position lies on the surface and the initial velocity is tangent
-to it, the motion converges to the  motion on the surface. If the
-initial velocity has a normal component, the normal motion is a fast
-oscillation with a conserved action, and the limiting motion on the surface is
-governed by the original Hamiltonian \emph{plus an extra potential} that
-depends on that action. Rubin and Ungar \cite{RubinUngar1957}proved this for
-codimension one; Takens \cite{Takens1980} treated the general case, under a
-non-resonance condition on the frequencies of the normal oscillations. When
-that condition fails (frequencies crossing along the surface), there may be no
-differential equation on the surface governing the limiting motion at all.
-Similarly, a nonholonomic constraint (not discussed here)  is the limit of a
-large viscous friction $-\mu\,(a_i\dot q^i)\,a^i$ as $\mu\to\infty$. 
-
-This is a clean illustration of the thesis that a theory is not a limit of
-another but a chart on it: the same rod, with the same symbol $f=0$, belongs to
-different physical charts depending on whether it is the limit of a stiff
-spring or the limit of a viscous friction. An ideal holonomic constraint is the
-limit of a very stiff force. Replace $f=0$ by the potential
-$U_\kappa=\tfrac12\kappa f^2$ and let $\kappa\to\infty$. Motion transverse to
-the constraint surface becomes an oscillation with frequency
-$\omega_\perp\propto\sqrt\kappa$, which is fast compared with the slow motion
-along the surface. In the limit the slow motion is constrained motion, but
-\emph{not} always the ideal-constraint motion: the transverse oscillation has
-an adiabatic invariant $I_\perp=E_\perp/\omega_\perp$ that is conserved along
-the motion, and the slow motion acquires an extra effective potential
-$\omega_\perp(q)\,I_\perp$, which depends on the energy stored in the
-transverse oscillation. van Kampen and Lodder \cite{KampenLodder1984} gave 
-clear physical picture. The ideal-constraint equations are recovered when
-$I_\perp=0$. In real constraints, transverse vibrations are damped by internal
-friction, which is why the ideal-constraint model works so well in practice;
-but it is an additional physical input rather than a mathematical consequence
-of the stiff-force model.
-We return to constraints in subsequent chapters.
-\subsection{Configuration Space}
-
-The configuration space of a mechanical system comprising $N$ particles is 
-\[   
- \underbrace{\mathbb R^3\times\mathbb R^3
- \times\cdots\times\mathbb R^3}_{N\ \text{times}}. 
-\]
-which is naturally isomorphic (as vector space, topological space, and smooth manifold) to
-\begin{equation}
-   \label {flat-Q}
-   Q=\mathbb R^{3N}.
-\end{equation}
-
-However this isomorphism hides the important difference ---
-the \(3N\) coordinates are not just arbitrary coordinates. They come in \(N\)
-distinguished groups of three\footnote{This distinction becomes particularly important in configuration-space
-formulations of  quantum mechanics. For identical particles one should identify
-configurations related by a permutation,
-so the physical configuration space is more properly
-\[ Q_{\rm identical} = (\mathbb R^3)^N/S_N. \]}.
-
-Rotations illustrate the difference:
-Suppose we rotate physical space by
-\[ R\in SO(3). \]
-For \(N\) particles, the same physical rotation acts on every particle:
-\[
-    (\mathbf r_1,\ldots,\mathbf r_N) \longrightarrow (R\mathbf r_1,\ldots,R\mathbf r_N). 
-\]
-Thus the physical rotation group is represented as
-$ SO(3)\subset SO(3N)$, with the action
-\[ R\mapsto 
-\begin{pmatrix} R&0&\cdots&0\\ 
-0&R&\cdots&0\\ 
-\vdots&\vdots&\ddots&\vdots\\
-0&0&\cdots&R 
-\end{pmatrix}. 
-\]
-
-Natural rotation group of configuration space \eqref{flat-Q} is \(SO(3N)\). But
-a general element of \(SO(3N)\) can mix coordinates belonging to different
-particles, such a transformation is generally not a rotation of physical
-three-dimensional space.
-
-
-Flat configuration space  come with a price. Let us look at simple example.
-The two-dimensional isotropic harmonic oscillator and two identical, spatially
-distant, non-interacting one-dimensional oscillators have exactly the same
-configuration space, $\mathbb{R}^2$, and, once the two one-dimensional
-coordinates are laid side by side, exactly the same EOM. This
-coincidence might seem to threaten the idea that configuration space carries
-direct physical meaning: if we cannot distinguish ``one
-particle moving in a plane'' from ``two particles moving on separate, distant
-lines,'' in what sense does configuration space represent physical positions at
-all? 
-
-Additional data is needed to tell the two systems
-apart: 
-\begin{enumerate}
-   \item an embedding of $Q$ into physical space together with the action of
-the spatial isometry group, which is geometrically realized in one case and
-merely accidental in the other;
-   \item statistics and particle-content data,
-which matter only when exchange effects are actually observable;
-   \item the
-algebra of interactions that locality in physical space picks out as natural,
-which governs how each system couples to a generic environment.
-\end{enumerate}
-Configuration space, taken on its own, is best understood as a
-representation-dependent bookkeeping device rather than a self-standing arena
-of physical positions: its physical reading requires further data as an
-independent postulate, not something read off the space itself.
-
-That said we shell describe the collection all positions of $N$  unconstrained particles in
-three-dimensional space as a point in configuration space 
+For a conservative particle in a time-independent potential,
 \begin{equation*}
-    q=(q_1,\ldots,q_n)\in Q=\R^{3N},\qquad n=3N,
+  m\ddot{\mathbf r}=-\boldsymbol\nabla U(\mathbf r),
 \end{equation*}
-and write the equations~\eqref{newton-eq} schematically as
-\begin{equation}
-  M\ddot q=F(q,\dot q,t),
-  \label{newton-q}
-\end{equation}
-where $M$ is the constant (positive diagonal) mass matrix
-\footnote{ Since we do not consider constraints in this chapter,
-this is merely simplification of notation.}.
-A mechanical state at a given time is not specified by position alone: in
-general it consists of position and velocity,
+the energy
 \begin{equation*}
-  z=(q,v),\qquad v=\dot q.
+  E=\frac{1}{2}m\dot{\mathbf r}^2+U(\mathbf r)
 \end{equation*}
-Introducing velocity as an independent variable converts the second-order
-equations into a first-order system:
-\begin{equation}
-  \dot q=v,
-  \qquad
-  \dot v=M^{-1}F(q,v,t).
-  \label{first-order-state}
-\end{equation}
-This is a change of mathematical description, not an enlargement of the
-physical system.  The velocity is already part of the instantaneous state
-required to determine the subsequent motion.  The pair $(q,v)$ is a point in
-the tangent bundle $TQ$; if the equations depend explicitly on time, it is
-often useful to regard time as an additional independent variable and work with
-a time-dependent evolution on $TQ$.
+is an integral of motion, since
+\begin{equation*}
+  \frac{dE}{dt}
+  =\dot{\mathbf r}\cdot
+    \bigl(m\ddot{\mathbf r}+\boldsymbol\nabla U\bigr)=0.
+\end{equation*}
+For a central force, $\mathbf F=f(r)\widehat{\mathbf r}$, the angular momentum
+\begin{equation*}
+  \mathbf L=\mathbf r\times m\dot{\mathbf r}
+\end{equation*}
+is also conserved because
+\begin{equation*}
+  \dot{\mathbf L}=\mathbf r\times\mathbf F=0.
+\end{equation*}
+These calculations exhibit conservation directly from Newton's equations.
 
-The conversion to first-order form is important conceptually.  It makes clear
-what data must be prescribed at an instant and provides the natural setting for
-discussing evolution, stability, and phase-space trajectories.  It also shows
-why a position-space curve by itself is not always a complete description of a
-mechanical state: the same configuration can be traversed with different
-velocities and can therefore have different futures.
+A constant of motion can reduce the effective number of independent variables.
+For example, conservation of angular momentum confines a central-force orbit to
+a plane (unless the angular momentum vanishes), and conservation of energy
+reduces the radial equation to a first-order equation.  Such reductions are
+among the most useful practical consequences of integrals of motion.
 
-Forces may depend on the state in ways that make the equations more complicated
-than \eqref{newton-q}.  There may be constraints, discontinuities,
-impacts, changing particle numbers, or internal degrees of freedom.  The simple
-form above describes smooth motion on a fixed-dimensional configuration space.
-It is a fundamental starting point, but not a universal model of every process
-that is traditionally called mechanical.
+\subsection{Symmetry as a transformation of solutions}
+
+A transformation is a symmetry of a dynamical system if it maps solutions into
+solutions, with the appropriate transformation of time and any external data.
+For example, if a system of particles interacts through a potential depending
+only on relative positions, a common spatial translation
+\begin{equation*}
+  \mathbf r_a\longmapsto\mathbf r_a+\boldsymbol\epsilon
+\end{equation*}
+leaves the equations unchanged.  A common rotation also leaves them unchanged
+if the interaction is rotationally invariant.  If the equations have no
+explicit time dependence, a shift of the time origin is a symmetry.
+
+The meaning of symmetry must be stated with respect to the object being
+transformed.  A transformation may be a symmetry of the equations but not of a
+particular solution: a translated solution is generally a different solution.
+A particular solution can have a smaller symmetry group than the equations.
+Likewise, changing coordinates can alter the appearance of the equations
+without changing the physical content.  The latter is a change of description;
+a symmetry is a transformation that preserves the relevant dynamical structure.
+
+\subsection{Conservation laws associated with familiar symmetries}
+
+For an isolated system of particles with translation-invariant interactions,
+total momentum is conserved.  For a rotationally invariant system, total
+angular momentum is conserved.  For a time-independent conservative system,
+energy is conserved.  These familiar correspondences are instances of a general
+relation between continuous symmetries and conservation laws.  In a Lagrangian
+formulation the relation is expressed by Noether's theorem, but its basic
+content is already visible in Newtonian mechanics through direct
+differentiation.
+
+The correspondence should not be turned into an unqualified identity between
+every symmetry and every integral.  Some integrals arise from special
+solvability properties or from hidden symmetries that are not obvious
+transformations of ordinary space and time.  Conversely, a symmetry can act on
+variables or parameters in ways that do not immediately produce a new
+independent constant of motion.  The precise statement depends on the dynamical
+formulation and on the class of transformations admitted.
+
+It is also important to distinguish a conservation law from an equation of
+motion.  Conservation of energy alone does not usually determine a trajectory.
+It restricts the motion to a surface in state space, but additional information
+is needed to select a particular orbit.  For a one-dimensional autonomous
+system, energy conservation may reduce the dynamics to a quadrature; for a
+system with many degrees of freedom it is generally only one restriction among
+several.
+
+\subsection{Integrability}
+
+The number of independent integrals, relative to the number of degrees of
+freedom, is the measure of how completely a system can be solved. A system with
+$n$ degrees of freedom is called \emph{(Liouville) integrable} if it has $n$
+independent integrals in involution. Then the
+motion can be found by quadratures, bounded motion takes place on invariant
+tori and is quasi-periodic. The central-force problem is integrable with
+$E$ and $L$ (in the plane, $n=2$). The Kepler problem, the oscillator and
+a few more cases are exceptional. For generic systems the integrals other
+than the energy are absent, and the generic motion is more complicated than
+quasi-periodic.
 
 \section{Mechanical problems}
 \label{sec:bm-mp}
@@ -462,17 +328,12 @@ determines what counts as a solution and which methods are appropriate.
 \subsection{The initial-value problem}
 
 The standard predictive problem in Newtonian mechanics is the initial-value
-problem (IVP).  At a chosen time $t_0$ one gives the position and velocity,
-\begin{equation}
-  q(t_0)=q_0,\qquad \dot q(t_0)=v_0,
-  \label{initial-data}
-\end{equation}
-and asks for the motion at later (and, where possible, earlier) times.  In
-first-order form, with $z=(q,v)$, this reads
-\begin{equation}
+problem (IVP).  At a chosen time $t_0$ one gives the positions and velocities 
+(or momenta),so that state \eqref{ST} is fixed $z(t_0)=z_0$,
+and asks for the motion at later (and, where possible, earlier) times.
+\begin{equation*}
   \dot z=f(z,t),\qquad z(t_0)=z_0.
-  \label{ivp}
-\end{equation}
+\end{equation*}
 
 Under standard regularity assumptions \footnote{Mathematics of  Cauchy problem
 one can find in e.g. \cite{Arnold1992}. }---for example, continuity in time and
@@ -482,13 +343,14 @@ classical mechanics.  The qualifications matter: a solution can cease to exist
 after a finite time, become unbounded, reach a singularity of the force law, or
 encounter an event such as a collision at which the original smooth equations
 no longer specify what happens next. Smoothness may be violated in physically
-important cases, anyway functions $q_j(t)$ should be continuous, $v_j(t)$  may 
+important cases, anyway functions ${\bm r}_a(t)$ should be continuous, 
+$\dot {\bm r}_a(t)$  may 
 have finite jumps as a results of strong force acting for very
 short time (e.g. elastic collision).
 
 Note that initial conditions have nothing to do with causality. Causality makes
 sense in Real world only, in Ideal world we are free to set final conditions or
-fix $(q,v)(t_1)$ for some intermediate time $t_1$. 
+fix $z(t_1)$ for some intermediate time $t_1$. 
 
 If the solution exists uniquely for a time interval, the initial state
 determines the subsequent state.  For an autonomous system, this defines a flow
@@ -726,51 +588,6 @@ has no mechanism for removing the energy of a perturbation.  A damped
 oscillator can be asymptotically stable, whereas an undamped oscillator is
 stable but not asymptotically stable.
 
-One must also distinguish stability of an equilibrium from stability of a
-particular trajectory.  Periodic orbits, for example, can be stable or unstable
-with respect to nearby trajectories.  In systems with many degrees of freedom,
-the long-time sensitivity to initial conditions can be highly nontrivial.  Thus
-stability is a property of the dynamics in a neighborhood of a state or
-trajectory, not simply a label attached to the force law.
-
-\paragraph{Stability without a minimum of the potential.}
-A minimum of $U$ is sufficient for stability, not necessary. Three standard
-mechanisms stabilise an equilibrium where $U$ has no minimum.
-
-\emph{Gyroscopic stabilisation.} In a Penning trap the electrostatic
-potential $U=\tfrac{m\omega_z^2}{4}(2z^2-x^2-y^2)$ is a saddle: the motion is
-confined along $z$ and repelled radially. A magnetic field along $z$, with
-cyclotron frequency $\omega_c=eB/mc$, adds a force that does no work. In the
-plane, with $\zeta=x+iy$, one has $\ddot\zeta=\tfrac12\omega_z^2\zeta
--i\omega_c\dot\zeta$; the substitution $\zeta\propto e^{i\Omega t}$ gives
-$\Omega^2+\omega_c\Omega+\tfrac12\omega_z^2=0$, whose roots are real, so the
-motion stays bounded, iff $\omega_c^2>2\omega_z^2$. The same mechanism, with
-the Coriolis force in the rotating frame, makes the triangular Lagrange
-points of the restricted three-body problem stable if the smaller mass
-fraction is below $\tfrac12(1-\sqrt{23/27})\approx0.0385$, although the
-effective potential has a maximum there.
-
-\emph{Stabilisation by rapid oscillations (Kapitza).} Let the pivot of a
-pendulum of length $l$ oscillate vertically, $a\cos\gamma t$, with $a\ll l$
-and $\gamma\gg\sqrt{g/l}$. Averaging over the fast motion leads to the
-effective potential
-\begin{equation}\label{eq:kapitza}
-  U_{\rm eff}(\phi)=-mgl\cos\phi+\frac{ma^2\gamma^2}{4}\sin^2\phi ,
-\end{equation}
-where $\phi$ is measured from the downward vertical. The inverted position
-$\phi=\pi$ becomes a minimum, hence stable, if $a^2\gamma^2>2gl$.
-
-\emph{Stability of orbits.} A circular orbit of radius $r_0$ in a central
-field is a one-dimensional equilibrium of the effective potential
-$U_{\rm eff}=U(r)+L^2/2\mu r^2$ and is stable if $U_{\rm eff}''(r_0)>0$,
-i.e.\ if $U''(r_0)+3U'(r_0)/r_0>0$. For a power law $U=\kappa r^s$ this reads
-$\kappa s(s+2)>0$; for attractive potentials ($\kappa<0$) this means $-2<s<0$,
-so that stable circular orbits exist for a force falling off more slowly than
-$r^{-3}$. For periodic (rather than equilibrium) motion the corresponding
-test is the Floquet analysis: the orbit is linearly stable when the
-eigenvalues (multipliers) of the monodromy matrix lie on the unit circle.
-Parametric resonance occurs where they leave it.
-
 \subsection{Other kinds of mechanical questions}
 
 The same equations can support several further problem types.  A periodic-orbit
@@ -785,424 +602,440 @@ center-of-mass and relative motion, or the emergence of effective variables.
 These are not different versions of one universal boundary condition.  They are
 distinct questions built on a common dynamical description.
 
-\section{Symmetry and integrals of motion}
-\label{sec:bm-sym}
 
-The equations of motion often possess transformations that relate one solution
-to another.  Such transformations express regularities in the physical
-description.  They can simplify the equations, classify solutions, and lead to
-quantities that remain constant during motion.  It is useful, however, to
-distinguish a symmetry of the dynamics from an integral of motion: they are
-closely related, but they are not identical concepts.
-
-\subsection{Integrals of motion}
-
-An \emph{integral of motion} (or first integral) is a function of the state and
-possibly time,
+\section{Lagrangian, Hamiltonian and Action}
+\label{sec:bm-lha}
+\subsection{Lagrangian}
+If we allow only potential forces \eqref{PF} 
+Newton's equations \eqref{NE1} take the form  
 \begin{equation}
-  I=I(q,\dot q,t),
+   \label {NEP}
+    \dot{\bm p}_a + \pd {U(\bm r,t)}{\bm r_a}=0
+  \qquad a=1,\dots,N. 
 \end{equation}
-that is constant along every solution in the region under consideration.  Its
-defining condition is
+These equations of motion \eqref{NEP} can be written as 
 \begin{equation}
-  \frac{dI}{dt}
-  =\frac{\partial I}{\partial t}
-   +\frac{\partial I}{\partial q^i}\dot q^i
-   +\frac{\partial I}{\partial \dot q^i}\ddot q^i
-  =0
-  \label{eq:first-integral-condition}
-\end{equation}
-whenever the equations of motion hold.  Repeated indices are summed.  The
-condition is an identity on the dynamical evolution, not necessarily an
-identity for arbitrary values of $q$, $\dot q$, and $\ddot q$.
-
-For a conservative particle in a time-independent potential,
-\begin{equation}
-  m\ddot{\mathbf r}=-\boldsymbol\nabla V(\mathbf r),
-\end{equation}
-the energy
-\begin{equation}
-  E=\frac{1}{2}m\dot{\mathbf r}^{\,2}+V(\mathbf r)
-  \label{eq:mechanical-energy}
-\end{equation}
-is an integral of motion, since
-\begin{equation}
-  \frac{dE}{dt}
-  =\dot{\mathbf r}\cdot
-    \bigl(m\ddot{\mathbf r}+\boldsymbol\nabla V\bigr)=0.
-\end{equation}
-For a central force, $\mathbf F=f(r)\widehat{\mathbf r}$, the angular momentum
-\begin{equation}
-  \mathbf L=\mathbf r\times m\dot{\mathbf r}
-  \label{eq:angular-momentum}
-\end{equation}
-is also conserved because
-\begin{equation}
-  \dot{\mathbf L}=\mathbf r\times\mathbf F=0.
-\end{equation}
-These calculations exhibit conservation directly from Newton's equations; no
-variational formulation is required.
-
-A constant of motion can reduce the effective number of independent variables.
-For example, conservation of angular momentum confines a central-force orbit to
-a plane (unless the angular momentum vanishes), and conservation of energy
-reduces the radial equation to a first-order equation.  Such reductions are
-among the most useful practical consequences of integrals of motion.
-
-\subsection{Symmetry as a transformation of solutions}
-
-A transformation is a symmetry of a dynamical system if it maps solutions into
-solutions, with the appropriate transformation of time and any external data.
-For example, if a system of particles interacts through a potential depending
-only on relative positions, a common spatial translation
-\begin{equation}
-  \mathbf r_a\longmapsto\mathbf r_a+\boldsymbol\epsilon
-  \label{translation-symmetry}
-\end{equation}
-leaves the equations unchanged.  A common rotation also leaves them unchanged
-if the interaction is rotationally invariant.  If the equations have no
-explicit time dependence, a shift of the time origin is a symmetry.
-
-The meaning of symmetry must be stated with respect to the object being
-transformed.  A transformation may be a symmetry of the equations but not of a
-particular solution: a translated solution is generally a different solution.
-A particular solution can have a smaller symmetry group than the equations.
-Likewise, changing coordinates can alter the appearance of the equations
-without changing the physical content.  The latter is a change of description;
-a symmetry is a transformation that preserves the relevant dynamical structure.
-
-Newtonian mechanics also admits Galilean transformations between inertial
-frames.  For a constant boost velocity $\mathbf u$,
-\begin{equation}
-  \mathbf r'_a(t)=\mathbf r_a(t)-\mathbf u t,
-  \qquad t'=t,
-  \label{galilean-boost}
-\end{equation}
-all accelerations are unchanged.  Hence equations whose forces depend on
-relative positions and velocities in a Galilean-compatible way retain their
-form.  A common translation and a Galilean boost are different transformations:
-the former shifts all positions by a constant, while the latter changes the
-inertial frame and shifts velocities by a constant.
-
-\subsection{Conservation laws associated with familiar symmetries}
-
-For an isolated system of particles with translation-invariant interactions,
-total momentum is conserved.  For a rotationally invariant system, total
-angular momentum is conserved.  For a time-independent conservative system,
-energy is conserved.  These familiar correspondences are instances of a general
-relation between continuous symmetries and conservation laws.  In a Lagrangian
-formulation the relation is expressed by Noether's theorem, but its basic
-content is already visible in Newtonian mechanics through direct
-differentiation.
-
-The correspondence should not be turned into an unqualified identity between
-every symmetry and every integral.  Some integrals arise from special
-solvability properties or from hidden symmetries that are not obvious
-transformations of ordinary space and time.  Conversely, a symmetry can act on
-variables or parameters in ways that do not immediately produce a new
-independent constant of motion.  The precise statement depends on the dynamical
-formulation and on the class of transformations admitted.
-
-It is also important to distinguish a conservation law from an equation of
-motion.  Conservation of energy alone does not usually determine a trajectory.
-It restricts the motion to a surface in state space, but additional information
-is needed to select a particular orbit.  For a one-dimensional autonomous
-system, energy conservation may reduce the dynamics to a quadrature; for a
-system with many degrees of freedom it is generally only one restriction among
-several.
-
-\subsection{Integrability}
-
-The number of independent integrals, relative to the number of degrees of
-freedom, is the measure of how completely a system can be solved. A system with
-$n$ degrees of freedom is called \emph{(Liouville) integrable} if it has $n$
-independent integrals in involution. Then the
-motion can be found by quadratures, bounded motion takes place on invariant
-tori and is quasi-periodic. The central-force problem is integrable with
-$E$ and $L$ (in the plane, $n=2$). The Kepler problem, the oscillator and
-a few more cases are exceptional. For generic systems the integrals other
-than the energy are absent, and the generic motion is more complicated than
-quasi-periodic.
-
-
-\section{Lagrangian Mechanics}
-\label{sec:bm-lag}
-
-If we allow only potential forces i.e. 
-\begin{equation}
-  \label {pot-force}
-        F_j =-\frac{\partial U(q,t)}{\partial q_j} \quad j=1\ldots n
-\end{equation}
-Newton's equations \eqref{newton-q} take the form
-\begin{equation}
-   \label {nep}
-    M \ddot q=-\pd U q
-\end{equation}
-These equations of motion \eqref{nep}) can be written as 
-\begin{equation}
-   \label {lagr-eq}
-    \frac{d}{dt} \frac{\partial L(q,\dot q,t)}{\partial \dot q_j}= 
-    \frac{\partial L(q,\dot q,t)}{\partial q_j} \quad j=1,\dots,n
+   \label {EL-NAT}
+    \frac{d}{dt} \frac{\partial \la(\bm r,\bm v,t)}{\partial \bm v_a}- 
+    \frac{\partial \la(\bm r,\bm v,t)}{\partial {\bm r}_a}=0 \quad a=1,\dots,N ,
 \end{equation} 
 where 
 \begin{equation}
-  \label{lagr-nat}
-        L(q,\dot q,t)=\Sigma_1^n \frac{m_j}{2} {\dot q_j}^2-U(q,t) 
+  \label{L-NAT}
+        \la(\bm r,\bm v,t)=\Sigma_1^N \frac{m_a}{2} {\bm v_a}^2-U(\bm r,t) 
 \end{equation}
-Function $L(q,\dot q,t)$ is called Lagrangian, quantities 
-\[ p_j= \frac{\partial L(q,\dot q,t)}{\partial \dot q_j}
-=m_j \dot q_j \] 
-are called momenta. 
-We can write the equations \eqref{lagr-eq} in more symmetrical way:
+Function $\la(\bm r,\bm v,t)$ is called Lagrangian.
+
+\subsection{Hamiltonian}
+Similarly equations \eqref{NE2} with potential force may be written as
+($\bm p=(\bm p_1,\dots,\bm p_N)$):
 \begin{equation}
-   \label {ham-eq}
+   \label {HE-NAT}
    \begin{split}
-       \dot q_j &=\frac{\partial H(q,p,t)}{\partial p_j}  \\ 
-        \dot p_j&= -\frac{\partial H(q,p,t)}{\partial  q_j}\quad j=1\ldots n    
+       \dot {\bm r}_a &=\frac{\partial \ha(\bm r,\bm p,t)}{\partial{\bm p}_a}\\ 
+        \dot {\bm p}_a&= -\frac{\partial \ha(\bm r,\bm p,t)}{\partial{\bm r}_a}
+        \quad a=1\ldots N   
    \end{split}
 \end{equation}
 where 
 \begin{equation}
-    \label{ham-nat}
-    H(q,p,t)=\Sigma_1^n \frac{1}{2 m_j} {p_j}^2 +U(q,t) 
+    \label{H-NAT}
+    \ha(\bm r,\bm p,t)=\Sigma_1^N \frac{1}{2 m_a} {{\bm p}_a}^2 +U(\bm r,t) 
 \end{equation}
-Note that functions $L$ (Lagrangian) and $H$ (Hamiltonian) are connected by Legendre transform:
+Note that functions $\la$ (Lagrangian) and $\ha$ (Hamiltonian) are connected by
+Legendre transform:
 \begin{equation}
-        \label {lagr-ham}
-        L(q,v,t)=\Sigma_1^n  p_j v_j -H(q,p,t)|_{p_j=m_j v_j}\quad j=1\ldots n 
+        \label {L-H}
+        \la(\bm r,\bm v,t)=\Sigma_1^N  \bm p_a \cdot \bm v_a 
+        -\ha(\bm r,\bm p,t)|_{p_a=m_a v_a}\quad a=1\ldots N 
 \end{equation}
+Function 
+\begin{equation}
+   \label {EK}
+   E_K=\Sigma_1^N \frac{1}{2 m_a} {{\bm p}_a}^2
+    =\Sigma_1^N \frac{m_a}{2} {\bm v_a}^2
+\end{equation}
+which appears in \eqref{L-NAT} and \eqref{H-NAT} is called kinetic energy.
 
+\subsection{Action}
 \begin{definition}
         The equation
-        \[\frac{d}{d t}(\frac{\partial L}{\partial \dot q_j})-\frac{\partial L}{\partial  q_j}=0 \]
-        is called the Euler-Lagrange equation for the functional
-        \[S=\int_{t_1}^{t_2} L(q,\dot q,t) dt \]
+        \[\frac{d}{d t}(\frac{\partial L}{\partial \dot q_j})
+        -\frac{\partial L}{\partial  q_j}=0 \]
+        is called the Euler-Lagrange equation for the functional 
+        \[\ac=\int_{t_1}^{t_2} L(q,\dot q,t) dt \]
+        which is called action.
 \end{definition}
-Let \( \gamma= \bm r(t) \quad t_1 \le t \le t_2 \) be a curve  in  $\mathbb{R} \times \mathbb{R}^n$ and 
-$L: \mathbb{R}^n \times \mathbb{R}^n \times \mathbb{R}\rightarrow \mathbb{R}$ a function of $2 n +1$
-variables, then
+Let \( \gamma= q(t) \quad t_1 \le t \le t_2 \) be a curve  in  $\mathbb{R} i
+\times \mathbb{R}^n$ and $L: \mathbb{R}^n \times \mathbb{R}^n \times 
+\mathbb{R}\rightarrow \mathbb{R}$ a function of $2 n +1$ variables, then
 \begin{theorem}
-    The curve $\gamma$ is an extremal of the functional \[S=\int_{t_1}^{t_2} L( r,\dot  r,t) dt \]
-        on the space of curves joining $(t_1, r_1)$ and $(t_2, r_2)$, if and only if the Euler-
-Lagrange equation is satisfied along $\gamma$.
+    The curve $\gamma$ is an extremal of the functional 
+    \[\ac=\int_{t_1}^{t_2} L( q,\dot  q,t) dt \]
+     on the space of curves joining $(t_1, r_1)$ and $(t_2, r_2)$, 
+     if and only if the Euler-Lagrange equation is satisfied along $\gamma$.
 \end{theorem}
 This is a system of n second-order equations, and the solution depends on
-$2 n$ arbitrary constants. The $2 n$ conditions $r(t_1) =  r_1$ and $r(t_2) = r_2$ are used
-for finding them.
-Two important remarks:
-\begin{enumerate}
-        \item There may be many extremals connecting two
+$2 n$ arbitrary constants. The $2 n$ conditions $q(t_1) =  q_1$ and 
+$q(t_2) = q_2$ are used for finding them.
+\begin{remark}
+    There may be many extremals connecting two
 given points or none at all.
-\item The condition for a curve  to be an extremal of a functional does not depend
+\end{remark}
+\begin{remark}
+ The condition for a curve  to be an extremal of a functional does not depend
 on the choice of coordinate system. This paves way to geometrisation of mechanics.
+\end{remark}
+
+It is easy to see that equation of motion (\ref{EL-NAT}) are actually
+Euler-Lagrange equations for lagrangian \eqref{L-NAT}. So we have  Hamilton's
+principle of least action. Note also that first-order equations of motion 
+\eqref{HE-NAT} are completely defined by one function \eqref{H-NAT}.
+The fact that full system of equations of motion may be determined by
+one function is extremely important, we shall consider it in details in
+subsequent chapters.
+
+
+\section{Constraints}
+\label{sec:bm-cs}
+Some forces can not be set explicitly, they appear as a result of constraints
+imposed on the system and should be figured out form the prescribed movement. 
+Let us consider one particle in external field, constrained to stay on
+some surface $f(\bm r)=0$. 
+\begin{equation}
+  \label {NEC}
+    m \ddot {\bm r}={\bm F}(\bm r,t)+\bm F^c
+\end{equation}
+Here $\bm F$ is external force and $\bm f^c$ is additional unknown force which restricts movements to surface. 
+A simple pendulum provides a useful illustration.  A point mass $m$ is attached to a massless rigid rod of length $\ell$, with a fixed pivot. Constraint is $f=\tfrac12(\bm r^2-\ell^2)$,
+and motion is restricted to sphere $S^2\in \R^3$.
+In the language of this book, a constraint is an \emph{ideal-world} object: the massless
+rigid rod is an idealization of a very stiff and light real rod.
+
+\subsection{Constraints as Limit }
+One can consider   constraint $f(\bm r)=0$ as the limit
+$\kappa\to\infty$ of a stiff potential
+\begin{equation}
+   \label {ST-POT}
+   \begin{split}
+       V_\kappa&=\tfrac12\kappa f^2,\\
+       \bm F^c &=-\pd{V_\kappa}{\bm r},
+   \end{split}
+\end{equation}
+but the 
+limit is delicate (see chapter \ref{ch:rm}).
+
+If the initial position lies on the surface and the initial velocity is tangent
+to it, the motion converges to the  motion on the surface. If the
+initial velocity has a normal component, the normal motion is a fast
+oscillation with a conserved action, and the limiting motion on the surface is
+governed by the original Hamiltonian \emph{plus an extra potential} that
+depends on that action. Rubin and Ungar \cite{RubinUngar1957}proved this for
+codimension one; Takens \cite{Takens1980} treated the general case, under a
+non-resonance condition on the frequencies of the normal oscillations. When
+that condition fails (frequencies crossing along the surface), there may be no
+differential equation on the surface governing the limiting motion at all.
+Similarly, a nonholonomic constraint (not discussed here)  is the limit of a
+large viscous friction. 
+
+This is a clean illustration of the thesis that a theory is not a limit of
+another but a chart on it: the same rod, with the same symbol $f=0$, belongs to
+different physical charts depending on whether it is the limit of a stiff
+spring or the limit of a viscous friction. An ideal holonomic constraint is the
+limit of a very stiff force. Replace $f=0$ by the potential
+$U_\kappa=\tfrac12\kappa f^2$ and let $\kappa\to\infty$. Motion transverse to
+the constraint surface becomes an oscillation with frequency
+$\omega_\perp\propto\sqrt\kappa$, which is fast compared with the slow motion
+along the surface. In the limit the slow motion is constrained motion, but
+\emph{not} always the ideal-constraint motion: the transverse oscillation has
+an adiabatic invariant $I_\perp=E_\perp/\omega_\perp$ that is conserved along
+the motion, and the slow motion acquires an extra effective potential
+$\omega_\perp(q)\,I_\perp$, which depends on the energy stored in the
+transverse oscillation. van Kampen and Lodder \cite{KampenLodder1984} gave 
+clear physical picture. The ideal-constraint equations are recovered when
+$I_\perp=0$. In real constraints, transverse vibrations are damped by internal
+friction, which is why the ideal-constraint model works so well in practice;
+but it is an additional physical input rather than a mathematical consequence
+of the stiff-force model.
+
+\subsection{d'Alembert's principle}
+For a particle constrained to a smooth surface, the reaction is normal to the
+surface in the ideal frictionless case. So $\bm F^c$ \eqref{NEC} should be
+proportional to gradient of constraint:
+\begin{equation}
+   \label {dA}
+    \bm F^c=\lambda \pd f{\bm r}
+\end{equation}
+Note that adding force \eqref{dA} is equivalent to adding additional term to
+Lagrangian:
+\begin{equation}
+   \label {LM}
+   \la \rightarrow \la +\lambda f
+\end{equation}
+
+ Equations \eqref{NEC} and \eqref{dA} must be solved together with the
+ constraints and their differentiated forms. The multipliers can then be
+ interpreted in terms of tensions, normal forces, or other mechanical
+ reactions. In case of pendulum we get:
+\begin{equation}
+   \label {PND}
+    \bm F^c=-\frac{m(\dot{\bm r}^2+\bm g\cdot\bm r)}{\ell^2} \bm r
+\end{equation}
+
+\subsection{Independent Coordinates}
+If we are not interested in reaction forces, we describe point on constraint
+surface by internal coordinates $q_i$, such that constraints become identities.
+In case of pendulum these are angles:
+\[\bm r=(\ell \sin \theta \cos \phi, \ell \sin \theta \sin \phi
+,\ell \cos \theta)\].
+Transformation of Newton's equations is rather cumbersome, here is one of the
+advantages of Lagrange formulation. Since for trajectory being being an
+extremal of action is geometric property it does not depend on choice of
+coordinates. So Euler-Lagrange equations may be written in arbitrary
+coordinates:
+\begin{equation}
+   \label {EL}
+    \frac{d}{dt} \frac{\partial L(q,\dot q,t)}{\partial \dot q_j}= 
+    \frac{\partial L(q,\dot q,t)}{\partial q_j} \quad j=1,\dots,n.
+\end{equation} 
+and we need only to transform $\la$.
+\[ U(\bm r) \rightarrow U^{'}(q)=U(\bm r(q))\]
+and 
+\[\frac{m}{2}\dot{\bm r}\cdot \dot{\bm r} \rightarrow 
+\frac{m}{2} \pd {\bm r}{q_j}\cdot \pd {\bm r}{q_k} \dot q_j \dot q_k \]
+
+For pendulum we get:
+\[ \la_p=\frac{m \ell^2}{2}(\dot\theta^2+\sin^2 \theta \dot \phi^2)
++m g \ell \cos \theta \]
+and equation of motion are
+\begin{equation*}
+  \begin{split}
+      \ddot \theta -\dot \phi^2 \sin \theta \cos \theta
+      +\frac{g}{\ell} \sin \theta &=0 \\
+      \frac{d}{dt} (\sin^2 \theta \dot \phi)&=0
+  \end{split} 
+\end{equation*}
+\begin{remark}
+The constraint forces are result of collective action of 
+\emph{all constraints}. If a system consists of mass points connected by 
+rods, hinges, etc., then the need may arise to talk about the constraint force 
+of some particular constraint. However the concept of a constraint force for an 
+individual constraint is generally \emph{impossible to define}.
+\end{remark}
+We return to constraints in subsequent chapters.
+
+
+\section{Non-inertial reference frames}
+\label{sec:bm-nif}
+
+Newton's equations \eqref{NE} are postulated in an
+\emph{inertial} frame. A frame
+that accelerates or rotates is \emph{non-inertial}, and the equation of
+motion written in it acquires additional terms.
+
+There are two good reasons to study these terms. First, many frames in
+which we actually work are non-inertial: a laboratory on the Earth, a
+vehicle, a rotating platform, the frame co-rotating with a binary star.
+Second, even when an inertial frame is available, the problem may be much
+simpler in a suitable moving frame: a time-dependent problem becomes
+autonomous, a rotating motion becomes an equilibrium, and a new integral
+of motion appears.
+
+
+\subsection{Kinematics of a moving frame}
+
+Let $K$ be an inertial frame and let $K'$ be a frame with origin $O'$ and
+orthonormal axes $\mathbf e'_1(t),\mathbf e'_2(t),\mathbf e'_3(t)$ that
+move in an arbitrary prescribed way with respect to $K$. Denote by
+$\mathbf R(t)$ the position of $O'$ in $K$. Differentiating
+$\mathbf e'_i\cdot\mathbf e'_j=\delta_{ij}$ shows that the matrix
+$\mathbf e'_j\cdot\dot{\mathbf e}'_i$ is antisymmetric, so there is a
+vector $\boldsymbol\Omega(t)$, the \emph{angular velocity} of the frame,
+such that
+\begin{equation*}
+  \dot{\mathbf e}'_i=\boldsymbol\Omega\times\mathbf e'_i ,\qquad i=1,2,3 .
+\end{equation*}
+Let $\mathbf a=\sum_i a'_i\,\mathbf e'_i$ be any vector. Its rate of change
+as seen from $K$ is
+\begin{equation*}
+  \Bigl(\frac{d\mathbf a}{dt}\Bigr)_{K}
+  =\sum_i\dot a'_i\,\mathbf e'_i+\sum_i a'_i\,\dot{\mathbf e}'_i
+  =\Bigl(\frac{d\mathbf a}{dt}\Bigr)_{K'}+\boldsymbol\Omega\times\mathbf a ,
+\end{equation*}
+where the first term, the rate of change of the components, is what an
+observer at rest in $K'$ measures. Applied to $\mathbf a=\boldsymbol\Omega$
+this gives $(d\boldsymbol\Omega/dt)_K=(d\boldsymbol\Omega/dt)_{K'}\equiv
+\dot{\boldsymbol\Omega}$, since $\boldsymbol\Omega\times\boldsymbol\Omega=0$.
+
+A point has position $\mathbf r=\mathbf R+\mathbf r'$, where $\mathbf r'$
+are its coordinates in $K'$. Define the velocity and acceleration
+\emph{relative to $K'$},
+\begin{equation*}
+  \mathbf v'=\Bigl(\frac{d\mathbf r'}{dt}\Bigr)_{K'},\qquad
+  \mathbf a'=\Bigl(\frac{d\mathbf v'}{dt}\Bigr)_{K'},
+\end{equation*}
+and put $\mathbf V=\dot{\mathbf R}$, $\mathbf A=\ddot{\mathbf R}$. So 
+\begin{equation}
+  \label{NIV}
+  \mathbf v=\mathbf V+\mathbf v'+\boldsymbol\Omega\times\mathbf r' ,
+\end{equation}
+and 
+\begin{equation}
+  \label{NIA}
+  \mathbf a=\mathbf A+\mathbf a'+2\,\boldsymbol\Omega\times\mathbf v'
+  +\dot{\boldsymbol\Omega}\times\mathbf r'
+  +\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r') .
+\end{equation}
+Indeed,
+$(d/dt)_K(\mathbf v'+\boldsymbol\Omega\times\mathbf r')=
+\mathbf a'+\boldsymbol\Omega\times\mathbf v'+\dot{\boldsymbol\Omega}\times\mathbf r'
++\boldsymbol\Omega\times(\mathbf v'+\boldsymbol\Omega\times\mathbf r')$,
+and the two terms $\boldsymbol\Omega\times\mathbf v'$ add up to the factor
+$2$.
+
+\subsection{Newton's equation in a non-inertial frame}
+
+In the inertial frame $K$ we have $m\mathbf a=\mathbf F$, where $\mathbf F$
+is the sum of the interaction forces. Substituting
+\eqref{NIA} and moving everything except $m\mathbf a'$ to
+the right-hand side we obtain
+\begin{equation}
+  m\mathbf a'=\mathbf F
+  \underbrace{-\,m\mathbf A}_{\text{translational}}
+  \underbrace{-\,2m\,\boldsymbol\Omega\times\mathbf v'}_{\text{Coriolis}}
+  \underbrace{-\,m\,\dot{\boldsymbol\Omega}\times\mathbf r'}_{\text{Euler}}
+  \underbrace{-\,m\,\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r')}_{\text{centrifugal}} .
+  \label{NI-NE}
+\end{equation}
+The four extra terms are called \emph{inertial} or \emph{fictitious}
+forces. Using $\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r')=
+\boldsymbol\Omega(\boldsymbol\Omega\cdot\mathbf r')-\Omega^{2}\mathbf r'$,
+the centrifugal term equals $m\Omega^{2}\mathbf r'_{\perp}$, where
+$\mathbf r'_\perp$ is the component of $\mathbf r'$ perpendicular to
+$\boldsymbol\Omega$: it points away from the rotation axis and its
+magnitude is $m\Omega^{2}\rho$, with $\rho$ the distance to the axis.
+
+The interaction forces $\mathbf F$ that depend only on the relative
+positions and velocities of the bodies of the system (gravitation,
+Coulomb force, springs, friction between bodies) are the same vectors in
+$K$ and $K'$; only their components differ. A force that depends on the
+velocity with respect to an external medium (for instance air drag) must
+be written with the velocity relative to that medium.
+
+The inertial forces have properties that distinguish them from
+interactions:
+\begin{enumerate}
+  \item They are proportional to the mass, so that they produce the same
+    acceleration for all bodies. This is the reason why a uniformly
+    accelerated frame is locally indistinguishable from a homogeneous
+    gravitational field (the equivalence principle).
+  \item They have no source: no body exerts them and nothing experiences
+    the reaction, so the third law does not apply. They vanish if $K'$ is
+    inertial.
+  \item The Coriolis force is perpendicular to $\mathbf v'$. It does no
+    work in $K'$, vanishes for a body at rest in $K'$, and depends on the
+    velocity but not on the position (a \emph{gyroscopic} force).
+  \item For constant $\boldsymbol\Omega$ the centrifugal force is
+    potential, with potential energy $-\tfrac12 m\,|\boldsymbol\Omega\times
+    \mathbf r'|^{2}$. The Euler force exists only when the angular
+    velocity changes.
 \end{enumerate}
 
-It is easy to see that equation of motion (\ref{lagr-eq}) are actually
-Euler-Lagrange equations for lagrangian \eqref{lagr-nat}. So we have  Hamilton's
-principle of least action.
+\paragraph{Remark (what ``fictitious'' means).}
+The word does not mean that the effects are imaginary: a passenger in a
+braking train is really pressed against the seat belt. It means that the
+terms are not caused by interactions but by the acceleration of the frame
+with respect to the ideal inertial frame of the theory. Whether a given
+laboratory frame is inertial is a question for experiment (do free bodies
+move uniformly? does a Foucault pendulum keep its plane? does a gyroscope
+keep its axis?), and every real frame is inertial only to a finite
+accuracy that depends on the duration and the precision of the
+measurement. The inertial forces are the bookkeeping that corrects for
+the difference between a real frame and the ideal one.
 
-Let $q^a(t)$, $a=1,\dots,n$, be generalized coordinates on a 
-configuration
-space $Q$, with Lagrangian $L(q,\dot q,t)$ and action
-\[
-S[q] = \int_{t_1}^{t_2} L(q(t),\dot q(t),t)\,dt .
-\]
+\subsection{Lagrangian  description}
+
+The Lagrangian formalism does not need inertial forces as an input: it is
+enough to write the Lagrangian of an inertial observer in coordinates
+$\mathbf r'$ of the moving frame. With
+$\mathbf v=\mathbf V+\mathbf v'+\boldsymbol\Omega\times\mathbf r'$ from
+\eqref{NIV},
 \begin{equation*}
-   p_a=\frac{ \partial L(q,\dot q,t)}{\partial \dot q_a}
+  L=\frac m2\,\bigl(\dot{\mathbf R}+\mathbf v'+\boldsymbol\Omega\times\mathbf r'\bigr)^{2}-U(\mathbf r',t).
 \end{equation*}
-The Euler--Lagrange (EL) operator acting on $L$ is
-\[
-[L]_a = \frac{\partial L}{\partial q^a} - 
-\frac{d}{dt}\frac{\partial L}{\partial \dot q^a}
-\]
-and the equations of motion are $[L]_a=0$.
-
-Evidently adding the total derivative
+The term $m\dot{\mathbf R}\cdot(\mathbf v'+\boldsymbol\Omega\times\mathbf r')$
+equals $m\dot{\mathbf R}\cdot(d\mathbf r'/dt)_K=\tfrac{d}{dt}(m\dot{\mathbf R}\cdot
+\mathbf r')-m\mathbf A\cdot\mathbf r'$, and $\tfrac m2\dot{\mathbf R}^{2}$ is a
+function of time only. Dropping the total derivative and that term does not change the
+equations of motion (it only shifts the canonical momentum by
+$m\dot{\mathbf R}$), and we obtain
+\begin{equation}
+  \label{NI-L}
+  \la=\frac m2\,\mathbf v'^{2}+m\,\mathbf v'\cdot(\boldsymbol\Omega\times\mathbf r')
+  +\frac m2\,\bigl|\boldsymbol\Omega\times\mathbf r'\bigr|^{2}-m\mathbf A\cdot\mathbf r'-U .
+\end{equation}
+Here $\mathbf r'$ (its $K'$-components) are the generalized coordinates, and
+$\mathbf v'$ are their time derivatives. Let us verify that the Euler--Lagrange
+equations reproduce \eqref{NI-NE}. The canonical momentum is
+$\mathbf p=\partial \la/\partial\mathbf v'=m(\mathbf v'+\boldsymbol\Omega\times\mathbf r')$.
+The derivative with respect to the coordinates is
 \begin{equation*}
-    \frac{d F (q,t)}{d t}=\frac{\partial F(q,t)}{\partial t} + \frac{ \partial F (q,t)}{\partial q_j} \dot q_j
+  \frac{\partial \la}{\partial\mathbf r'}
+  = m\,\mathbf v'\times\boldsymbol\Omega
+    -m\,\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r')
+    -m\mathbf A-\nabla U ,
 \end{equation*}
-to Lagrangian does not change equations of motion. However canonical momenta
-become
-\[ P_a=p_a+\frac{\partial F}{\partial q_a} \]
-it is nothing but gauge invariance. Transformation $ p,q \rightarrow P,q $ is evidently
-canonical and new Hamiltonian becomes 
-\[ H_{new}=H(p(P),q)- \frac{\partial F}{\partial t}.\]
+while $\tfrac{d}{dt}\mathbf p=m\mathbf a'+m\dot{\boldsymbol\Omega}\times\mathbf r'
++m\,\boldsymbol\Omega\times\mathbf v'$. Equating the two and using
+$\mathbf v'\times\boldsymbol\Omega=-\boldsymbol\Omega\times\mathbf v'$ gives
+exactly \eqref{NI-NE} with $\mathbf F=-\nabla U$.
 
-We are used to think that gauge invariance is about electromagnetism, actually it appears
-already in classical mechanics. 
-So canonical momenta have no physical meaning (since it is not gauge invariant).
-This fact correspond to geometrical point of view: $p_a,q_a$ are merely local
-coordinates on phase space.
+The Lagrangian shows the structure of the inertial forces. The translational
+acceleration enters as a potential $m\mathbf A\cdot\mathbf r'$; the
+centrifugal force as the potential $-\tfrac m2|\boldsymbol\Omega\times\mathbf r'|^{2}$;
+and the Coriolis force comes from the term \emph{linear} in the velocity,
+$m\,\boldsymbol\Omega\cdot(\mathbf r'\times\mathbf v')$, which has the same
+form as the coupling $\tfrac ec\,\mathbf A\cdot\mathbf v$ of a charge to a
+vector potential. This is why the Coriolis force does no work. 
 
-Having EOM as system of ordinary differential equations,
-we can transform it into equivalent one, say by multiplying every equation by arbitrary 
-function which never becomes zero. This new system may correspond to another Lagrangian and
-the difference between new and old one need not come down to total derivative. Most probably
-new system will not be Lagrangian at all.
+\section{Conclusions}
+\label{sec:bm-cnc}
+Classical mechanics is usually presented in one of two logical orders:
+\begin{description} 
+    \item[Newton first.] The postulates are equations of motion (together with
+        a catalogue of force laws and a statement about constraint reactions).
+        Lagrange's equations, the principle of least action and the Hamiltonian
+        formalism are \emph{derived}. This is the order of Goldstein
+        \cite{GoldsteinPooleSafko2000}, Arnold's \cite{Arnold1989} first
+        chapters, and most introductory courses. The strength of this approach
+        is that    every step has a physical referent. Students see where the
+        action comes from and, crucially, \emph{when it does not exist}.
+        Constraint reactions are computed, not suppressed. The nonholonomic and
+        dissipative cases are included without a change of philosophy. 
+    \item[Action first.] The postulate is Hamilton's principle, $\delta S=0$ with
+    $S=\int L\,dt$. Newton's equations are \emph{derived}, and conservation
+        laws follow from symmetries of $L$ via Noether's theorem. This is the
+        order of Landau and Lifshitz \cite{LandauLifshitz-1}, Lanczos
+        \cite{Lanczos1970} and many others. Symmetry becomes the organizing
+        principle: Noether's theorem explains energy, momentum and angular
+        momentum at once. Coordinate independence is manifest: $\delta S=0$
+        does not know what coordinates are. The road to field theory and
+        quantization is short. However the phrase ``least action'' invites
+        teleology. The student learns that dissipative systems are ``not
+        mechanics'' and that constraint reactions are an afterthought. Most
+        damagingly, the nonholonomic case produces a \emph{wrong answer} that
+        is indistinguishable, in form, from the right one.
+\end{description} 
 
-Let us look at two-dimensional harmonic oscillator.
-Usual Lagrangian is
-\begin{equation}
-   \label {ho1}
-    L_1= \frac{1}{2} (\dot x^2+\dot y^2) -\frac{ \omega^2}{2} ( x^2+ y^2)
-\end{equation}
-which yields equation  of motions:
-\begin{equation}
-   \label {hoe1}
-   \begin{split}
-       \ddot x+ \omega^2 x & =0 \\
-       \ddot y+ \omega^2 y & =0 
-   \end{split}
-\end{equation}
-Same equations of motion come form 
-another Lagrangian
-\begin{equation}
-   \label {ho2}
-    L_2= \frac{1}{2} (\dot x^2-\dot y^2) -\frac{ \omega^2}{2} ( x^2- y^2)
-\end{equation}
-or
-\begin{equation}
-   \label {ho3}
-    L_3= \dot x\dot y - \omega^2  x y .
-\end{equation}
-Evidently these Lagrangians are not connected by adding total derivative.
-Corresponding  Hamiltonians 
-\begin{equation}
-   \label {ho2h}
-    H_2= \frac{1}{2} ( p_x^2-p_y^2) +\frac{ \omega^2}{2} ( x^2- y^2)
-\end{equation}
-and
-\begin{equation}
-   \label {ho3h}
-    H_3= p_x p_y +\omega^2  x y
-\end{equation}
-are not even positive definite!
+Both orders lead to the same equations for simple systems of point particles,
+so it is tempting to regard the choice as a matter of taste. It is not. The two
+roads are \emph{not} mutually inverse once we leave the simplest class of
+systems: the road from Newton to the action requires hypotheses (potential
+forces, ideal constraints) that the road back silently assumes. 
 
-
-Nevertheless, in most cases, especially when $K$ (holonomic) constraints 
- exist it is very convenient to forget
-of physical meaning of coordinates and consider configuration space as $ n=3 k -K $
-dimensional manifold  $ Q $ with arbitrary coordinates $q_1,q_2,\ldots q_n$ on it.
-
-Velocities of the system live in the tangent bundle $TQ$; the Lagrangian is
-intrinsically a function $L : TQ\times\mathbb R \to \mathbb R$, stated without
-reference to any coordinates at all. The Euler--Lagrange
-equations~\eqref{lagr-eq} themselves have a coordinate-free meaning: they are
-the flow of a specific vector field on $TQ$, picked out by the
-Poincar\'e--Cartan structure that $L$ induces on $TQ$, satisfying the
-second-order condition that this flow really does generate velocities
-consistent with positions. What one writes down in coordinates
-as~\eqref{lagr-eq} is the local expression of this single intrinsic object,
-valid in every chart, looking different in each.
-
-Passing (via the Legendre transform, where it is well defined) to
-the momenta 
-\begin{equation}
-   \label {gen-mom}
-   p_i = \partial L/\partial \dot q^i
-\end{equation}
-carries the
-description to the cotangent bundle $T^*Q$, the phase space. This
-space carries a canonical structure that exists with reference to no
-coordinates whatsoever: the \emph{tautological} (or Liouville) 1-form
-$\theta$, defined at a point $(q,p)\in T^*Q$ by $\theta(v) =
-p\bigl(\pi_*v\bigr)$ for any tangent vector $v$ there, where $\pi:
-T^*Q\to Q$ is the projection. Its exterior derivative $\omega =
-d\theta$ is the canonical symplectic form on $T^*Q$: closed,
-nondegenerate, and built entirely out of the bundle structure of
-$T^*Q$ over $Q$, with no reference to a coordinate system anywhere in
-its definition.
-
-Hamilton's equations are then the local expression of a single
-intrinsic equation,
-\begin{equation}
-  \iota_{X_H}\,\omega \;=\; dH,
-  \label{hamiltonian-vf}
-\end{equation}
-which defines the Hamiltonian vector field $X_H$ for any smooth
-function $H$ on phase space. In local coordinates $(q^i,p_i)$ in
-which $\theta = p_i\,dq^i$ and $\omega$ takes its standard constant
-form, \eqref{hamiltonian-vf} reproduces exactly the familiar
-\begin{equation}
-  \dot q^i \;=\; \frac{\partial H}{\partial p_i},
-  \qquad
-  \dot p_i \;=\; -\,\frac{\partial H}{\partial q^i}.
-  \label{hamilton-coord}
-\end{equation}
-Coordinates in which $\omega$ takes this simple constant form are
-called \emph{canonical}, or \emph{Darboux}, coordinates, after Gaston
-Darboux, who proved in 1882 that such coordinates always exist, at
-least locally, around every point of every symplectic
-manifold. This is a striking fact with no analogue
-in Riemannian geometry, where curvature is a genuine local invariant
-obstructing the metric from being brought to a standard flat form
-even at a single point's neighborhood. Symplectic manifolds have no
-such local invariant: every symplectic manifold of a given dimension
-looks, locally, exactly like every other one. This is precisely why
-Hamilton's equations can always be brought to the same simple
-form~\eqref{hamilton-coord}, no matter how complicated the
-physical system --- the complexity of a hard mechanics problem lives
-entirely in the choice of \emph{which} canonical coordinates to use,
-never in whether they exist.
-
-
-\paragraph{"Spin" in constant magnetic field}
-\label{par:cm-spin}
-We used to natural systems where hamiltonian is quadratic form over momenta and
-phase space is $T^*Q$ 
-but there are physical systems for which both statements are false.
-Let us consider 
-dynamic of point magnetic moment in constant magnetic field has not only
-clear physical meaning but also significant practical value. I investigated
-this problem (actually slightly more general one) in connection with control of MRI
-scanner \cite{RPZ4},\cite{RPZ3},\cite{RPZ2},\cite{RPZ1}.
-
-
-Hamiltonian is $ H=\bm M \cdot \bm B $ where $\bm M$ is magnetic moment 
-and $ \bm B $ is constant magnetic field.
-It is convenient to write $ \bm M=\frac{e}{m c}\bm S $ where $ \bm S $
-is angular moment ("spin")  and  include gyromagnetic ratio into magnetic field
-$ \bm \Omega = \frac{e}{m c}\bm B$. Components of $ \bm S $ are not
-canonical variables, their Poisson brackets are
-\begin{equation}
-   \label {pb}
-    \{S_i,S_j\}= \epsilon_{ijk} S_k
-\end{equation}
-However they define phase space (sphere)  and equation of motion:
-\begin{equation}
-   \label {sp1}
-    \dot S_i=\{S_i,H\}
-\end{equation} 
-or 
-\begin{equation}
-   \label {sp2}
-    \dot {\bm S} =-\bm S \times \bm \Omega
-\end{equation}
-
-In canonical variables 
-\begin{equation}
-   \label {sp3}
-   \begin{split}
-       S_x & = \sqrt{S^2-p^2} \cos q \\
-       S_y & = \sqrt{S^2-p^2} \sin q \\
-       S_z & = p,\quad -S\le p \le S
-   \end{split}
-\end{equation}
-Let $ \bm \Omega =(0,0, \Omega) $ then $ H=p \Omega $ and canonical equations are:
-\begin{equation}
-   \label {sp4}
-   \begin{split}
-       \dot p & =0\\
-       \dot q & = \Omega
-   \end{split}
-\end{equation}
-Lagrangian $ L=0 $, so we can not get equations of motion as second order equation.
-
-Moment $ p $ is integral of motion which is fine but velocity is not connected to 
-moment at all, it is constant. For pair of points in phase space generally there is
-no trajectory passable for given time. Variation problem simply can not be posed.
-
-Hamiltonian $ H=p \Omega $ looks like that for harmonic oscillator in
-action-angle variables and so we can  transform it to usual quadratic form, but
-the condition $  -S\le p \le S$ makes this transformation pure formal.
+In the language of chapter \ref{ch:rm}, the Newtonian laws are statements anchored
+in the real world: forces are measured, constraints are realized by hinges,
+rails and blades. The action is a construction of the ideal world: a functional
+whose extremals are, by design, trajectories. Both routes have their strengths
+and weaknesses.
 
